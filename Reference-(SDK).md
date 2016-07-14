@@ -110,14 +110,13 @@ IapPlugin 는 인앱상품 결제 및 관련 처리를 하기 위해 다음과 �
 > 한 번 생성된 IAP Plugin 객체는 변경이 불가능하다. 
 > 따라서 상용/개발 서버 재설정이 필요한 경우 어플리케이션을 다시 빌드해야 한다.
 
-- - - 
 **Syntax**
 
 ```java
 public static final IapPlugin getPlugin(Context context, String pluginmode)
 
 ```
-- - - 
+
 **Parameters**
 
 _context_
@@ -131,14 +130,18 @@ _pluginmode_
 - development : 개발 서버
 - release : 상용 서버
 
-- - - 
 
 **Callback**
 `IapPlugin Instance`
 
 
-### sendPaymentRequest 
 - - - 
+
+
+### sendPaymentRequest 
+
+- - - 
+
 **Description**
 
 결제를 요청한다. 
@@ -147,14 +150,13 @@ _pluginmode_
 > 요청/응답 메시지 구성은 [아래]()에서 상세하게 설명한다.
 
 
-- - - 
 **Syntax**
 
 ```java
 public Bundle sendPaymentRequest(String param, RequestCallback cb)
 
 ```
-- - - 
+
 **Parameters**
 
 _param_
@@ -168,11 +170,11 @@ _cb_
 > 상세 내용은 [sendPaymentRequest 결제처리 구현]()을 참고
 
 
-- - - 
 **Callback**
 
 > [RequestCallback Interface]()를 참고한다.
 
+- - - 
 
 
 ### sendPaymentRequest 결제처리 구현
@@ -266,23 +268,26 @@ IAP 서버는 구매 요청에 대한 결과를 JSON 형태의 응답 데이터�
 
 ```
 
+- - - 
 
 ### sendCommandRequest 
+
 - - - 
+
 **Description**
 
 Application내에서 구매한 상품 목록 조회, 상세 조회, 상태 변경 등의 명령을 IAP Server에 요청하는 메서드이다. 요청과 응답의 메시지 형식은 JSON 포맷을 따른다.  
 
 > 요청/응답 메시지 구성은 [아래]()에서 상세하게 설명한다.
 
-- - - 
+
 **Syntax**
 
 ```java
 public native Bundle sendCommandRequest(String json, RequestCallback cb)
 
 ```
-- - - 
+
 **Parameters**
 
 _json_ 
@@ -296,10 +301,12 @@ _cb_
 > 상세 내용은 [sendCommandRequest 및  Query 처리 구현]()을 참고
 
 
-- - - 
+
 **Callback**
   
 > [RequestCallback Interface]()를 참고한다.
+
+- - - 
 
 
 ### sendCommandRequest 및  Query 처리 구현
@@ -327,7 +334,7 @@ _cb_
 > * action: cancel_subscription 	정액 가입 해지 요청 액션
 * action: subtract_points 	가용 포인트 차감 요청 액션	
 
-- - - 
+
 > **하위 호환용 method**
 > 
 > 아래 method는 구버전 IAP에서 사용한 규격으로 사용을 권장하지 않음
@@ -338,6 +345,7 @@ _cb_
 |whole_auth_item |구매한 모든 상품 조회 요청 	|appid|
 |monthly_withdraw |월 정액 해지 요청 |appid, product_id|
 |item_use |소멸성 상품 포인트 차감 요청 |appid, product_id|
+
 
 #### Req Format
 > 전체 내용은 [샘플코드]()를 참고
@@ -398,6 +406,7 @@ _cb_
 > 전체 내용은 [샘플코드]()를 참고
 
 **응답 데이터 기본 형식**
+
 ```json
 {
 	"api_version" : "(api version)", 
@@ -445,49 +454,54 @@ RequestCallback 은 아래와 같은 메서드를 제공한다.
 
 
 ### onError
+
 - - - 
+
 **Description**
 
 요청 처리 중 실패하면 호출되는 콜백
 
 > onError 에러 코드, 메시지 정의는 [아래 항목을 참고]()한다.
 
-- - - 
+
 **Syntax**
 
 ```java
 public void onError(String requestid, String errcode, String errmsg)
 
 ```
-- - - 
+
 **Parameters**
 
 - requestid 요청 아이디
 - errcode 실패 코드
 - errmsg 실패 메시지
 
-- - - 
+
 **Callback**
   
 없음
 
+- - - 
 
 ### onResponse
+
 - - - 
+
 **Description**
 
  정상적으로 요청 처리결과를 응답 받은 경우 호출되는 콜백
  
 > onResponse 결과 코드, 메시지 정의는 [아래 항목을 참고]()한다.
 
-- - - 
+
 **Syntax**
 
 ```java
 public void onResponse(IapResponse response)
 
 ```
-- - - 
+
 **Parameters**
 
 response
@@ -500,10 +514,12 @@ response
 |getContentToString|응답 데이터를 String으로 반환한다. |
 |getContentEncoding|문자 데이터 인코딩 타입을 반환한다|
 
-- - - 
+
 **Callback**
   
 없음
+
+- - - 
 
 ## IapResponse Interface
 
@@ -517,27 +533,30 @@ response
 |getContentEncoding|문자 데이터 인코딩 타입을 반환한다|
 
 ### getContentLength
+
 - - - 
+
 **Description**
 
 응답 데이터 길이를 반환한다.
  
-- - - 
+
 **Syntax**
 
 ```java
 public void onResponse(IapResponse long getContentLength())
 
 ```
-- - - 
+
 **Parameters**
 없음
 
-- - - 
+
 **Callback**
   
 응답 데이터 길이
 
+- - - 
 
 ### getContent
 - - - 
@@ -545,42 +564,46 @@ public void onResponse(IapResponse long getContentLength())
 
 응답 데이터를 InputStream로 반환한다.
  
-- - - 
+
 **Syntax**
 
 ```java
 InputStream getContent() throws IOException 
 
 ```
-- - - 
+
 **Parameters**
 없음
 
-- - - 
+
 **Callback**
   
 InputStream
+
+- - - 
 
 ### getContentToString
 - - - 
 **Description**
 
 응답 데이터를 String으로 반환한다. 문자열은 getContentEncoding 반환되는 인코딩 방식으로 변환된다. (기본 인코딩 방식은 utf-8 이 사용된다.) 
-- - - 
+
 **Syntax**
 
 ```java
 String getContentToString()
 
 ```
-- - - 
+
 **Parameters**
 없음
 
-- - - 
+
 **Callback**
   
 String
+
+- - - 
 
 ### getContentEncoding
 - - - 
@@ -588,18 +611,19 @@ String
 
 문자 데이터 인코딩 타입을 반환한다. (기본 인코딩 방식은 utf-8이 사용된다.)
 
-- - - 
+
 **Syntax**
 
 ```java
 String getContentEncoding()
 
 ```
-- - - 
+
 **Parameters**
 없음
 
-- - - 
+
 **Callback**
   
 String
+- - - 
