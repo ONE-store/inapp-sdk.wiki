@@ -1,7 +1,7 @@
 # 용어정리
 
 |필수 용어|설명|
-|--|--|
+|-----|-----|
 |AID|Application ID의 줄임말로, 통합 개발자센터에 Application을 등록하면 그 Application에 발급되는 고유한 ID 값이다.|
 |PID|Product ID의 줄임말로, 등록한 Application에서 판매할 In-App상품을 추가하면 발급되는 고유한 In-App상품 ID 값이다.|
 |MDN|Mobile Device Number의 줄임말로, 휴대전화 번호를 의미한다.|
@@ -19,7 +19,7 @@
 * In-app Purchase 라이브러리 메타데이터 목록
 
 |Name|Value type|Description|
-|--|--|--|
+|------|------|------|
 |iap:api_version|Integer|In-App Purchase API Version|
 
 > In-App Purchase 서비스에서 제공되는 API 레벨을 의미하며 정수 타입의 값을 가진다.
@@ -27,7 +27,7 @@
 * SDK API Version 안내
 
 |SDK version|API version|Description|Note|
-|--|--|--|--|
+|------|------|------|------|
 |14.01.00 미만 | 1 ||Legacy|
 |14.01.01 | 2 | Android 5.0 Lollipop 대응 버전|Legacy|
 |15.01.00 | 3 | Android 6.0 Marshmallow 대응 버전|업데이트 가능|
@@ -42,7 +42,7 @@ In-app Purchase 라이브러리 SDK 메타데이터 목록
 구매 후 사용할 수 있는 상품을 건당 상품이라고 하며, 구매한 상품의 영구 유지 여부에 따라 영구성 상품과 소멸성 상품으로 나뉜다. 
 
 |구분 |설명|
-|--|--|
+|------|------|
 |영구성 상품(non-consumable)|사용자가 한 번 구매하면 영구적으로 사용할 수 있는 상품 <br />단말 번호(MDN)를 기준으로 중복 구매가 불가능|
 |소멸성 상품(consumable) |사용자가 사용할 수 있는 회수(혹은 개수)정보를 가지고 있는 상품<br /><br />예시적으로, 별100개, 물약 1000개 등으로 애플리케이션 내에서 해당 Item의 수량을 차감하면서 사용하는 상품 유형<br />중복 구매가 가능하며, 차감의 방법과 관리는 Application 혹은 Application Server에서자체적으로 처리해야 하며 통합 개발자센터 IAP에서는 관련 기능을 미 제공|
 
@@ -54,7 +54,7 @@ In-app Purchase 라이브러리 SDK 메타데이터 목록
 * 단, 구매한 상품의 기간이 만료되는 경우 해당 상품을 다시 구매할 수 있다. 
 
 |구분 |설명|
-|--|--|
+|-------|-------|
 |일간 상품 (one-day-pass) |이용 가능한 기간이 구매한 시점부터 24시간인 상품|
 |주간 상품 (one-week-pass) |이용 가능한 기간이 구매한 시점부터 7일(168시간)인 상품|
 |월간 상품 (one-month-pass) |이용 가능한 기간이 구매한 시점부터 30일인 상품|
@@ -71,7 +71,7 @@ In-app Purchase 라이브러리 SDK 메타데이터 목록
 IAP SDK는 4개의 Java 클래스(또는 인터페이스)들을 제공한다.
 
 |컴포넌트 |설명 |API 버전|
-|--|--|--|
+|-------|-------|-------|
 |IapPlugin |IAP 서버와의 상호작용을 위한 기본 IAP Plugin 클래스 |1|
 |RequestCallback |요청 결과를 받기 위한 콜백 인터페이스 |1|
 |IapResponse |응답 데이터 인터페이스 |1|
