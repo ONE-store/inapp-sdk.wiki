@@ -532,6 +532,9 @@ response
 |getContentToString|응답 데이터를 String으로 반환한다. |
 |getContentEncoding|문자 데이터 인코딩 타입을 반환한다|
 
+> 전체 내용은 [샘플코드]()를 참고한다.
+
+
 ### getContentLength
 
 - - - 
@@ -544,7 +547,7 @@ response
 **Syntax**
 
 ```java
-public void onResponse(IapResponse long getContentLength())
+long getContentLength())
 
 ```
 
@@ -559,7 +562,9 @@ public void onResponse(IapResponse long getContentLength())
 - - - 
 
 ### getContent
+
 - - - 
+
 **Description**
 
 응답 데이터를 InputStream로 반환한다.
