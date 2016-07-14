@@ -1,5 +1,3 @@
-
-[toc]
 # 용어정리
 
 |필수 용어|설명|
@@ -10,6 +8,7 @@
 |TID|TID 는 IAP API 를 이용해 생성하지 않고 App 내에서 자체적으로 생성 해야 하며 TID 조회 API 를 사용할 경우, Uniqueness 를 보장해야 한다.|
 |TxID|IAP에서 생성하여 전자영수증과 함께 전달되는 식별자|
 
+
 > 필수 용어 외 IAP 개발관련 주요 용어는 '[FAQ > 용어정의](http://dev.onestore.co.kr/devpoc/reference/view/FAQ_Terminology)'를 참고하시기 바랍니다.
 
 
@@ -18,6 +17,7 @@
 # AndroidManifest.xml 설정 
 
 * In-app Purchase 라이브러리 메타데이터 목록
+
 |Name|Value type|Description|
 |--|--|--|
 |iap:api_version|Integer|In-App Purchase API Version|
@@ -25,6 +25,7 @@
 > In-App Purchase 서비스에서 제공되는 API 레벨을 의미하며 정수 타입의 값을 가진다.
 
 * SDK API Version 안내
+
 |SDK version|API version|Description|Note|
 |--|--|--|--|
 |14.01.00 미만 | 1 ||Legacy|
