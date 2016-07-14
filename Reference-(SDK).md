@@ -431,7 +431,7 @@ _cb_
 	"result" : {
 		"code" : "(result code)",
 		"message" : "(result message)",
-		"count" : (count of product),
+		"count" : "(count of product)",
 		"product" : [ { "(product information)" } ] 
 	}
 } 
