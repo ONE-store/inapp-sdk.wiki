@@ -120,15 +120,19 @@ public static final IapPlugin getPlugin(Context context, String pluginmode)
 - - - 
 **Parameters**
 
-context
-Android Context, 해당 context의 경우 안드로이드 어플리케이션의 Activity를 사용하므로 activity를 통해 초기화 한다.
+_context_
 
-pluginmode
-String, 상용/개발 서버 설정용 문자열
+- Android Context, 해당 context의 경우 안드로이드 어플리케이션의 Activity를 사용하므로 activity를 통해 초기화 한다.
+
+_pluginmode_
+
+- String, 상용/개발 서버 설정용 문자열
 
 - development : 개발 서버
 - release : 상용 서버
+
 - - - 
+
 **Callback**
 `IapPlugin Instance`
 
@@ -153,11 +157,13 @@ public Bundle sendPaymentRequest(String param, RequestCallback cb)
 - - - 
 **Parameters**
 
-param
-http post, In-App Product 구매를 위한 HTTP Post 파라미터 포맷 문자열
+_param_
 
-cb
-요청 처리 결과를 전달받기 위한 RequestCallback 인스턴스
+- http post, In-App Product 구매를 위한 HTTP Post 파라미터 포맷 문자열
+
+_cb_
+
+- 요청 처리 결과를 전달받기 위한 RequestCallback 인스턴스
 
 > 상세 내용은 [sendPaymentRequest 결제처리 구현]()을 참고
 
@@ -176,11 +182,12 @@ cb
 * 구매 요청은 http post 파라미터로 전달된다. 
 * 각 파라미터는 키-값(key=value) 쌍으로 간주하며 각 파라미터는 `&` 를 이용하여 구분한다. 
 * 파라미터 간의 순서는 중요하지 않으며 동일한 이름의 파라미터를 중복해서 선언할 수 없다. 
+* Application은 다음의 Syntax에 맞게 파라미터를 구성하여 요청 메소드를 호출해야 한다. 
+* 필수 항목으로 표시된 key는 반드시 포함되어야 한다.
 
-Application은 다음의 Syntax에 맞게 파라미터를 구성하여 요청 메소드를 호출해야 한다. 필수 항목으로 표시된 key는 반드시 포함되어야 한다.
 
 |Parameter|Type|Mandatory|Limit |sample|Description|	
-|-----|-----|-----|-----|-----|
+|-----|-----|-----|-----|-----|-----|
 |appid|String|M|10|appid=`OA12345678`|Application 아이디 (AID), 영문자 OA와 숫자를 포함한 10글자| 
 |product_id|String|M|10|product_id=`0000000011`|인앱 상품ID, 10자리 숫자|
 |product_name|String|O|50|product_name=`커스텀 인앱 상품명`|인앱 상품명|
@@ -193,7 +200,9 @@ Application은 다음의 Syntax에 맞게 파라미터를 구성하여 요청 �
 
 
 #### req Format
+
 > 전체 내용은 [샘플코드]()를 참고
+
 ```http
 
 appid=OA12345678&product_id=0000000011&product_name=커스텀 인앱 상품명&tid=20150301_purchase_1110112&utm_source=onestore&utm_medium=iap&utm_campaign=20160325_promotion
@@ -207,7 +216,7 @@ IAP 서버는 구매 요청에 대한 결과를 JSON 형태의 응답 데이터�
 > 결과 및 에러코드는  [결과 코드 및 메시지]() 참조한다
 
 |Parameter|Type|Mandatory|Limit |sample|Description|	
-|-----|-----|-----|-----|-----|
+|-----|-----|-----|-----|-----|-----|
 |api_version|String|M|1|4|IAP API버전|
 |identifier|String|M|10|`1234567890`|요청 식별자|
 |method|String|M|-|`purchase`|요청 메소드<br />구매 요청에 대한 메소드는 항상 `purchase` 임|
@@ -227,14 +236,16 @@ IAP 서버는 구매 요청에 대한 결과를 JSON 형태의 응답 데이터�
 > 인앱 상품명은 request 시점에 전달한 값을 리턴함 (없으면 개발자센터 등록명 사용)
 > `bp_info` 는 `json` 응답으로는 리턴하지 않음`??`
 
-- - - 
-> **[통신사별 TXID 부여 Sample]**
->|구분|양식|비고|
+
+>**[통신사별 TXID 부여 Sample]**
+>
+|구분|양식|비고|
 |-----|-----|-----|
 |SKT|TSTOREXXXX_20150515102510XXXXXXXXXXXXXXX|TSTORE+4자리의 식별자|
 |KT|KTXXXXXXXX_20150515102510XXXXXXXXXXXXXXX|KT+8자리의 식별자|
 |LG|LGXXXXXXXX_20150515102510XXXXXXXXXXXXXXX|LG+8자리의 식별자|
- 
+
+
 #### Res Format
 > 전체 내용은 [샘플코드]()를 참고
 
@@ -248,7 +259,7 @@ IAP 서버는 구매 요청에 대한 결과를 JSON 형태의 응답 데이터�
 		"message" : "(result message)",
 		"txid" : "(id)",
 		"receipt" : "(encode receipt using Base64)", 
-		"count" : (count of product),
+		"count" : "(count of product)",
 		"product" : [ { "(product information)" } ]
 		}
 }
@@ -274,11 +285,13 @@ public native Bundle sendCommandRequest(String json, RequestCallback cb)
 - - - 
 **Parameters**
 
-json 
-In-App Product 구매를 위한 HTTP Post 파라미터 포맷 문자열 
+_json_ 
 
-cb 
-요청 처리 결과를 전달받기 위한 RequestCallback 인스턴스
+- In-App Product 구매를 위한 HTTP Post 파라미터 포맷 문자열 
+
+_cb_ 
+
+- 요청 처리 결과를 전달받기 위한 RequestCallback 인스턴스
 
 > 상세 내용은 [sendCommandRequest 및  Query 처리 구현]()을 참고
 
@@ -294,7 +307,7 @@ cb
 #### request  (json)
 
 |Parameter|Type|Mandatory|Limit |sample|Description|	
-|-----|-----|-----|-----|-----|
+|-----|-----|-----|-----|-----|-----|
 |method 	|String 	|M|-|`request_purchase_history`|정의된 기능 메소드 이름|
 |param 	|Object 	|M|-||메소드에서 요구되는 파라미터 정보|
 |appid|String|M|10|`"appid" : "OA12345678",`|Application ID(AID)|
@@ -342,10 +355,11 @@ cb
 
 
 #### response  (json)
+
 > 결과 및 에러코드는  [결과 코드 및 메시지]() 참조한다
 
 |Parameter|Type|Mandatory|Limit |sample|Description|	
-|-----|-----|-----|-----|-----|
+|-----|-----|-----|-----|-----|-----|
 |api_version |String |M|1|`4`|IAP API 버전|
 |identifier|String|M|10|`1234567890`|요청 식별자|
 |method|String|M|-|`request_product_info`|요청 메소드|
@@ -589,32 +603,3 @@ String getContentEncoding()
 **Callback**
   
 String
-
-# Server API (App2Server)
-ONE스토어 IAP는 SDK를 통해서 `APP to IAP Server` 로 사용자가 정당하게 해당 Item을 구매했는지 여부를 조회할 수 있는 2가지 API를 제공한다.
-
-**TID 구매이력 조회 API**
-
-구매 요청 시점에 개발사가 발급한 `TID`를 활용해서 사용자의 인앱상품 구매 이력을 조회하기 위한 API 이다. 
-
-**전자영수증 검증 API**
-
-구매 완료 시점에 ONE스토어가 발급한 `TxID`와 `receipt` 을 활용해서 검증 Server를 통해 실제 IAP Server에서 발급된 것인지를 검증하고 동시에 구매 이력이 존재하는지 확인 가능하다.
-
-
-## TID 구매이력 조회 API
-
-구매요청(sendPaymentRequest)시 개발사가 생성해서 넘겨주는 TID 를 key로 구매내역을 조회한다. 
-
-```sequence
-App->App server: 구매 요청
-Note left of App server: TID 발행
-
-```
-
-> **주의 사항** 
-> 
-* App 서버를 운영하지 않는 경우, 전자영수증 검증API를 이용하는 것을 권장한다.
-* 개발사는 TID 값을 유니크 값으로 관리해야 한다. 
-* 만약 중복된 TID로 구매 요청을 하는 경우, 맨 마지막에 요청된 request에 해당 TID가 할당되며 이전 구매한 내역은 조회가 불가능하다.
-
