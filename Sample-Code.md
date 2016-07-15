@@ -512,37 +512,39 @@ http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action?DATE=2016
 
 **성공  Response**
 
+	T데이터쿠폰5G 상품 2개 구매
+
 ```xml
 <GXG_RES type="BillingLog">
-<result>
-<status>0</status>
-<detail>0000</detail>
-<message>정상적으로 조회 됐습니다.</message>
-<appid>OA00285882</appid>
-<count>2</count>
-<billing_log>
-<item>
-<tid>20160709191552028174</tid>
-<product_id>0901247195</product_id>
-<log_time>20160709191641</log_time>
-<charging_id>11111111111</charging_id>
-<charge_amount>33,000</charge_amount>
-<detail_pname>T데이터쿠폰 5GB</detail_pname>
-<bp_info/>
-<tcash_flag>N</tcash_flag>
-</item>
-<item>
-<tid>20160709191649869595</tid>
-<product_id>0901247195</product_id>
-<log_time>20160709191733</log_time>
-<charging_id>11111111111</charging_id>
-<charge_amount>33,000</charge_amount>
-<detail_pname>T데이터쿠폰 5GB</detail_pname>
-<bp_info/>
-<tcash_flag>N</tcash_flag>
-</item>
-</billing_log>
-</result>
+	<result>
+		<status>0</status>
+		<detail>0000</detail>
+		<message>정상적으로 조회 됐습니다.</message>
+		<appid>OA00285882</appid>
+		<count>2</count>
+		<billing_log>
+			<item>
+				<tid>20160709191552028174</tid
+				<product_id>0901247195</product_id>
+				<log_time>20160709191641</log_time>
+				<charging_id>11111111111</charging_id>
+				<charge_amount>33,000</charge_amount>
+				<detail_pname>T데이터쿠폰 5GB</detail_pname>
+				<bp_info/>
+				<tcash_flag>N</tcash_flag>
+			</item>
+			<item>
+				<tid>20160709191649869595</tid>
+				<product_id>0901247195</product_id>
+				<log_time>20160709191733</log_time>
+				<charging_id>11111111111</charging_id>
+				<charge_amount>33,000</charge_amount>
+				<detail_pname>T데이터쿠폰 5GB</detail_pname>
+				<bp_info/>
+				<tcash_flag>N</tcash_flag>
+			</item>
+		</billing_log>
+	</result>
 </GXG_RES>
 ```
 
@@ -550,13 +552,13 @@ http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action?DATE=2016
 
 ```xml
 <GXG_RES type="BillingLog">
-<result>
-<status>9</status>
-<detail>9100</detail>
-<message>요청하신 조건과 일치하는 정보가 없습니다.</message>
-<appid>OA00285882</appid>
-<count>0</count>
-</result>
+	<result>
+		<status>9</status>
+		<detail>9100</detail>
+		<message>요청하신 조건과 일치하는 정보가 없습니다.</message>
+		<appid>OA00285882</appid>
+		<count>0</count>
+	</result>
 </GXG_RES>
 ```
 
@@ -587,7 +589,7 @@ http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action?DATE=2016
 		"appid" : "OA12345678", 
 		"product_id" : "0900012345", 
 		"charge_amount" : 1000,
-		"tid" : "201012226_01047637315_00000239",
+		"tid" : "201012226_01047637315_00000239" 
 		"detail_pname" : "커스텀 상품명",
 		"bp_info" : "X"}]
 }
