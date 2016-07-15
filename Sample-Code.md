@@ -549,7 +549,7 @@ http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action?DATE=2016
 		"appid" : "OA12345678", 
 		"product_id" : "0900012345", 
 		"charge_amount" : 1000,
-		"tid" : "201012226_01047637315_00000239" 
+		"tid" : "201012226_01047637315_00000239",
 		"detail_pname" : "커스텀 상품명",
 		"bp_info" : "X"}]
 }
