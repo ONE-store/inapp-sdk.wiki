@@ -1,4 +1,7 @@
+[toc]
+
 # 사전 준비
+
 
 ## SDK 다운로드  
 
@@ -216,10 +219,10 @@ public native Bundle sendCommandRequest(String json, RequestCallback cb)
 // json 양식
 
 {
-	“method” : “request_product_info”,
-	“param” : {
-		“appid” : “OA12345678”,
-		“product_id” : [] }
+	"method" : "request_product_info",
+	"param" : {
+		"appid" : "OA12345678",
+		"product_id" : [] }
 }
 
 ``` 
@@ -246,21 +249,21 @@ public native Bundle sendCommandRequest(String json, RequestCallback cb)
 
 // 단일 상품 조회 json 양식
 {
-	“method” : “request_product_info”,
-	“param” : {
-		“appid” : “[필수값]”,
-		“product_id” : [필수값] 
+	"method" : "request_product_info",
+	"param" : {
+		"appid" : "[필수값]",
+		"product_id" : [필수값] 
 	}
 }
 
 // 다중 상품 조회 양식
 {
-	“method” : “request_purchase_history”, 
-	“param” : {
-		“appid” : “[필수값]”,
-		“product_id” : [
-			“[필수값1]”, 
-			“[필수값2]”
+	"method" : "request_purchase_history", 
+	"param" : {
+		"appid" : "[필수값]",
+		"product_id" : [
+			"[필수값1]", 
+			"[필수값2]"
 			] 
 	}
 }
@@ -291,10 +294,21 @@ Application에 In-App SDK 적용이 완료되었으면 검증을 요청하기 �
 
 ![enter image description here](https://lh3.googleusercontent.com/I67of8sFK6kq3TmzQLDc92g7IP36OybDwSag5cSc7XbpQX4ywYkVAfwwSmJSWocaBWtZ2Yxx=s0 "Tools_IAP-0.png")
 
-[테스트]버튼을 클릭하면, 아래와 같은 Self Test Pop-up 창이 나타난다. [테스트단말]탭에서 테스트에 사용할 단말들의 MDN과 시험용 T stroe Cash 등을 등록한다.
-테스트 단말에 등록된 테스트번호를 사용해야 테스트가 가능하다.
+[테스트]버튼을 클릭하면, 아래와 같은 Self Test Pop-up 창이 나타난다. [테스트단말]탭에서 테스트에 사용할 단말들의 MDN과 시험용 T stroe Cash 등을 등록한다. 테스트 단말에 등록된 테스트번호를 사용해야 테스트가 가능하다.
 
 ![enter image description here](https://lh3.googleusercontent.com/bMH5qmao5tTsONg2vaZIlXLnvRl7AbX2okHwx3O-75vbAKEdgD2A7-hv-Xl5_0dRQ8G-9TVa=s0 "Tools_IAP-1.png")
+
+> **selfTest 강제 설정** 
+> 
+selfTest 를 하기 어려운 해외개발사 또는 ONE스토어 미지원 단말기를 사용하는 분들은 "IAP Setting App" 을 사용하시면 정상적으로 테스트를 할 수 있습니다. 위의 APP을 다운받고 아래 설명에 따라서 설정을 하기시 바랍니다. 
+>
+<a class="c_btn" id="MDMsetting" style="color:#ffebee;"> [IAP설정 앱 다운로드](http://dev.onestore.co.kr/devpoc/reference/attach/iap_mdn_setting.apk/TstoreDevCenter/Tools_IAP")</a>
+>
+>>1. "Enable Setting" 을 체크하세요.
+2. "통신사(Carrier)"를 설정하고 "핸드폰번호(MDN)"를 입력하세요.
+3. "Save" 버튼을 눌러서 설정을 저장하세요. 
+4. "Setup State"에 "Foreign dev mode" 를 "true"로 설정하세요. 
+5. 설정 앱을 끄고, 앱을 테스트 하세요.
 
 ## 인앱상품 테스트 설정
 
@@ -304,7 +318,7 @@ Self Test Pop-Up 창의 [상품별 설정] 탭에서는 테스트하고자 하�
 
 In-App Product 시험 환경 설정 페이지에서는 다양한 결제 상황을 선택하면서 시험해 볼 수 있다. [결과설정]에 제시된 값들 중 하나를 선택하여 [저장] 버튼을 누르면 앞서의 In-App Product 목록 화면으로 이동한다.
 
-[결과설정]에서 “정상”을 선택했을 때만 과금이 이루어지고, 나머지 값을 선택하면 과금이 이루어 지지 않아야 한다.
+[결과설정]에서 "정상"을 선택했을 때만 과금이 이루어지고, 나머지 값을 선택하면 과금이 이루어 지지 않아야 한다.
 
 ![enter image description here](https://lh3.googleusercontent.com/dBFBfFTMLXeWsNDYeIWWIaCUkha0VHlr9LUVEnStxpVxcIWvA9wdfzYQmiBFgp0NMivgIMhw=s0 "Tools_IAP-3.png")
 
