@@ -513,13 +513,51 @@ http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action?DATE=2016
 **성공  Response**
 
 ```xml
-
+<GXG_RES type="BillingLog">
+<result>
+<status>0</status>
+<detail>0000</detail>
+<message>정상적으로 조회 됐습니다.</message>
+<appid>OA00285882</appid>
+<count>2</count>
+<billing_log>
+<item>
+<tid>20160709191552028174</tid>
+<product_id>0901247195</product_id>
+<log_time>20160709191641</log_time>
+<charging_id>11111111111</charging_id>
+<charge_amount>33,000</charge_amount>
+<detail_pname>T데이터쿠폰 5GB</detail_pname>
+<bp_info/>
+<tcash_flag>N</tcash_flag>
+</item>
+<item>
+<tid>20160709191649869595</tid>
+<product_id>0901247195</product_id>
+<log_time>20160709191733</log_time>
+<charging_id>11111111111</charging_id>
+<charge_amount>33,000</charge_amount>
+<detail_pname>T데이터쿠폰 5GB</detail_pname>
+<bp_info/>
+<tcash_flag>N</tcash_flag>
+</item>
+</billing_log>
+</result>
+</GXG_RES>
 ```
 
 **실패  Response**
 
 ```xml
-
+<GXG_RES type="BillingLog">
+<result>
+<status>9</status>
+<detail>9100</detail>
+<message>요청하신 조건과 일치하는 정보가 없습니다.</message>
+<appid>OA00285882</appid>
+<count>0</count>
+</result>
+</GXG_RES>
 ```
 
 # 전자 영수증 검증 API
