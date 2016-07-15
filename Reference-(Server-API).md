@@ -88,12 +88,14 @@ http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action?DATE=2016
 |tcash_flag|1|`<tcash_flag>N</tcash_flag>`|T store Cash 사용 여부 	
 
 **Status**
+
 |Code|Description|
 |-----|-----|
 |0|성공|
 |9|조회결과가 없거나 파라미터 및 시스템 오류|
 
 **Detail**
+
 |Code|Description|
 |-----|-----|
 |0000|성공|
@@ -190,7 +192,6 @@ IAP 서버는 요청 프로토콜내에 포함된 전자 영수증에 대한 검
 
 **Reference**
 
-
 |Parameter|Type|Mandatory|Limit|sample|Description|	
 |-----|-----|-----|-----|-----|-----|
 |status|Number|M|1|`0`|검증 결과 리턴 코드|
@@ -214,12 +215,14 @@ IAP 서버는 요청 프로토콜내에 포함된 전자 영수증에 대한 검
 
 
 **Status**
+
 |Code|Description|
 |-----|-----|
 |0|성공|
 |9|조회결과가 없거나 파라미터 및 시스템 오류|
 
 **Detail**
+
 |Code|Description|Note|
 |-----|-----|-----|
 |0000|성공||
