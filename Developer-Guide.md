@@ -362,7 +362,7 @@ public enum ProcessType {
 위와 같은 상황들이 존재한다. 이런 상황에 대해서 요청을 중지 시키고 에러를 받고 싶다면,  `BACKGROUND_ONLY`로 요청을 하면 된다.
 
 
-## <span id="class">샘플</span>
+## <span id="exampl">Example</span>
 
 상세한 것은 샘플프로젝트의 코드와 [레퍼런스]()를 참조한다.
 
