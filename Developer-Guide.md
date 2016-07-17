@@ -48,6 +48,7 @@ ONE스토어 결제는 구글 IAB와 달리 인앱상품 Type 을 미리 구분�
 ![enter image description here](https://lh3.googleusercontent.com/-nq-lYbEzUJg/V4SciGV2nJI/AAAAAAAAe28/ptO9Wuomts0xFkEI3POzv32TXzhSuhZGwCKgB/s0/uploadIAPlist.png "uploadIAPlist.png")
 
 #### 인앱 상품 개별 등록하기 
+
 *  ONE스토어 개발자센터에 로그인 한 후 Apps 메뉴에 들어가서 상품등록 버튼을 누른 후 상품을 등록한다.
 
 ![enter image description here](https://lh3.googleusercontent.com/ZsCJTDxDAtsAnvH_4PB_I47W9PjyAUG7UXmkInEyYdoBmgJFqQNfoCaNaHFUB-1H0eOFGw7v=s0 "addNewIAP-1.png")
@@ -73,108 +74,26 @@ ONE스토어 결제는 구글 IAB와 달리 인앱상품 Type 을 미리 구분�
 * 등록된 인앱상품을 확인하여 `AID`와 `product_id`를 확인한다.
 
 ## ONE스토어 및 서비스 앱 다운로드
+
 ONE스토어 IAP 4버전은 사용자의 단말기에 최신 버전의 ONE스토어 앱과 서비스모듈이 설치되어 있어야 정상적으로 동작한다. 
 
 ONE스토어 앱을 실행하면 자동으로 서비스 모듈을 다운로드한다. 
 
 
-# 인앱결제 구현
+# 인앱결제 모델 (Model) 고려하기
 
-IAP SDK는 애플리케이션에서 ONE스토어 IAP를 사용할 수 있도록 지원하는 개발 도구로서 Android용 Java 라이브러리 형태로 제공되며 아래와 같은 구조로 되어 있다.
+IAP SDK를 적용 하기에 앞서, 모델을 고려 할 필요가 있다. 
+여기서 `모델(Model)` 이라는 것은 아래 사항을 고려한 전체적인 Flow를 말한다.
 
-```java
-Onestore_IAP_API
-L release
-	L libs
-	L iap-plugin-[version].jar
-L sample
-L license.txt
-```
+ - IAP SDK를 통해 구매(결제)
+ - 구매(결제)에 대한 인증
+ - Application 내에서 권한을 얻는 방식
 
+## Built-in Model
 
-# IAP SDK 적용
-
-IAP SDK에 포함되어 있는 `iap-plugin-[version].jar` 를 Application Project에 적용한다. IAP SDK는 4개의 Java 클래스(또는 인터페이스)들을 제공하며 API의 요청 결과를 이벤트 리스너를 통해서 전달받는 비동기 방식을 사용하고 있다. 
-
-IAP Plugin 객체를 얻은 후, In-App 상품 구매 요청 호출/응답 결과에 따라 적합한 처리는 개발자가 Application 내부에 정의하여 구현해야 한다. 
-> 자세한 함수 및 메서드 설명과 샘플 코드는 [레퍼런스]()를 참조한다.
-
-
-|컴포넌트 |설명 |API 버전|
-|-----|-----|-----|
-|IapPlugin |IAP 서버와의 상호작용을 위한 기본 IAP Plugin 클래스 |1|
-|RequestCallback |요청 결과를 받기 위한 콜백 인터페이스 |1|
-|IapResponse |응답 데이터 인터페이스 |1|
-|IapWeb |구매를 위한 WebView 생성과 구매 처리를 위한 로직이 구현된 클래스 |1|
-
-com.skplanet.dodo 패키지
-
-
-## <span id= id="androidmanifest"> AndroidManifest.xml 설정</span>
-
-
-IAP 모듈이 정상 동작하기 위해 `AndroidManifest.xml` 파일에 `IAP 버전 정보`와 `런타임 퍼미션`을 반드시 설정되어야 한다. 아래의 내용이 설정되지 않으면, 정상적인 동작이 어려울 뿐만 아니라 Application의 상품 등록이 실패할 수 있다. 
-
-### <span id="permission"> Permission 설정 </span>
-
-다음은 In-App Purchase 라이브러리에서 필요로 하는 권한을 나열한 것이다. 정상적인 In-App Purchase 서비스를 이용하기 위해서는 아래에 나열된 5개의 권한을 설정해야 하며, targetSDK를 23(6.0) 이상으로 설정하는 경우에는 Runtime Permission 을 사용자가 설정할 수 있으므로 해당 권한들을 요청하고 획득하는 로직을 구현해야 합니다. 
->  상세 내용은 [FAQ]() 를 참고하시기 바랍니다.
-
-|권한|획득 로직|
-|-----|-----|
-|android.permission.INTERNET |앱 설치시 권한 획득|
-| android.permission.ACCESS_NETWORK_STATE| 앱 설치시 권한 획득|
-| android.permission.ACCESS_WIFI_STATE|앱 설치시 권한 획득|
-| android.permission.READ_PHONE_STATE |권한 체크 및 확인 필요|
-| android.permission.RECEIVE_SMS|권한 체크 및 확인 필요|
-
-
-
-### iap:api_version 설정 
- 
-In-App Purchase 라이브러리를 사용하는 Application은 반드시 나열된 meta-data를 모두 설정 해야 한다.
-> 상세 내용은 [레퍼런스]()를 확인한다.
-
-```xml
-<application ...... >
-   <meta-data
-      android:name="iap:api_version" 
-      android:value="3" />
-
-```
-### 모바일 웹 구매 화면(Activity) 선언 
-
-모바일 웹 구매 Activity 는 로케일, 화면 전환 설정(configuration) 변환을 감지해야 하므로 AndroidManifest.xml에 설정하는 아래 나열된 configuration 항목을 설정해야 한다.
-
-```xml
-<activity
-android:name="com.skplanet.dodo.IapWeb"
-android:configChanges="orientation|screenSize|keyboardHidden|locale|LayoutDirection"
-android:excludeFromRecents="true"
-android:windowSoftInputMode="stateHidden" />
-```
-> targetSdkVersion 14 이하에서는 아래와 같이 작업한다. 
-```xml
-<activity
-android:name="com.skplanet.dodo.IapWeb"
-android:configChanges="orientation|keyboardHidden|locale|LayoutDirection"
-android:excludeFromRecents="true"
-android:windowSoftInputMode="stateHidden" />
-```
-
-### 샘플
-> AndroidManifest.xml 샘플 및 상세내용은 [샘플코드]()를 참고한다. 
-
-
-## IAP 구현 방법
-
-IAP를 개발하는 형태는 Application 내에서 구매한 In-App Product를 사용하기 위한 권한을 얻는 방식에 따라 Built-in Model 과 Server Model로 구분할 수 있다.
-
-### Built-in Model
+본 방식은 Application Server와의 접속 없이, Smart Phone에 설치된 Application 단독으로 In-App Product를 즉시 제공하고자 할 경우에 사용된다.
 
 Application 내에 In-App Product가 내장되어 있고, 결제가 완료되면 Application내에서 구매한 In-App Product의 사용 잠금을 해제하는 방식이다. 
-
-본 방식은 Application Server와의 접속 없이 Smart Phone에 설치된 Application에서 단독으로 In-App Product를 즉시 제공하고자 할 경우에 사용된다.
 
 ![enter image description here](https://lh3.googleusercontent.com/VrtIMYLeKmad22GZ0yBBLcDA2p5kEQsDm-deeAK3kAF8FlrBoJctud-4Zjbi_t1E9hsO3V4W=s0 "Built-in Model.png")
 
@@ -186,7 +105,7 @@ Application 내에 In-App Product가 내장되어 있고, 결제가 완료되면
 >> [강력 권고 흐름(Flow)]
 >3-1, 3-2 애플리케이션은 결제 결과 수신 후, IAP 서버에 [구매 재확인 요청]() 후 In-App Product의 사용을 승인한다.
 
-### Server Model
+## Server Model
 
 In-App Product의 결제 완료 후, Application에서 개발사의  Application Server로 접속하여 In-App Product에 대한 사용 권한을 요청하고 허가를 받거나 해당 상품을 다운로드 할 필요성이 있을 때 사용하는 방식이다. 
 
@@ -204,80 +123,342 @@ ONE스토어에서는 Application Server에서 사용 권한 확인을 위해 �
 >> [강력 권고 흐름(Flow)]
 5-1 Application Server는 IAP 서버에 구매 재확인 요청 후 In-App Product의 사용을 승인한다.
 
-## 함수 및 메서드 
 
-자세한 함수 및 메서드 설명과 샘플 코드는 [레퍼런스]()를 참조한다.
+# 인앱결제 구현 (IAP SDK 적용)
 
-* 초기화 : ONE스토어 연동 및 초기값 설정
-`IapPlugin.getPlugin` 
+IAP SDK는 애플리케이션에서 ONE스토어 IAP를 사용할 수 있도록 지원하는 개발 도구로서 라이브러리와 샘플앱으로 제공된다.
+라이브러리는 아래 두 가지 형태로 제공된다.
 
-* 상품 정보 조회
+ - Android Library (.aar)
+ - Java Library (.jar)
 
-```java
-public native Bundle sendCommandRequest(String json, RequestCallback cb)
-
-// json 양식
-
-{
-	"method" : "request_product_info",
-	"param" : {
-		"appid" : "OA12345678",
-		"product_id" : [] }
-}
-
-``` 
-
-* 결제 요청
+Android용 Java 라이브러리 형태로 제공되며 아래와 같은 구조로 되어 있다.
 
 ```java
-
-public Bundle sendPaymentRequest(String param, RequestCallback cb)
-
-//param 양식 
-{
-appid=OA12345678&
-product_id=000000012&
-product_name=회복물약500&
-tid=tx20160712_0000000012
-}
-
+Onestore_IAP_API
+L release
+	L libs
+		L iap_plugin_[version].aar
+		L iap_plugin_[version].jar
+L sample
 ```
-* 단일/다중 구매 정보 조회
 
-```java
-public native Bundle sendCommandRequest(String json, RequestCallback cb)
 
-// 단일 상품 조회 json 양식
-{
-	"method" : "request_product_info",
-	"param" : {
-		"appid" : "[필수값]",
-		"product_id" : [필수값] 
-	}
-}
+## <span id="lib_setting">라이브러리(Library) 설정</span>
+IAP SDK에 포함되어 있는 라이브러리를 Application 적절히 위치시킨다.
 
-// 다중 상품 조회 양식
-{
-	"method" : "request_purchase_history", 
-	"param" : {
-		"appid" : "[필수값]",
-		"product_id" : [
-			"[필수값1]", 
-			"[필수값2]"
-			] 
-	}
+> ex: [Project폴더]/app/libs/
+
+빌드스크립트(ex: app/build.gradle)파일에 라이브러리를 포함 할 수 있도록 설정한다.
+
+ - Java Library (.jar)
+```gradle
+dependencies {
+    compile files('libs/iap_plugin_v16.01.00.jar')
 }
 ```
+ - Android Library (.aar)
+```gradle
+allprojects {
+    repositories {
+        flatDir {
+            dirs 'libs'
+        }
+    }
+}
+
+dependencies {
+    compile(name:'iap_plugin_v16.01.00', ext:'aar')
+}
+```
+
+## <span id="androidmanifest"> AndroidManifest.xml 설정</span>
+
+
+IAP 모듈이 정상 동작하기 위해 `AndroidManifest.xml` 파일에 `IAP 버전 정보`을 반드시 설정되어야 한다. 아래의 내용이 설정되지 않으면, 정상적인 동작이 어려울 뿐만 아니라, Application의 상품 등록이 실패할 수 있다. 
+
+### iap:api_version 설정  
+
+Application은 반드시 나열된 meta-data를 모두 설정 해야 한다.
+```xml
+<application ...... >
+   <meta-data
+      android:name="iap:api_version" 
+      android:value="4" />
+
+```
+
+## <span id="package">패키지</span>
+
+IAP SDK는 3개의 주요 패키지를 제공한다. com.skplanet.dodo 패키지만을 이용하여, 모든 구현이 가능하다.
+
+이전 버전에서는 구현에 도움을 주기 위해, helper와 pdu 패키지를 제공했었다. 하지만, API_VERSION 4 부터는 사용할 필요가 없다. 하위 호환성을 고려하여, 안정성을 강화하여 SDK에 포함 시켰다.
+
+|컴포넌트 |설명 |
+|-----|-----|
+|com.skplanet.dodo |구현을 위한 필수 클래스가 존재 
+|com.skplanet.dodo.helper |기존 샘플에서 제공하던 내용
+|com.skplanet.dodo.pdu |기존 샘플에서 제공하던 내용
+
+
+## <span id="class">클래스</span>
+
+IAP SDK는 IapPlugin 객체에 요청을 하고, 리스너를 통해서 결과를 전달 받는 비동기 방식을 사용하고 있다.
+
+IapPlugin 객체를 얻은 후, In-App 상품 구매 요청 호출/응답 결과에 따라 적합한 처리는 개발자가 Application 내부에 정의하여 구현해야 한다. 
+> 자세한 함수 및 메서드 설명과 샘플 코드는 [레퍼런스]()를 참조한다.
+
+### IapPlugin 클래스 설명
+
+원하는 요청을 할 수 있는 클래스이다. 
+중복 객체를 가질 수 있으며, 각 객체 별로 Development/Release가 설정 된다.
+사용이 종료 되면 exit() 메서드를 호출 해야 하며, 이후 IapPlugin에 요청을 하게 되면 런타임 Exception이 발생한다.
+
+``` Java
+/**
+ * 결제 요청
+ */
+String sendPaymentRequest(RequestCallbackImpl requestCallback, PaymentParams params)
+```
+
+``` Java
+/**
+ * 구매내역 조회
+ * 단일, 다중, 전체 상품 조회가 가능하다.
+ */
+String sendCommandPurchaseHistory(RequestCallbackImpl requestCallback, ProcessType type, String appId, String... productIds)
+```
+
+``` Java
+/**
+ * 상품정보 가져오기
+ */
+String sendCommandProductInfo(RequestCallbackImpl requestCallback, ProcessType type, String appId)
+```
+
+``` Java
+/**
+ * 구매 가능여부 체크
+ */
+String sendCommandCheckPurchasability(RequestCallbackImpl requestCallback, ProcessType type, String appId, String... productIds)
+```
+
+``` Java
+/**
+ * 구매한 상품 상태 변경
+ * 정액제 상품의 경우 가입 해지, 소멸성 상품의 경우 포읶트 차감 등을 요청
+ */
+String sendCommandChnageProductProperties(RequestCallbackImpl requestCallback, ProcessType type, String appId, String action, String... productIds)
+```
+
+``` Java
+/**
+ * 전자 영수증 검증을 위한 함수
+ */
+void sendVerifyReceiptRequest(VerifyReceiptResult callback, String txId, String appId, String signData)
+```
+
+``` Java
+/**
+ * 종료 함수
+ * 이후에는 send(요청) 불가 (IllegalStateException 발생)
+ */
+void exit()
+```
+
+
+### RequestCallbackImpl 클래스 설명
+
+요청 결과를 받기 위한 추상 클래스이다.
+해당 클래스를 구현하고, 객체를 생성하여 요청 시에 매개변수로 넘겨야 한다. 리스너는 WeakReference로 관리 되므로 메서드 내에서, 익명 클래스로 생성하여 넘기면 안된다.
+``` Java
+private RequestCallbackImpl mRequestCallbackImpl = new RequestCallbackImpl() {
+        @Override
+        protected void onResponse(Response response) {
+	        // 정상적인 응답을 받음
+        }
+
+        @Override
+        public void onError(String reqid, String errcode, String errmsg) {
+	        // 에러발생
+        }
+    };
+```
+
+
+### Response 클래스 설명
+
+응답 클래스 (결과를 객체 형태로 가지고 있음)이다. RequestCallbackImpl의 onResponse 호출(콜백) 시에 매개변수로 전달 된다.
+
+이 클래스는 서버로 부터 받은 String형태의 결과를 클래스의 형태로 변환한 것이다. 기존에는 helper 클래스를 통해서 개발자가 직접 변환하였으나, 이번 버전 부터는 변환 후 결과를 주는 것으로 수정 되었다.
+
+모든 필드는 public으로서 직접 접근이 가능하다. 모든 필드는 null 일 수 있다. 서버로 부터 정보를 받지 못한 부분에 대해서는 기본적으로 null이 셋팅 된다.
+
+``` Java
+public class Response {
+	public final String api_version;
+	public final String identifier;
+	public final String method;
+	public final Result result;
+	...
+}
+```
+
+``` Java
+public static class Result {
+	public final String message;
+	public final String code;
+	public final String txid;
+	public final String receipt;
+	public final Integer count;
+	public final List<Product> product;
+	...
+}
+```
+
+``` Java
+public static class Product {
+	public String appid;
+	public String id;
+	public String name;
+	public String type;
+	public String kind;
+	public Integer validity;
+	public Double price;
+	public String startDate;
+	public String endDate;
+	public Boolean purchasability;
+	public Status status;
+	...
+}
+```
+
+``` Java
+public static class Status {
+	public String code;
+	public String message;
+	...
+}
+```
+
+### ProcessType 클래스 설명
+
+요청 처리 타입을 정의한 enum클래스이다. 
+``` Java
+public enum ProcessType {
+    BACKGROUND_ONLY,
+    FOREGROUND_IF_NEEDED,
+}
+```
+
+기본적으로 `FOREGROUND_IF_NEEDED`을 설정을 추천한다.
+
+요청 처리 과정에서 Ui 노출이 필요한 경우가 있다.
+예를 들어,
+
+- 퍼미션 요구 화면
+- ONE store service 설치 요구 화면
+
+위와 같은 상황들이 존재한다. 이런 상황에 대해서 요청을 중지 시키고 에러를 받고 싶다면,  `BACKGROUND_ONLY`로 요청을 하면 된다.
+
+
+## <span id="class">샘플</span>
+
+상세한 것은 샘플프로젝트의 코드와 [레퍼런스]()를 참조한다.
+
+- 초기화
+
+```Java
+// 필드 선언
+private IapPlugin mPlugin;
+private RequestCallbackImpl mRequestCallbackImpl = new RequestCallbackImpl() {
+
+        @Override
+        protected void onResponse(Response response) {
+	        // 응답 성공
+        }
+
+        @Override
+        public void onError(String reqid, String errcode, String errmsg) {
+	        // 에러
+        }
+    };
+```
+
+- 결제 요청
+
+``` Java 
+mPlugin = IapPlugin.getPlugin(activity, IapPlugin.RELEASE_MODE);
+...
+
+// 결제를 위한 PaymentParams 객체 생성
+PaymentParams params = new PaymentParams.Builder("OA00123456", "0910012345").build();
+
+...
+
+// 결제 요청
+mPlugin.sendPaymentRequest(mRequestCallbackImpl, params);
+```
+
+- 구매 내역 조회
+
+``` Java
+mPlugin.sendCommandPurchaseHistory(mRequestCallbackImpl, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", "0910012345");
+```
+
+- 상품정보 가져오기
+
+``` Java
+mPlugin.sendCommandProductInfo(mRequestCallbackImpl, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456");
+```
+
+- 구매 가능여부 체크
+
+``` Java
+mPlugin.sendCommandCheckPurchasability(mRequestCallbackImpl, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", "0910012345");
+```
+
+- 구매한 상품 상태 변경
+
+``` Java
+mPlugin.sendCommandChnageProductProperties(mRequestCallbackImpl, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", Action.cancel_subscription.action(), "0910012345");
+```
+
+- 전자 영수증 검증을 위한 함수
+
+``` Java
+// 검증 결과를 받기 위한 리스너 생성
+private VerifyReceiptResult mVerifyReceiptResult = new VerifyReceiptResult() {
+
+        @Override
+        public void onResponse(final VerifyReceipt verifyReceipt) {
+            // 응답성공
+        }
+
+        @Override
+        public void onError() {
+	        // 에러
+        }
+    };
+    
+...
+
+// 전자 영수증 검증 요청
+mPlugin.sendVerifyReceiptRequest(mVerifyReceiptResult, response.result.txid, "OA00123456", response.result.receipt);
+```
+
 ## 에러 로그
 
+상세한 에러 코드는 [레퍼런스]()를 참조한다.
+
 ```java
-public void onError(String requestid, String errcode, String errmsg)
+public void onError(String reqid, String errcode, String errmsg)
 ```
 
-RequestCallback 인터페이스의 `onError()` 메서드로 에러 코드와 에러 메시지가 전달된다. 
+RequestCallbackImpl 클래스의 `onError()` 메서드로 에러 코드와 에러 메시지가 전달된다. 
 
 > onError 에러 코드, 메시지 정의는 [레퍼런스]()를 참고한다.
- - requestid 요청 아이디
+ - reqid 요청 아이디
 - errcode 실패 코드
 - errmsg 실패 메시지
 
