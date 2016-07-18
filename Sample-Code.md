@@ -599,5 +599,10 @@ http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action?DATE=2016
 **실패  Response**
 
 ```json
+{
+	"message":"전자 영수증 데이터가 유효하지 않습니다.", 
+	"detail":"9113",
+	"status":9
+}
 
 ```
