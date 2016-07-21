@@ -8,26 +8,29 @@
 IAP SDK 라이브러리와 샘플 코드, 가이드 문서는 아래에서 다운로드할 수 있다. 
 
 > * [ONE스토어 개발자센터](http://dev.onestore.co.kr/) > Support > 인앱결제 개발하기 > 다운로드 
-* [ONE스토어 깃허브](https://github.com/ONE-store/inapp-sdk)
+> * [ONE스토어 Github](https://github.com/ONE-store/inapp-sdk)
 
 IAP 라이브러리는 서비스 정책의 변경, 기능의 추가 또는 버그 패치를 목적으로 비 정기적으로 업데이트될 수 있다. IAP 라이브러리가 업데이트되면 ONE스토어 개발자센터에 공지사항으로 안내 되고, ONE스토어 개발자센터에 등록한 개발자들에게 e-mail 을 통해 공지한다.
 
-Application을 개발하는 시점에 ONE스토어 개발자센터에 등록되어 있는 최신의 라이브러리를 사용 하여 개발해야 한다. 그렇지 않으면, Application 내에서의 In-App Product 구매가 비정상적으로 동작할 수 있고, ONE스토어 개발자센터에 Application 등록이 불가할 수 있다.
+App을 개발하는 시점에 ONE스토어 개발자센터에 등록되어 있는 최신의 라이브러리를 사용 하여 개발해야 한다. 그렇지 않으면, App 내에서의 인앱 상품 구매가 비정상적으로 동작할 수 있고, ONE스토어 개발자센터에 App 등록이 불가할 수 있다.
 
 
 ## 인앱 상품 등록
 
-In-App Purchase 를 사용하기 위해서는 상품의 `AID`와 `인앱상품ID`가 반드시 필요하며, 따라서 사전에 개발자센터에 판매할 상품과 In-App 상품을 등록해야 한다. 
+IAP 를 사용하기 위해서는 상품의 `AID`와 `인앱상품ID`가 반드시 필요하며, 따라서 사전에 개발자센터에 판매할 상품과 인앱 상품을 등록해야 한다. 인앱상품의 종류는 아래와 같다.
 
-> 상품ID만 발급하면 되므로 APK파일을 미리 업로드 할 필요는 없다.
+> AID만 발급하면 되므로 APK파일을 미리 업로드 할 필요는 없다.
 
-ONE스토어 결제는 구글 IAB와 달리 인앱상품 Type 을 미리 구분해야 하며 개발사가 직접 consume 처리 개념이 따로 없다. 인앱상품의 종류는 아래와 같다.
+ONE스토어 결제는 구글 IAB와 달리 인앱상품 Type 을 미리 구분해야 하며 개발사가 직접 consume 처리 개념이 따로 없다. 
 
-* 소멸성 상품: 상시 재구매/반복구매가 가능한 상품타입, 구글과 달리 구매한 상품을 소모시키지 않아도 반복 재구매가 가능함. 
-* 영구성 상품: 한 번 구매한 뒤 재구매가 불가능한 상품 타입
-* 기간제 상품: 한 번 구매한 뒤 특정 기간 동안 재구매가 불가능한 상품 타입 (잔여기간은 SDK에서 query로 확인 가능함)
-* 월자동결제 상품: 최대 1년까지 매월 일정 금액이 자동결제가 되는 상품타입 (월정액 해지는 SDK에서 query로 상태변경 가능) 
+|구분|내용|비고|
+|-----|-----|-----|
+|소멸성 상품|상시 재구매/반복구매가 가능한 상품타입|consume하지 않아도 반복 재구매가 가능함|
+|영구성 상품|한 번 구매한 뒤 재구매가 불가능한 상품 타입||
+|기간제 상품|한 번 구매한 뒤 특정 기간 동안 재구매가 불가능한 상품 타입|잔여기간은 SDK에서 query로 확인 가능함|
+|월자동결제 상품|최대 1년까지 매월 일정 금액이 자동결제가 되는 상품타입 |월정액 해지는 SDK에서 query로 상태변경 가능|
 
+> 정식판 전환 상품은 사용을 권장하지 않음
 
 ### 등록 방법
 
@@ -38,40 +41,42 @@ ONE스토어 결제는 구글 IAB와 달리 인앱상품 Type 을 미리 구분�
  구글 플레이 개발자 콘솔, 네이버 앱스토어 개발자센터 등에서 다운로드 받은 인앱상품 목록(CSV)를 간단한 편집 후 한번에 등록할 수 있다.  
 
 > 1. 타사 개발자콘솔에서 인앱 상품 목록을 csv 로 다운로드 
-1. ONE스토어 개발자센터 업로드 양식 다운로드 
-	* 또는 [링크 클릭](http://dev.onestore.co.kr/devpoc/reference/attach/inapp-excel-sample-kr.xlsx/TstoreDevCenter/FAQ_googlePlay2ONEstore) 
-1. 타사에서 받은 CSV파일을 양식에 복사/붙여넣기
-1. 완성된 양식 파일(xls)를 ONE스토어 개발자센터에 업로드
-1. 등록된 인앱상품을 확인하여 `AID`와 `product_id`를 확인한다.
+> 1. ONE스토어 개발자센터 업로드 양식 다운로드 또는 [링크 클릭](http://dev.onestore.co.kr/devpoc/reference/attach/inapp-excel-sample-kr.xlsx/TstoreDevCenter/FAQ_googlePlay2ONEstore) **(그림 내 ①)**
+> 1. 타사에서 받은 CSV파일을 양식에 복사/붙여넣기
+> 1. 완성된 양식 파일(xls)를 ONE스토어 개발자센터에 업로드 **(그림 내 ②)**
+> 1. 등록된 인앱상품을 확인하여 `AID`와 `product_id`를 확인한다.
 
 
-![enter image description here](https://lh3.googleusercontent.com/-nq-lYbEzUJg/V4SciGV2nJI/AAAAAAAAe28/ptO9Wuomts0xFkEI3POzv32TXzhSuhZGwCKgB/s0/uploadIAPlist.png "uploadIAPlist.png")
+![enter image description here](https://lh3.googleusercontent.com/sK2udePTDkTIZHumxUKzfc3JxIlKoAWncpYo42dSYFuhU9NIhK7_eBq6pE-rMqVzX9MwB-us=s0 "001.png")
 
 #### 인앱 상품 개별 등록하기 
 
-*  ONE스토어 개발자센터에 로그인 한 후 Apps 메뉴에 들어가서 상품등록 버튼을 누른 후 상품을 등록한다.
+ONE스토어 개발자센터에 로그인 한 후 Apps 메뉴에 들어가서 상품등록 버튼을 누른 후 상품을 등록한다.
 
-![enter image description here](https://lh3.googleusercontent.com/ZsCJTDxDAtsAnvH_4PB_I47W9PjyAUG7UXmkInEyYdoBmgJFqQNfoCaNaHFUB-1H0eOFGw7v=s0 "addNewIAP-1.png")
+![enter image description here](https://lh3.googleusercontent.com/DQbVFwlRK04vIVZPJ7-tetTim8BRZCjpvQ7UGkSSgrGirI6Q2dz9zp72orb7JdnflAbm1i8w=s0 "002.png")
 
-* [상품현황]()페이지에서 등록한 Application을 선택하면 해당 AID를 확인할 수 있다.
+- - - 
+**In-App정보** 에서 인앱상품을 등록한다. 
+> 인앱상품 등록 전에 통장 등 정산정보를 먼저 등록해야 한다.
 
-![enter image description here](https://lh3.googleusercontent.com/uwng3QB_8zC7KpRGkhVroi3lIhuxzzDwaqqAZpQ5vEVJ4c7rENkUuE8ycliLs9GpTnakBrws=s0 "addNewIAP-2.png")
+![enter image description here](https://lh3.googleusercontent.com/XEK2WtvMaRG6mz9Nfmc0wW35AgOjFw0DlY6pEf4JdYkvGOTeDS1d01eK6-XV_YoKew7YVzAk=s0 "004.png")
 
-* [In-App상품 정보]()에서 를 통합 개발자센터에 등록한다.
- * 등록한 어플리케이션을 선택하고, In-App 정보 메뉴를 선택한다.
- * 만약 정산정보가 등록되어있지 않은 경우 정산정보를 등록하여야 한다.
+- - - 
 
-![enter image description here](https://lh3.googleusercontent.com/UI7QQk2BgNZuq2heR6E5CKSTve1mGJGISldLPYlmLMrTI9G89GvvyPGhU3OP1TZd-rNhmenN=s0 "addNewIAP-3.png")
+상품등록을 클릭하여 어플리케이션에서 판매할 상품 정보를 등록한다.
 
-* 상품등록을 클릭하여 어플리케이션에서 판매할 상품 정보를 등록한다.
- * 상품제목은 판매할 상품의 제목을 입력하고, 해당 상품의 종류를 선택하여 입력한다.
- * 인앱 상품경로는 추후 통합 개발자센터 검증시 이용되는 정보이므로 해당 상품이 위치한 경로를 입력한다.
- * 상품가격은 부가세 포함 금액을 입력한다.
- * 모든 입력이 완료되었으면 저장 버튼을 클릭한다.
+* 상품제목은 판매할 상품의 제목을 입력하고, 해당 상품의 종류를 선택하여 입력한다.
+* 인앱 상품경로는 추후 통합 개발자센터 검증시 이용되는 정보이므로 해당 상품이 위치한 경로를 입력한다.
+* 상품가격은 부가세 포함 금액을 입력한다.
+* 모든 입력이 완료되었으면 저장 버튼을 클릭한다.
+
+![enter image description here](https://lh3.googleusercontent.com/yoMoUFBk1kJV8Jq0DfQDg92vHtJjz3EbvVuR1zz0OsBWZyHs7NZKo0PNcjvZ9zwTVCqfyHD2=s0 "005.png")
+
+- - - 
+등록된 인앱상품을 확인하여 `AID`와 `product_id`를 확인한다.
 
 ![enter image description here](https://lh3.googleusercontent.com/ZyMhkXsZQqIwmYcsFeijrBodPSgNloYqR1k7G86Yn0ufY3eAeoFhBg7zDAmSRRiIRti7XLHG=s0 "addNewIAP-4.png")
 
-* 등록된 인앱상품을 확인하여 `AID`와 `product_id`를 확인한다.
 
 ## ONE스토어 및 서비스 앱 다운로드
 
@@ -87,41 +92,41 @@ IAP SDK를 적용 하기에 앞서, 모델을 고려 할 필요가 있다.
 
  - IAP SDK를 통해 구매(결제)
  - 구매(결제)에 대한 인증
- - Application 내에서 권한을 얻는 방식
+ - App 내에서 권한을 얻는 방식
 
 ## Built-in Model
 
-본 방식은 Application Server와의 접속 없이, Smart Phone에 설치된 Application 단독으로 In-App Product를 즉시 제공하고자 할 경우에 사용된다.
+본 방식은 App Server와의 접속 없이, Smart Phone에 설치된 App 단독으로 인앱 상품를 즉시 제공하고자 할 경우에 사용된다.
 
-Application 내에 In-App Product가 내장되어 있고, 결제가 완료되면 Application내에서 구매한 In-App Product의 사용 잠금을 해제하는 방식이다. 
+App 내에 인앱 상품가 내장되어 있고, 결제가 완료되면 App내에서 구매한 인앱 상품의 사용 잠금을 해제하는 방식이다. 
 
 ![enter image description here](https://lh3.googleusercontent.com/VrtIMYLeKmad22GZ0yBBLcDA2p5kEQsDm-deeAK3kAF8FlrBoJctud-4Zjbi_t1E9hsO3V4W=s0 "Built-in Model.png")
 
 **Flow**
-> 1.  Application은 IAP API를 호출하여 결제 요청한다.
+> 1.  App은 IAP API를 호출하여 결제 요청한다.
 1.  IAP Plug-in은 IAP Server에 결제 요청을 송신하고 IAP Server는 결제 요청 처리 후 결제 결과를 전달한다.
-1. IAP Plug-in 은 결제 결과를 Application에게 전달한다.
-1.  구매한 In-App Product의 사용을 승인한다.
+1. IAP Plug-in 은 결제 결과를 App에게 전달한다.
+1.  구매한 인앱 상품의 사용을 승인한다.
 >> [강력 권고 흐름(Flow)]
->3-1, 3-2 애플리케이션은 결제 결과 수신 후, IAP 서버에 [구매 재확인 요청]() 후 In-App Product의 사용을 승인한다.
+>3-1, 3-2 애플리케이션은 결제 결과 수신 후, **TxID 전자영수증 검증** 후 인앱 상품의 사용을 승인한다.
 
 ## Server Model
 
-In-App Product의 결제 완료 후, Application에서 개발사의  Application Server로 접속하여 In-App Product에 대한 사용 권한을 요청하고 허가를 받거나 해당 상품을 다운로드 할 필요성이 있을 때 사용하는 방식이다. 
+인앱 상품의 결제 완료 후, App에서 개발사의  App Server로 접속하여 인앱 상품에 대한 사용 권한을 요청하고 허가를 받거나 해당 상품을 다운로드 할 필요성이 있을 때 사용하는 방식이다. 
 
-ONE스토어에서는 Application Server에서 사용 권한 확인을 위해 실시간으로 IAP Server에 구매 이력 조회를 할 수 있도록 [구매이력 조회 Interface](Tools_IAP#HAD6CB9E4C774B825C870D68CInterface)를 제공한다. 
+ONE스토어에서는 App Server에서 사용 권한 확인을 위해 실시간으로 IAP Server에 구매 이력 조회를 할 수 있도록 **TID 구매내역 조회 API** 및 **TxID 전자영수증 검증 API** 를 제공한다. 
 
 ![enter image description here](https://lh3.googleusercontent.com/t-20KLVODEpobQE1e6KYFozl9V6ewxrhQyGsUqg4TUKZyRoEA7DS0BcgujEaXwEDhmMOX4sv=s0 "Server Model.png")
 
 **Flow**
-> 1.  Application은 IAP API를 호출하여 결제 요청한다.
-1.  IAP Plug-in은 IAP Server에 결제 요청을 송신하고 IAP Server는 결제 요청 처리 후 결제 결과를 전달한다.
-1.  IAP Plug-in 은 결제 결과를 Application에게 전달한다.
-1.  Application은 Application Server에 구매한 In-App Product의 권한 확인을 요청한다.
-1. Application Server에서 사용 권한을 확인한다.
-1. Application Server의 권한 확인 결과에 따라 In-App Product의 사용을 승인한다.
->> [강력 권고 흐름(Flow)]
-5-1 Application Server는 IAP 서버에 구매 재확인 요청 후 In-App Product의 사용을 승인한다.
+> 1.  App은 IAP API를 호출하여 결제 요청한다.
+> 1.  IAP Plug-in은 IAP Server에 결제 요청을 송신하고 IAP Server는 결제 요청 처리 후 결제 결과를 전달한다.
+> 1.  IAP Plug-in 은 결제 결과를 App에게 전달한다.
+> 1.  App은 App Server에 구매한 인앱 상품의 권한 확인을 요청한다.
+> 1. App Server에서 사용 권한을 확인한다.
+> 1. App Server의 권한 확인 결과에 따라 인앱 상품의 사용을 승인한다.
+> > [강력 권고 흐름(Flow)]
+> >  5-1 App Server는 IAP 서버에 구매 재확인 요청 후 인앱 상품의 사용을 승인한다.
 
 
 # 인앱결제 구현 (IAP SDK 적용)
@@ -134,31 +139,31 @@ IAP SDK는 애플리케이션에서 ONE스토어 IAP를 사용할 수 있도록 
 
 Android용 Java 라이브러리 형태로 제공되며 아래와 같은 구조로 되어 있다.
 
-```java
+```{java}
 Onestore_IAP_API
 L release
-	L libs
-		L iap_plugin_[version].aar
-		L iap_plugin_[version].jar
+    L libs
+        L iap_plugin_[version].aar
+        L iap_plugin_[version].jar
 L sample
 ```
 
 
 ## <span id="lib_setting">라이브러리(Library) 설정</span>
-IAP SDK에 포함되어 있는 라이브러리를 Application 적절히 위치시킨다.
+IAP SDK에 포함되어 있는 라이브러리를 App 적절히 위치시킨다.
 
 > ex: [Project폴더]/app/libs/
 
 빌드스크립트(ex: app/build.gradle)파일에 라이브러리를 포함 할 수 있도록 설정한다.
 
  - Java Library (.jar)
-```gradle
+```{gradle}
 dependencies {
     compile files('libs/iap_plugin_v16.01.00.jar')
 }
 ```
  - Android Library (.aar)
-```gradle
+```{gradle}
 allprojects {
     repositories {
         flatDir {
@@ -172,23 +177,23 @@ dependencies {
 }
 ```
 
-## <span id="androidmanifest"> AndroidManifest.xml 설정</span>
+## AndroidManifest.xml 설정
 
 
-IAP 모듈이 정상 동작하기 위해 `AndroidManifest.xml` 파일에 `IAP 버전 정보`을 반드시 설정되어야 한다. 아래의 내용이 설정되지 않으면, 정상적인 동작이 어려울 뿐만 아니라, Application의 상품 등록이 실패할 수 있다. 
+IAP 모듈이 정상 동작하기 위해 `AndroidManifest.xml` 파일에 `IAP 버전 정보`을 반드시 설정되어야 한다. 아래의 내용이 설정되지 않으면, 정상적인 동작이 어려울 뿐만 아니라, App의 상품 등록이 실패할 수 있다. 
 
 ### iap:api_version 설정  
 
-Application은 반드시 나열된 meta-data를 모두 설정 해야 한다.
-```xml
-<application ...... >
+App은 반드시 나열된 meta-data를 모두 설정 해야 한다.
+```{xml}
+<App ...... >
    <meta-data
       android:name="iap:api_version" 
       android:value="4" />
 
 ```
 
-## <span id="package">패키지</span>
+## 패키지
 
 IAP SDK는 3개의 주요 패키지를 제공한다. com.skplanet.dodo 패키지만을 이용하여, 모든 구현이 가능하다.
 
@@ -201,12 +206,12 @@ IAP SDK는 3개의 주요 패키지를 제공한다. com.skplanet.dodo 패키지
 |com.skplanet.dodo.pdu |기존 샘플에서 제공하던 내용
 
 
-## <span id="class">클래스</span>
+## 클래스
 
 IAP SDK는 IapPlugin 객체에 요청을 하고, 리스너를 통해서 결과를 전달 받는 비동기 방식을 사용하고 있다.
 
-IapPlugin 객체를 얻은 후, In-App 상품 구매 요청 호출/응답 결과에 따라 적합한 처리는 개발자가 Application 내부에 정의하여 구현해야 한다. 
-> 자세한 함수 및 메서드 설명과 샘플 코드는 [레퍼런스]()를 참조한다.
+IapPlugin 객체를 얻은 후, 인앱 상품 구매 요청 호출/응답 결과에 따라 적합한 처리는 개발자가 App 내부에 정의하여 구현해야 한다. 
+> 자세한 함수 및 메서드 설명과 샘플 코드는 레퍼런스 문서를 참조한다.
 
 ### IapPlugin 클래스 설명
 
@@ -214,14 +219,16 @@ IapPlugin 객체를 얻은 후, In-App 상품 구매 요청 호출/응답 결과
 중복 객체를 가질 수 있으며, 각 객체 별로 Development/Release가 설정 된다.
 사용이 종료 되면 exit() 메서드를 호출 해야 하며, 이후 IapPlugin에 요청을 하게 되면 런타임 Exception이 발생한다.
 
-``` Java
+```{java}
+
 /**
  * 결제 요청
  */
 String sendPaymentRequest(RequestCallbackImpl requestCallback, PaymentParams params)
 ```
 
-``` Java
+```{java}
+
 /**
  * 구매내역 조회
  * 단일, 다중, 전체 상품 조회가 가능하다.
@@ -229,21 +236,24 @@ String sendPaymentRequest(RequestCallbackImpl requestCallback, PaymentParams par
 String sendCommandPurchaseHistory(RequestCallbackImpl requestCallback, ProcessType type, String appId, String... productIds)
 ```
 
-``` Java
+```{java}
+
 /**
  * 상품정보 가져오기
  */
 String sendCommandProductInfo(RequestCallbackImpl requestCallback, ProcessType type, String appId)
 ```
 
-``` Java
+```{java}
+
 /**
  * 구매 가능여부 체크
  */
 String sendCommandCheckPurchasability(RequestCallbackImpl requestCallback, ProcessType type, String appId, String... productIds)
 ```
 
-``` Java
+```{java}
+
 /**
  * 구매한 상품 상태 변경
  * 정액제 상품의 경우 가입 해지, 소멸성 상품의 경우 포읶트 차감 등을 요청
@@ -251,14 +261,16 @@ String sendCommandCheckPurchasability(RequestCallbackImpl requestCallback, Proce
 String sendCommandChnageProductProperties(RequestCallbackImpl requestCallback, ProcessType type, String appId, String action, String... productIds)
 ```
 
-``` Java
+```{java}
+
 /**
  * 전자 영수증 검증을 위한 함수
  */
 void sendVerifyReceiptRequest(VerifyReceiptResult callback, String txId, String appId, String signData)
 ```
 
-``` Java
+```{java}
+
 /**
  * 종료 함수
  * 이후에는 send(요청) 불가 (IllegalStateException 발생)
@@ -271,16 +283,17 @@ void exit()
 
 요청 결과를 받기 위한 추상 클래스이다.
 해당 클래스를 구현하고, 객체를 생성하여 요청 시에 매개변수로 넘겨야 한다. 리스너는 WeakReference로 관리 되므로 메서드 내에서, 익명 클래스로 생성하여 넘기면 안된다.
-``` Java
+```{java}
+
 private RequestCallbackImpl mRequestCallbackImpl = new RequestCallbackImpl() {
         @Override
         protected void onResponse(Response response) {
-	        // 정상적인 응답을 받음
+            // 정상적인 응답을 받음
         }
 
         @Override
         public void onError(String reqid, String errcode, String errmsg) {
-	        // 에러발생
+            // 에러발생
         }
     };
 ```
@@ -294,57 +307,62 @@ private RequestCallbackImpl mRequestCallbackImpl = new RequestCallbackImpl() {
 
 모든 필드는 public으로서 직접 접근이 가능하다. 모든 필드는 null 일 수 있다. 서버로 부터 정보를 받지 못한 부분에 대해서는 기본적으로 null이 셋팅 된다.
 
-``` Java
+```{java}
+
 public class Response {
-	public final String api_version;
-	public final String identifier;
-	public final String method;
-	public final Result result;
-	...
+    public final String api_version;
+    public final String identifier;
+    public final String method;
+    public final Result result;
+    ...
 }
 ```
 
-``` Java
+```{java}
+
 public static class Result {
-	public final String message;
-	public final String code;
-	public final String txid;
-	public final String receipt;
-	public final Integer count;
-	public final List<Product> product;
-	...
+    public final String message;
+    public final String code;
+    public final String txid;
+    public final String receipt;
+    public final Integer count;
+    public final List<Product> product;
+    ...
 }
 ```
 
-``` Java
+```{java}
+
 public static class Product {
-	public String appid;
-	public String id;
-	public String name;
-	public String type;
-	public String kind;
-	public Integer validity;
-	public Double price;
-	public String startDate;
-	public String endDate;
-	public Boolean purchasability;
-	public Status status;
-	...
+    public String appid;
+    public String id;
+    public String name;
+    public String type;
+    public String kind;
+    public Integer validity;
+    public Double price;
+    public String startDate;
+    public String endDate;
+    public Boolean purchasability;
+    public Status status;
+    ...
 }
 ```
 
-``` Java
+```{java}
+
 public static class Status {
-	public String code;
-	public String message;
-	...
+    public String code;
+    public String message;
+    ...
 }
 ```
 
 ### ProcessType 클래스 설명
 
 요청 처리 타입을 정의한 enum클래스이다. 
-``` Java
+```{java}
+
 public enum ProcessType {
     BACKGROUND_ONLY,
     FOREGROUND_IF_NEEDED,
@@ -368,26 +386,27 @@ public enum ProcessType {
 
 - 초기화
 
-```Java
+```{java}
 // 필드 선언
 private IapPlugin mPlugin;
 private RequestCallbackImpl mRequestCallbackImpl = new RequestCallbackImpl() {
 
         @Override
         protected void onResponse(Response response) {
-	        // 응답 성공
+            // 응답 성공
         }
 
         @Override
         public void onError(String reqid, String errcode, String errmsg) {
-	        // 에러
+            // 에러
         }
     };
 ```
 
 - 결제 요청
 
-``` Java 
+```{java}
+ 
 mPlugin = IapPlugin.getPlugin(activity, IapPlugin.RELEASE_MODE);
 ...
 
@@ -402,31 +421,36 @@ mPlugin.sendPaymentRequest(mRequestCallbackImpl, params);
 
 - 구매 내역 조회
 
-``` Java
+```{java}
+
 mPlugin.sendCommandPurchaseHistory(mRequestCallbackImpl, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", "0910012345");
 ```
 
 - 상품정보 가져오기
 
-``` Java
+```{java}
+
 mPlugin.sendCommandProductInfo(mRequestCallbackImpl, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456");
 ```
 
 - 구매 가능여부 체크
 
-``` Java
+```{java}
+
 mPlugin.sendCommandCheckPurchasability(mRequestCallbackImpl, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", "0910012345");
 ```
 
 - 구매한 상품 상태 변경
 
-``` Java
+```{java}
+
 mPlugin.sendCommandChnageProductProperties(mRequestCallbackImpl, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", Action.cancel_subscription.action(), "0910012345");
 ```
 
 - 전자 영수증 검증을 위한 함수
 
-``` Java
+```{java}
+
 // 검증 결과를 받기 위한 리스너 생성
 private VerifyReceiptResult mVerifyReceiptResult = new VerifyReceiptResult() {
 
@@ -437,7 +461,7 @@ private VerifyReceiptResult mVerifyReceiptResult = new VerifyReceiptResult() {
 
         @Override
         public void onError() {
-	        // 에러
+            // 에러
         }
     };
     
@@ -451,21 +475,22 @@ mPlugin.sendVerifyReceiptRequest(mVerifyReceiptResult, response.result.txid, "OA
 
 상세한 에러 코드는 [레퍼런스]()를 참조한다.
 
-```java
+```{java}
 public void onError(String reqid, String errcode, String errmsg)
 ```
 
 RequestCallbackImpl 클래스의 `onError()` 메서드로 에러 코드와 에러 메시지가 전달된다. 
 
 > onError 에러 코드, 메시지 정의는 [레퍼런스]()를 참고한다.
- - reqid 요청 아이디
+> 
+- reqid 요청 아이디
 - errcode 실패 코드
 - errmsg 실패 메시지
 
 
 # 인앱결제 테스트
 
-Application에 In-App SDK 적용이 완료되었으면 검증을 요청하기 전에 반드시 Self Test 과정을 거쳐야한다.
+App에 In-App SDK 적용이 완료되었으면 검증을 요청하기 전에 반드시 Self Test 과정을 거쳐야한다.
 정상적인 테스트 결과로 생성된 과금 로그와 구매 내역이 있어야 개발자센터에서의 검수 절차를 거쳐 상품 판매를 개시할 수 있다.
 
 
@@ -493,11 +518,11 @@ selfTest 를 하기 어려운 해외개발사 또는 ONE스토어 미지원 단�
 
 ## 인앱상품 테스트 설정
 
-Self Test Pop-Up 창의 [상품별 설정] 탭에서는 테스트하고자 하는 Application의 In-App Product 리스트가 표로 나타난다. 리스트에서 시험하고자 하는 임의의 In-App Product를 선택하여 개별 In-App Product 시험 환경 설정 페이지로 이동한다. 이동 방법은 인앱 상품의 제목을 선택하여 클릭하면 된다.
+Self Test Pop-Up 창의 [상품별 설정] 탭에서는 테스트하고자 하는 App의 인앱 상품 리스트가 표로 나타난다. 리스트에서 시험하고자 하는 임의의 인앱 상품를 선택하여 개별 인앱 상품 시험 환경 설정 페이지로 이동한다. 이동 방법은 인앱 상품의 제목을 선택하여 클릭하면 된다.
 
 ![enter image description here](https://lh3.googleusercontent.com/3wS09mqbDeONT9-VVc_E25CubpX2OiY4lXvYe08QT5zXJ_YQqcTm1p41wIpqDNkKov68kUnY=s0 "Tools_IAP-2.png")
 
-In-App Product 시험 환경 설정 페이지에서는 다양한 결제 상황을 선택하면서 시험해 볼 수 있다. [결과설정]에 제시된 값들 중 하나를 선택하여 [저장] 버튼을 누르면 앞서의 In-App Product 목록 화면으로 이동한다.
+인앱 상품 시험 환경 설정 페이지에서는 다양한 결제 상황을 선택하면서 시험해 볼 수 있다. [결과설정]에 제시된 값들 중 하나를 선택하여 [저장] 버튼을 누르면 앞서의 인앱 상품 목록 화면으로 이동한다.
 
 [결과설정]에서 "정상"을 선택했을 때만 과금이 이루어지고, 나머지 값을 선택하면 과금이 이루어 지지 않아야 한다.
 
@@ -505,7 +530,7 @@ In-App Product 시험 환경 설정 페이지에서는 다양한 결제 상황�
 
 ## 테스트 진행
 
-개발 완료한 Application을 실행한 뒤 결과설정을 완료한 In-App상품을 구매하여 테스트한다.  결제가 성공하면 해당 In-App상품의 테스트 결과가 아래와 같이 Y로 변경된다.
+개발 완료한 App을 실행한 뒤 결과설정을 완료한 In-App상품을 구매하여 테스트한다.  결제가 성공하면 해당 In-App상품의 테스트 결과가 아래와 같이 Y로 변경된다.
 
 ![enter image description here](https://lh3.googleusercontent.com/RugIQ6__jI9BaeF8LkyY4qRHaKfBT5dztPkTyzCt48q0yk4QEWMVpUBjp0mglV0z-ux3A2e7=s0 "Tools_IAP-4.png")
 
@@ -523,16 +548,16 @@ Self Test Pop-up 창의 [과금 로그 조회] 탭에서는 이전 단계에서 
 
 # 검증 요청 
 
-IAP 상품은 ONE개발자센터의 App 검증을 통해서 상용 결제 테스트를 완료해야만 배포 및 판매가 가능하다. Self Test가 완료되면, 개발자는 Application에 적용된 **개발용 서버 세팅을 상용 서버 세팅으로 변경**하여 빌드한 다음 검증을 요청한다. 
+IAP 상품은 ONE개발자센터의 App 검증을 통해서 상용 결제 테스트를 완료해야만 배포 및 판매가 가능하다. Self Test가 완료되면, 개발자는 App에 적용된 **개발용 서버 세팅을 상용 서버 세팅으로 변경**하여 빌드한 다음 검증을 요청한다. 
 
 > 인앱 상품의 테스트 결과가 `Y`가 아닌 상품이  하나라도 있으면 검증 요청 버튼이 활성화 되지 않는다. 
 > > 보다 상세한 내용은 [상품 등록 가이드]() 를 참고
 
-```java
+```{java}
 @Override
 public void onAttach(Activity activity) {
-	super.onAttach(activity);
-	mPlugin = IapPlugin.getPlugin(activity, "release");
+    super.onAttach(activity);
+    mPlugin = IapPlugin.getPlugin(activity, "release");
 }
 ```
 
