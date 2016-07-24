@@ -303,7 +303,7 @@ private RequestCallbackImpl mRequestCallbackImpl = new RequestCallbackImpl() {
 
 응답 클래스 (결과를 객체 형태로 가지고 있음)이다. RequestCallbackImpl의 onResponse 호출(콜백) 시에 매개변수로 전달 된다.
 
-이 클래스는 서버로 부터 받은 String형태의 결과를 클래스의 형태로 변환한 것이다. 기존에는 helper 클래스를 통해서 개발자가 직접 변환하였으나, 이번 버전 부터는 변환 후 결과를 주는 것으로 수정 되었다.
+이 클래스는 서버로 부터 받은 String형태의 결과를 클래스의 형태로 변환한 것이다. 기존에는 샘플프로젝트의 helper 패키지를 통해서 개발자가 직접 변환하였으나, 이번 버전 부터는 변환 후 결과를 주는 것으로 수정 되었다.
 
 모든 필드는 public으로서 직접 접근이 가능하다. 모든 필드는 null 일 수 있다. 서버로 부터 정보를 받지 못한 부분에 대해서는 기본적으로 null이 셋팅 된다.
 
