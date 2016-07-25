@@ -382,7 +382,7 @@ public enum ProcessType {
 
 ## <span id="exampl">Example</span>
 
-상세한 것은 샘플프로젝트의 코드와 [레퍼런스]()를 참조한다.
+상세한 것은 샘플프로젝트의 코드와 [레퍼런스](./Reference-(SDK))를 참조한다.
 
 - 초기화
 
@@ -577,4 +577,3 @@ public void onAttach(Activity activity) {
 2. 개발자센터 > 직접 문의하기 > 고객VOC > 상세보기(팝업)
 
 보다 상세한 내용은 [고객관리]()가이드를 참고한다. 
-
