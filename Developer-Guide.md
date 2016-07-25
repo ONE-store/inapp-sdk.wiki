@@ -211,7 +211,7 @@ IAP SDK는 3개의 주요 패키지를 제공한다. com.skplanet.dodo 패키지
 IAP SDK는 IapPlugin 객체에 요청을 하고, 리스너를 통해서 결과를 전달 받는 비동기 방식을 사용하고 있다.
 
 IapPlugin 객체를 얻은 후, 인앱 상품 구매 요청 호출/응답 결과에 따라 적합한 처리는 개발자가 App 내부에 정의하여 구현해야 한다. 
-> 자세한 함수 및 메서드 설명과 샘플 코드는 레퍼런스 문서를 참조한다.
+> 자세한 함수 및 메서드 설명은 [레퍼런스](./Reference-(SDK))와 [샘플코드](./Sample-Code) 문서를 참조한다.
 
 ### IapPlugin 클래스 설명
 
@@ -382,7 +382,7 @@ public enum ProcessType {
 
 ## <span id="exampl">Example</span>
 
-상세한 것은 샘플프로젝트의 코드와 [레퍼런스](./Reference-(SDK))를 참조한다.
+상세한 것은 샘플프로젝트의 코드와 [레퍼런스](./Reference-(SDK)), [샘플코드](./Sample-Code)를 참조한다.
 
 - 초기화
 
@@ -473,7 +473,7 @@ mPlugin.sendVerifyReceiptRequest(mVerifyReceiptResult, response.result.txid, "OA
 
 ## 에러 로그
 
-상세한 에러 코드는 [레퍼런스]()를 참조한다.
+상세한 에러 코드는 [레퍼런스(에러코드)](./Reference-(ErrorCode))를 참조한다.
 
 ```{java}
 public void onError(String reqid, String errcode, String errmsg)
@@ -481,7 +481,7 @@ public void onError(String reqid, String errcode, String errmsg)
 
 RequestCallbackImpl 클래스의 `onError()` 메서드로 에러 코드와 에러 메시지가 전달된다. 
 
-> onError 에러 코드, 메시지 정의는 [레퍼런스]()를 참고한다.
+> onError 에러 코드, 메시지 정의는 [레퍼런스](./Reference-(ErrorCode))를 참고한다.
 > 
 - reqid 요청 아이디
 - errcode 실패 코드
