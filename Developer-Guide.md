@@ -380,35 +380,40 @@ public enum ProcessType {
 위와 같은 상황들이 존재한다. 이런 상황에 대해서 요청을 중지 시키고 에러를 받고 싶다면,  `BACKGROUND_ONLY`로 요청을 하면 된다.
 
 
-## <span id="exampl">Example</span>
+## <span id="example_request">Example(요청)</span>
 
 상세한 것은 샘플프로젝트의 코드와 [레퍼런스](./Reference-(SDK)), [샘플코드](./Sample-Code)를 참조한다.
 
 - 초기화
 
 ```{java}
+
 // 필드 선언
 private IapPlugin mPlugin;
 private RequestCallbackImpl mRequestCallbackImpl = new RequestCallbackImpl() {
 
-        @Override
-        protected void onResponse(Response response) {
-            // 응답 성공
-        }
+	@Override
+    protected void onResponse(Response response) {
+    // 응답
+    }
 
-        @Override
-        public void onError(String reqid, String errcode, String errmsg) {
-            // 에러
-        }
-    };
+    @Override
+    public void onError(String reqid, String errcode, String errmsg) {
+        // 에러
+    }
+    
+};
+
+...
+
+// 요청을 위한 객체 획득
+mPlugin = IapPlugin.getPlugin(activity, IapPlugin.RELEASE_MODE);
+
 ```
 
 - 결제 요청
 
 ```{java}
- 
-mPlugin = IapPlugin.getPlugin(activity, IapPlugin.RELEASE_MODE);
-...
 
 // 결제를 위한 PaymentParams 객체 생성
 PaymentParams params = new PaymentParams.Builder("OA00123456", "0910012345").build();
@@ -417,6 +422,7 @@ PaymentParams params = new PaymentParams.Builder("OA00123456", "0910012345").bui
 
 // 결제 요청
 mPlugin.sendPaymentRequest(mRequestCallbackImpl, params);
+
 ```
 
 - 구매 내역 조회
@@ -424,6 +430,7 @@ mPlugin.sendPaymentRequest(mRequestCallbackImpl, params);
 ```{java}
 
 mPlugin.sendCommandPurchaseHistory(mRequestCallbackImpl, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", "0910012345");
+
 ```
 
 - 상품정보 가져오기
@@ -431,6 +438,7 @@ mPlugin.sendCommandPurchaseHistory(mRequestCallbackImpl, ProcessType.FOREGROUND_
 ```{java}
 
 mPlugin.sendCommandProductInfo(mRequestCallbackImpl, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456");
+
 ```
 
 - 구매 가능여부 체크
@@ -438,6 +446,7 @@ mPlugin.sendCommandProductInfo(mRequestCallbackImpl, ProcessType.FOREGROUND_IF_N
 ```{java}
 
 mPlugin.sendCommandCheckPurchasability(mRequestCallbackImpl, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", "0910012345");
+
 ```
 
 - 구매한 상품 상태 변경
@@ -445,6 +454,7 @@ mPlugin.sendCommandCheckPurchasability(mRequestCallbackImpl, ProcessType.FOREGRO
 ```{java}
 
 mPlugin.sendCommandChnageProductProperties(mRequestCallbackImpl, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", Action.cancel_subscription.action(), "0910012345");
+
 ```
 
 - 전자 영수증 검증을 위한 함수
@@ -454,22 +464,164 @@ mPlugin.sendCommandChnageProductProperties(mRequestCallbackImpl, ProcessType.FOR
 // 검증 결과를 받기 위한 리스너 생성
 private VerifyReceiptResult mVerifyReceiptResult = new VerifyReceiptResult() {
 
-        @Override
-        public void onResponse(final VerifyReceipt verifyReceipt) {
-            // 응답성공
-        }
+    @Override
+    public void onResponse(final VerifyReceipt verifyReceipt) {
+        // 응답성공
+    }
 
-        @Override
-        public void onError() {
-            // 에러
-        }
-    };
+    @Override
+    public void onError() {
+        // 에러
+    }
+};
     
 ...
 
 // 전자 영수증 검증 요청
 mPlugin.sendVerifyReceiptRequest(mVerifyReceiptResult, response.result.txid, "OA00123456", response.result.receipt);
+
 ```
+
+
+
+## <span id="example_request">Example(결과)</span>
+
+상세한 것은 샘플프로젝트의 코드와 [레퍼런스](./Reference-(SDK)), [샘플코드](./Sample-Code)를 참조한다.
+
+- 결제 응답
+
+```{java}
+
+@Override
+protected void onResponse(Response response) {
+	// 성공코드
+	final String successCode = "0000";	
+	
+	// 성공확인
+	if (successCode.equals(response.result.code)) {
+		// 결제 성공
+	}
+}
+
+```
+
+- 구매 내역 조회
+
+```{java}
+
+@Override
+protected void onResponse(Response response) {
+	final String successCode = "0000"; // 조회 성공코드
+	if (successCode.equals(response.result.code)) {
+		// 특정 상품 구매 내역 확인
+		// 결과에는 복수개 상품이 존재 하므로, 원하는 상품을 획득
+        for (Response.Product p : response.result.product) {
+            // 상품 인증성공 체크
+            final String successStatusCode = "PH00";
+            if (successStatusCode.equals(p.status.code)) {
+                // Product p에서 원하는 정보를 획득
+            }
+        }
+	}
+}
+
+```
+
+- 상품정보 가져오기
+
+```{java}
+
+@Override
+protected void onResponse(Response response) {
+	final String successCode = "0000"; // 조회 성공코드
+	if (successCode.equals(response.result.code)) {
+		// 특정 상품 정보 확인
+		// 결과에는 복수개 상품이 존재 하므로, 원하는 상품을 획득
+        for (Response.Product p : response.result.product) {
+	        // Product p에서 원하는 정보를 획득
+        }
+	}
+}
+
+```
+
+- 구매 가능여부 체크
+
+```{java}
+
+@Override
+protected void onResponse(Response response) {
+	final String successCode = "0000"; // 조회 성공코드
+	if (successCode.equals(response.result.code)) {
+		if (response.result.product != null && response.result.product.size() > 0) {
+            Response.Product p = response.result.product.get(0);
+			if (p.purchasability) {
+				// 구매가능
+            }
+        }
+	}
+}
+
+```
+
+- 구매한 상품 상태 변경
+
+```{java}
+
+@Override
+protected void onResponse(Response response) {
+	final String successCode = "0000"; // 조회 성공코드
+    if (successCode.equals(response.result.code)) {
+        if (response.result.product != null && response.result.product.size() > 0) {
+            Response.Product p = response.result.product.get(0);
+            final String successStatusCode = "CS00"; // 상품 상태 변경 성공 결과 코드
+            if (successStatusCode.equals(p.status)) {
+                // 자동 결제 상품 해지
+            }
+        }
+    }
+}
+
+```
+
+```{java}
+
+@Override
+protected void onResponse(Response response) {
+	final String successCode = "0000"; // 조회 성공코드
+    if (successCode.equals(response.result.code)) {
+        if (response.result.product != null && response.result.product.size() > 0) {
+            Response.Product p = response.result.product.get(0);
+            final String successStatusCode = "SP00"; // 상품 상태 변경 성공 결과 코드
+            if (successStatusCode.equals(p.status)) {
+                // 아이템 차감 성공
+            }
+        }
+    }
+}
+
+```
+
+- 전자 영수증 검증을 위한 함수
+
+```{java}
+
+@Override
+public void onResponse(final VerifyReceipt verifyReceipt) {
+    // 성공코드
+    final Integer successStatusCode = 0;
+    final String successDetailCode = "0000";
+    if (successStatusCode == verifyReceipt.status && successDetailCode.equals(verifyReceipt.detail)) {
+        if (verifyReceipt.product != null && verifyReceipt.product.size() > 0) {
+            VerifyReceipt.Product p = verifyReceipt.product.get(0);
+            // Product p에서 원하는 정보를 획득
+        }
+    }
+}
+
+```
+
+
 
 ## 에러 로그
 
