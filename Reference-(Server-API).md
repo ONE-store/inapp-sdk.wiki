@@ -18,11 +18,7 @@ ONE스토어 IAP는 SDK를 통해서 사용자가 정당하게 해당 Item을 �
 
 ###API 연동 흐름
 
-```sequence
-Note left of App server: TID 발행/저장
-App server->IAP server:TID 구매이력 조회를 요청한다.
-IAP server->App server:TID 구매이력 조회 결과를 전달한다.
-```
+![](https://github.com/ONE-store/inapp-sdk/wiki/images/img_tid_api_flow.png)
 
 > **주의 사항** 
 > 
@@ -118,19 +114,10 @@ http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action?DATE=2016
 서버없이 동작하는 Built-in Model의 경우, App내에서 IAP Library를 통해 결제 완료 통보를 받게 되는데, Application에서는 본 연동 흐름을 통해 아이템 발급(권한 부여 등) 처리 전에 실제 IAP Server를 통해 해당 상품에 대한 결제가 정상적으로 완료되었는지를 확인할 수 있다.
 
 
-```sequence
-App->SDK: sendPaymentRequest()
-SDK-->ONEstore service:param
-Note left of ONEstore service:인앱결제창\nIapWeb
-ONEstore service->IAP server: 구매 요청
-IAP server->IAP server:구매 처리
-IAP server->App:구매 응답(TxID,receipt)
-App-->IAP server:전자영수증 검증요청(TxID,receipt)
-IAP server-->IAP server:영수증 유효성 검증
-IAP server-->App:검증응답
-App-->App:아이템 발급
-```
+![](https://github.com/ONE-store/inapp-sdk/wiki/images/img_txid_builtin_api_flow.png)
+
 > 실선: 필수 
+
 > 점선: 선택  
 
 
@@ -138,22 +125,10 @@ App-->App:아이템 발급
 
 서버 연동형 상품의 경우, App 서버에서 IAP 서버와 연동을 통하여 발급된 전자 영수증 검증 요청하도록 제공하는 기능이다. 아래 시나리오는 예시이며, App의 서비스 시나리오에 따라 적절히 구현될 수 있다.
 
-```sequence
-App->SDK: sendPaymentRequest()
-SDK->ONEstore service:param
-Note left of ONEstore service:인앱결제창\nIapWeb
-ONEstore service->IAP server: 구매 요청
-IAP server->IAP server:구매 처리
-IAP server->App:구매 응답(TxID,receipt)
-App-->App server:전자영수증 검증요청(TxID,receipt)
-App server-->IAP server:전자영수증 검증요청(TxID,receipt)
-IAP server-->IAP server:영수증 유효성 검증
-IAP server-->App server:검증응답
-App server-->App:검증응답
-App->App:아이템 발급
-```
+![](https://github.com/ONE-store/inapp-sdk/wiki/images/img_txid_stos_api_flow.png)
 
 > 실선: 필수 
+
 > 점선: 선택  
 
 
