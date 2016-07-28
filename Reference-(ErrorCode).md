@@ -1,36 +1,63 @@
-# 오류 코드 및 메시지
 
-## 요청 메소드 반환 Bundle 결과 코드 및 메시지
+[toc]
+
+# 결과 코드 및 메시지
+
+## 요청 메소드 반환 값
+
+신규 SDK (v16.00.01)가 배포 되면서, 신규 API가 추가 되었다. 
+신규 API는 요청 메소드의 반환 값으로 `String`을 사용한다.  반면, 기존 API는 `Bundle`을 반환한다. 
+기존/신규 API 모두 핵심 정보인 요청 식별자만을 제공한다.
+
+**String 반환**
+
+Integer로 이루어진 요청 식별자를 반환 한다. 결과에 해당 값이 포함되어 전달된다.
+
+```{java}
+
+String requestId = mPlugin.sendCommandCheckPurchasability(mRequestCallbackImpl, ProcessType.FOREGROUND_IF_NEEDED, appId, productId);
+
+```
+
+**Bundle 반환**
+
+Integer 형태의 요청 식별자를 포함한, Bundle을 반환한다. 성공시에 Bundle에 포함 되는 내용은 아래와 같고, 실패 시에는 `null`이 전달된다.
+Bundle에서의 값은 각각의 key를 사용하여 얻을 수 있다.
+
+Bundle 결과 코드 및 메시지
 
 |결과 코드|결과 메시지|비고|
 |-----|-----|-----|
-|0   |Request success| |요청 성공|
-|-1  |Request failed : Internal error     |라이브러리 내부 에러 발생|
-|-2  |Request failed : Please add IapWeb activity in AndroidManifest.xml | IapWeb 액티비티 설정이 잘못된 경우 발생|
-|-3  |Request failed : Please add meta-data in Androidmanifest.xml    |라이브러리에서 정의한 meta-data 설정이 누락된 경우 발생|
-|-4  |Request failed : Network is unavailable please configure the network first  |네트워크가 비활성 상태일 경우 발생|
-|-5  |Request failed : Validation error   |Payment/Command 요청 데이터가 규격과 맞지 않을 경우 발생|
-|-6  |Request failed : Please check essential permissions in AndroidManifest.xml  |라이브러리에서 요구하는 퍼미션 설정이 누락된 경우 발생|
+|0   |Request success| 요청 성공|
 
-## onError 에러 코드 및 메시지
+```{java}
 
-에러 발생 시 호출되는 RequestCallback.onError 콜백 파라미터로 전달되는 에러 코드 및 메시지 정의이다.
+Bundle bundle = mPlugin.sendCommandRequest(param, mRequestCallback);
+String requestId = bundle.getString(IapPlugin.EXTRA_REQUEST_ID);
 
-|에러 코드   |에러 메시지  |비고|
-|-----|-----|-----|
-|-1|Request failed : Internal error|   라이브러리 내부 오류 발생
--100|  Webview 관련 에러 (네트워크 오류 등)| 웹뷰 관련 에러 발생
--101  |User has requested the cancellation of the operation  |구매 요청 중 사용자가 명 시적으로 취소한 경우 발생
+```
+
 
 ## onResponse 결과 코드 및 메시지
 
+조회와 결제 관련
+> void onResponse(Response response)
+> void onResponse(IapResponse response)
+
+전자영수증 검증 관련
+>void onResponse(VerifyReceipt result);
+
+
+
 IAP 서버로부터 전달되는 결과 코드 및 메시지 정의이다.
+SDK에서 화면을 점유 하고 있는 경우, 일부 결과코드와 메시지는 SDK에서 직접 노출 시킨다.
+아래의 내용은 전달 가능한 모든 정보를 기술한다.
 
 **성공** 
 
 |결과 코드|결과 메시지|비고|
 |-----|-----|-----|
-|0000|아이템 조회에 성공하였습니다.request_product_info|
+|0000|아이템 조회에 성공하였습니다.|request_product_info|
 |0000|아이템 인증 요청에 성공하였습니다.|request_purchase_history|
 |0000|구매 가능 여부 확인 요청에 성공하였습니다.|check_purchasability|
 |0000|월별 자동결제 상품 해지 요청이 정상처리 되었습니다.|change_product_properties - cancel_subscription|
@@ -269,7 +296,7 @@ IAP 서버로부터 전달되는 결과 코드 및 메시지 정의이다.
 |4804|[도토리] 지불 금액이 예약 금액보다 더 큽니다. 다시 결제 하시기 바랍니다.|
 |4805|[도토리] 지불 금액이 마이너스 상태 입니다.|
 |4806|[도토리] 허용된 IP주소가 아닙니다. 웹사이트에 서 IP허용 유무를 확인하시기 바랍니다.|
-|4807   [도토리] 이미 예약된 TID 입니다. 관리자에게 문의 하시기 바랍니다.|
+|4807|[도토리] 이미 예약된 TID 입니다. 관리자에게 문의 하시기 바랍니다.|
 |4808|[도토리] 해외 IP차단 등록된 서비스 ID 입니다. 관리자에게 문의 하시기 바랍니다.|
 |4809|[도토리] 휴대폰이 도용 의심됩니다. 관리자에게 문의 하시기 바랍니다.|
 |4810|[도토리] 도토리 선물 도용이 의심됩니다. 관리 자에게 문의 하시기 바랍니다.|
@@ -315,14 +342,14 @@ IAP 서버로부터 전달되는 결과 코드 및 메시지 정의이다.
 
 |결과 코드|결과 메시지|
 |-----|-----|
-|9000|암호화 데이터가 올바르지 않습니다. |
-|9100| 구매 취소하였습니다. |
-|9113| 전자 영수증 데이터가 유효하지 않습니다.  |
-|9114| 전자영수증 데이터 생성이 실패했습니다.|
-|9115| 영수증 데이터 원문 생성 실패|
-|9116| 구매된 상품 정보와 일치하지 않는 영수증입니다.|
+|9000|암호화 데이터가 올바르지 않습니다.|
+|9100|구매 취소하였습니다.|
+|9113|전자 영수증 데이터가 유효하지 않습니다.|
+|9114|전자영수증 데이터 생성이 실패했습니다.|
+|9115|영수증 데이터 원문 생성 실패|
+|9116|구매된 상품 정보와 일치하지 않는 영수증입니다.|
 
-## sendCommandRequest 응답의 Status 오류
+## 조회 응답의 Status 결과 코드 및 메시지
 
 
 **request_purchase_history 메소드 **
@@ -357,3 +384,28 @@ IAP 서버로부터 전달되는 결과 코드 및 메시지 정의이다.
 |SP00|아이템 차감 요청에 성공하였습니다.|성공|
 |SP01|상품의 잔여개수가 0개입니다.|실패|
 |SP02|아이템 구매내역이 없습니다.|실패|
+
+
+
+## onError 에러 코드 및 메시지
+
+> void onError(String rid, String errcode, String errmsg);
+
+에러 발생 시 호출되는 RequestCallback.onError 콜백 파라미터로 전달되는 에러 코드 및 메시지 정의이다.
+
+시스템상황으로 인해, 문제가 발생했을 때 이를 추론 하기 위한 값이다.  유저 노출 목적으로 정의 된 것은 아니다. 유저 노출이 필요한 일부 에러에 대해서는, 화면 점유 상황에서는 SDK가 직접 노출 시킨다. 
+
+|에러 코드|메시지|설명|
+|-----|-----|-----|
+|-1|error (command fail)<br>error (pay fail)<br>error (request convert fail)|일시적인 오류<br> (ex: 서버접속실패, 접속시간 초과, 긴급공지 등) |
+|-2|error (Login fail)|로그인 과정에서 에러가 발생한 경우|
+|-3|error (purchase)|구매를 위한 인증 과정에서 에러가 발생한 경우|
+|-4|error (Login is required)|명시적인 Foreground 로그인이 필요한 경우|
+|-1000|error (permission)<br> ONE store service doesn't have permission|요청 처리를 위해 퍼미션이 필요한 경우|
+|-1001|Service has not allowed|바이너리 인증에 실패한 경우|
+|-1002|Service not response|모듈 연동에 시간이 초과한 경우|
+|-1003|Service disconnect|모듈과의 연결이 중단된 경우|
+|-1004|In Progress|요청을 처리 중에, 요청이 들어온 경우|
+|-3000|ONE store service is not found|적절한 버전의 모듈이 설치 되어 있지 않은 경우|
+|-5000|not defined|비정상적인 구동 중 오류 발생|
+
