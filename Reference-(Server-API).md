@@ -175,7 +175,7 @@ IAP 서버는 요청 프로토콜내에 포함된 전자 영수증에 대한 검
 |count|Number|O|1|1| 조회 상품 수, 현재는 1건씩만 조회가능| 
 |product|Array|O|-|-| 	구매된 상품 정보 	(성공시, 필수)|
 
-* product 응답 reference
+**Product**
 
 |Parameter|Type|Mandatory|Limit|sample|Description|	
 |-----|-----|-----|-----|-----|-----|
