@@ -11,14 +11,14 @@
 
 * VersionCode는 binary 별로 Checking
 * 이전 검증결과가 승인(합격)인 경우, VersionCode 값이 이전 값 보다 상위 값으로 지정되어야 함
- * 기준가이드: [[Android Signing시 유의사항 안내>>FAQ_Tools||anchor="androidsigning"]]
+ * 기준가이드: [Android Signing시 유의사항 안내](./FAQ_Tools)
 
 # 유해성 검증 Android Signing시 유의사항 안내 
 
 ## 외부 심의기관의 심의를 통과하였는가? 
 
 * 영상물, 간행물, (청소년 이용불가 등급)게임물 등은 각 법률에서 정하는 사전심의기관의 심의를 득해야 함
- * 기준가이드: [T store 게임물 자율 심의 시행 안내](http://dev.tstore.co.kr/devpoc/support/news/noticeView.omp?noticeId=6836)
+ * 기준가이드: [게임물 자율 심의 시행 안내](http://dev.tstore.co.kr/devpoc/support/news/noticeView.omp?noticeId=6836)
 
 
 ## 허용불가 Application으로 개발되지 않았는가? 
@@ -64,9 +64,7 @@
 
 ## Application내 ARM 기능이 정상 적용되었는가? 
 
-* Plug-in 형식의 ARM 의 경우 최신버전의 ARM Plugin이 적용되어야 함.
- * [[ARM Library 및 가이드 다운로드>>Tools_ARM||anchor="download"]]
-*   T store 등록정보(ARM사용여부)와 Application ARM 적용 정보가 일치하여야 함
+*   ONE store 등록정보(ARM사용여부)와 Application ARM 적용 정보가 일치하여야 함
 *   Application의 AID 정보와 ARM에 적용 된 AID 정보가 일치하여야 함
 
 ## (% name="policy" %) 개인정보 및 위치정보 수집과 활용에 대하여 고객에게 확인 고지의무를 준수하고, 동의 메뉴를 구현 하였는가? 
