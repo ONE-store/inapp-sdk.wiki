@@ -1,8 +1,3 @@
----
-title: "ONE스토어 개발자센터 가이드"
-author: One store(c) Dev Rel team
-date: July 29, 2016
----
 
 
 > 인앱 결제 `github` 업로드
