@@ -6,7 +6,7 @@
 
 ## <span name="download">검증툴 다운로드</span>
 
-* <a class="c_btn"> [검증툴 다운로드 | zip](http://dev.tstore.co.kr/devpoc/reference/attach/ARM_Developer_release_apk.zip/TstoreDevCenter/Tools_ARM)</a>
+* [<a class="c_btn">검증툴 다운로드</a>](http://dev.tstore.co.kr/devpoc/reference/attach/ARM_Developer_release_apk.zip/TstoreDevCenter/Tools_ARM)
 
 
 # 용어 및 정의 
@@ -238,12 +238,9 @@ AID(Application ID) : ONE스토어 개발자센터에서 개별 Application 에 
 {{box}}
 {{html clean="false"}}
 
-<pre class="brush: java">
+```{java}
 jarsigner -verbose -sigalg MD5withRSA -digestalg SHA1 -keystore [my-release- key.keystore] [my_application.apk] [alias_name]
-</pre>
-{{/html}} 
-{{/box}}
-)))
+```
 
 * Signing 이 정상적으로 수행되었는지 다음과 같이 확인한다.(((
 [[image:ARM308.png||style="display: block; margin-left: auto; margin-right: auto;" width="440px"]]
