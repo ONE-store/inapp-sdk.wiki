@@ -6,7 +6,7 @@
 
 ## <span name="download">검증툴 다운로드</span>
 
-* [<a class="c_btn">검증툴 다운로드</a>](http://dev.tstore.co.kr/devpoc/reference/attach/ARM_Developer_release_apk.zip/TstoreDevCenter/Tools_ARM)
+* [검증툴 다운로드](http://dev.tstore.co.kr/devpoc/reference/attach/ARM_Developer_release_apk.zip/TstoreDevCenter/Tools_ARM)
 
 
 # 용어 및 정의 
