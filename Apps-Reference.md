@@ -11,8 +11,7 @@
 |기본정보|제목|M|Input Box | - |최대 50자|각 필드별 최대 허용 문자까지만 가져옴|
 ||한줄 설명|M|Input Box| - |최대 100자|각 필드별 최대 허용 문자까지만 가져옴|
 ||상품설명|M|Text Box| - |최대 1,300자|각 필드별 최대 허용 문자까지만 가져옴|
-||상품설명 이미지|M|File upload|JPG, PNG|해상도 : 1024 x 500 px<br />
-* 타 마켓의 그래픽 이미지와 동일한 사이즈/포맷|해당사항 없음|
+||상품설명 이미지|M|File upload|JPG, PNG|해상도 : 1024 x 500 px<br />* 타 마켓의 그래픽 이미지와 동일한 사이즈/포맷|해당사항 없음|
 ||Youtube|O|Input Box| URL|||해당사항 없음|
 |상품 이미지|대표 아이콘|M|File upload|JPG, PNG, GIF|해상도 : 512 x 512 px|최대 해상도 초과 시 이미지 자동리사이징|
 ||스크린 샷|M|File upload|JPG, PNG, GIF|최소 2개 이상, 최대 8개 등록 필수<br />해상도 : 1300 x 1300 px 이하 용량 1MB 이하|최대 해상도 초과 시 이미지 자동리사이징<br />기타 포맷일 경우 JPG로 포맷변환|
@@ -154,7 +153,7 @@ ONE스토어 검색 등에 표시되는 상품의 요약설명
 * **패키지 네임**
 구글 플레이스토어에서 판매하는 동일 상품의 주소를 추가해줄 경우, 네이버 통합검색에  반영됩니다. 
 
-![enter image description here](https://lh3.googleusercontent.com/-pWVwkWy64Qg/V5NZFhOY60I/AAAAAAAAe9w/FG3rmAXz7Ggpxx3ytlMvE6pOjMAjszXaACKgB/s480/Screen+Shot+2016-07-23+at+8.45.48+PM.png "Screen Shot 2016-07-23 at 8.45.48 PM.png")
+> 참고: [네이버에서 검색하세요 (블로그)](http://blog.tstore.co.kr/184)
 
 ## 수집정보 및 지적재산권
 
@@ -287,5 +286,4 @@ Hardware
 |판매중|판매불가 – 다운불가 상태로 변경||
 |판매중지|판매불가 – 다운불가 상태로 변경||
 |판매금지|현 상태 유지||
-
 
