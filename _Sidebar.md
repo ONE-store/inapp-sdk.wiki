@@ -23,7 +23,7 @@
   * [개발자 가이드](./Review-Developer-Guide)
   * [검증 가이드라인](./Review-Guideline)
   * [FAQ](./FAQ-Review)
-* 정산하기
+* 통계 및 정산하기
   * [개발자 가이드](./Payout-Developer-Guide)
   * [레퍼런스](./Payout-Reference)
   * [FAQ](./FAQ-Payout)
