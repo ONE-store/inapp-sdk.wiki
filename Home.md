@@ -1,3 +1,9 @@
+---
+title: "ONE스토어 개발자센터 가이드"
+author: One store(c) Dev Rel team
+date: July 29, 2016
+---
+
 
 > 인앱 결제 `github` 업로드
 >> 1. 원스토어 인앱결제SDK와 가이드를 깃허브에 동시 업데이트 합니다. 
