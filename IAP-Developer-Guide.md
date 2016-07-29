@@ -100,7 +100,7 @@ IAP SDK를 적용 하기에 앞서, 모델을 고려 할 필요가 있다.
 
 App 내에 인앱 상품가 내장되어 있고, 결제가 완료되면 App내에서 구매한 인앱 상품의 사용 잠금을 해제하는 방식이다. 
 
-![enter image description here](https://lh3.googleusercontent.com/VrtIMYLeKmad22GZ0yBBLcDA2p5kEQsDm-deeAK3kAF8FlrBoJctud-4Zjbi_t1E9hsO3V4W=s0 "Built-in Model.png")
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/img_builtin_model.png "Built-in Model.png")
 
 **Flow**
 > 1.  App은 IAP API를 호출하여 결제 요청한다.
@@ -116,7 +116,7 @@ App 내에 인앱 상품가 내장되어 있고, 결제가 완료되면 App내�
 
 ONE스토어에서는 App Server에서 사용 권한 확인을 위해 실시간으로 IAP Server에 구매 이력 조회를 할 수 있도록 **TID 구매내역 조회 API** 및 **TxID 전자영수증 검증 API** 를 제공한다. 
 
-![enter image description here](https://lh3.googleusercontent.com/t-20KLVODEpobQE1e6KYFozl9V6ewxrhQyGsUqg4TUKZyRoEA7DS0BcgujEaXwEDhmMOX4sv=s0 "Server Model.png")
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/img_server_model.png  "Server Model.png")
 
 **Flow**
 > 1.  App은 IAP API를 호출하여 결제 요청한다.
