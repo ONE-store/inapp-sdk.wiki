@@ -1,4 +1,4 @@
-# <span id="Terminology">용어정리</span>
+# 용어정리
 
 |필수 용어|설명|
 |-----|-----|
@@ -8,8 +8,7 @@
 |TID|TID 는 IAP API 를 이용해 생성하지 않고 App 내에서 자체적으로 생성 해야 하며 TID 조회 API 를 사용할 경우, Uniqueness 를 보장해야 한다.|
 |TxID|IAP에서 생성하여 전자영수증과 함께 전달되는 식별자|
 
-
-> 필수 용어 외 IAP 개발관련 주요 용어는 '[FAQ > 용어정의](http://dev.onestore.co.kr/devpoc/reference/view/FAQ_Terminology)'를 참고하시기 바랍니다.
+> 기타 주요 용어는 '[FAQ > 용어정의](./FAQ_Terminology)'를 참고하시기 바랍니다.
 
 
 
