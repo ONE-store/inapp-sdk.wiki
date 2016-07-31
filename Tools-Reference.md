@@ -1,6 +1,6 @@
 ## 용어정리
 
-> 상세 내용은 [레퍼런스](./FAQ-Terminology)를 참고한다. 
+> 상세 내용은 [FAQ](./FAQ-Terminology)를 참고한다. 
 
 |필수 용어|설명|비고|
 |-----|-----|-----|
@@ -167,26 +167,45 @@ onestore://uplusstore/product/{product id}?[view_type={view_type}]
 |topMenuNm|String|M|`앱`|최상위 카테고리 네임|
 |sellerNm|String|M|`NAVER Corp.`|판매자 명|
 
-**Response 샘플**
+**모델명을 넣지 않았을 떄, Response**
 
 ```{json}
 {
-    menuId: "DP04202",
-    game: false,
-    result: {
-        desc: "success",
-        code: "000"
+    "menuId": "DP04202",
+    "game": false,
+    "result": {
+        "desc": "success",
+        "code": "000"
     },
-    verNm: "",
-    verCd: "",
-    topMenuId: "DP30",
-    topMenuNm: "앱",
-    menuNm: "정보/상식",
-    sellerNm: "NAVER Corp.",
-    prodId: "0000030320",
-    title: "네이버 - NAVER"
+    "verNm": "",
+    "verCd": "",
+    "topMenuId": "DP30",
+    "topMenuNm": "앱",
+    "menuNm": "정보/상식",
+    "sellerNm": "NAVER Corp.",
+    "prodId": "0000030320",
+    "title": "네이버 - NAVER"
 }
 ```
 
 
+**모델명을 넣었을 떄, Response**
 
+```{json}
+{
+    "menuId": "DP04202",
+    "game": false,
+    "result": {
+        "desc": "success",
+        "code": "000"
+    },
+    "verNm": "7.3.2",
+    "verCd": "732",
+    "topMenuId": "DP30",
+    "topMenuNm": "앱",
+    "menuNm": "정보/상식",
+    "sellerNm": "NAVER Corp.",
+    "prodId": "0000030320",
+    "title": "네이버 - NAVER"
+}
+```

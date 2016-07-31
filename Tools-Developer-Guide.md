@@ -3,7 +3,7 @@
 
 본 문서는 ONE스토어에서 제공하는 Application에 대한 불법 복제 방지 솔루션인 Application DRM(이하 ARM), ONE스토어 앱의 URL Scheme 연동 및 각종 API를 설명을 한다. 
 
-> ARM의 용어정리는 [레퍼런스](./FAQ-Terminology)를 참고한다. 
+> ARM의 용어정리는 [FAQ](./FAQ-Terminology)를 참고한다. 
 
 
 # Application DRM 
@@ -136,7 +136,7 @@ ONE스토어 연동규격은 기본적으로 이통 3사를 모든 클라이언�
 > 단, 각 스토어를 명시적으로 지정할 필요가 있는 경우는 `common` 대신 이통사 코드를 넣는다.
 > 
 > ```{http}
-> onestore://[tstore|ollehmarket|uplusstore]/product/{상품PID}?[view_type]
+> onestore://[tstore|ollehmarket|uplusstore]/product/{상품PID}?view_type={값}
 > ```
 
 ### 검색호출
@@ -197,7 +197,7 @@ http://onesto.re/0000252337
 > 
 > |기존규격|리 다이랙트|신규규격|
 > |-----|-----|-----|
-> |![기존연동규격](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore004.png)|![리다이렉트](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore006.png)|![신규 규격](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore006.png)|
+> |![기존연동규격](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore004.png)|![리다이렉트](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore006.png)|![신규 규격](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore005.png)|
 > 
 
 ### referrer 통계 조회하기
@@ -284,21 +284,23 @@ http://m.onestore.co.kr/mobilepoc/api/getAppVersion.omp?pkgNm=com.nhn.android.se
 ```
 
 **Response 샘플**
+
 ```{json}
 {
-    menuId: "DP04202",
-    game: false,
-    result: {
-        desc: "success",
-        code: "000"
+    "menuId": "DP04202",
+    "game": false,
+    "result": {
+        "desc": "success",
+        "code": "000"
     },
-    verNm: "",
-    verCd: "",
-    topMenuId: "DP30",
-    topMenuNm: "앱",
-    menuNm: "정보/상식",
-    sellerNm: "NAVER Corp.",
-    prodId: "0000030320",
-    title: "네이버 - NAVER"
+    "verNm": "",
+    "verCd": "",
+    "topMenuId": "DP30",
+    "topMenuNm": "앱",
+    "menuNm": "정보/상식",
+    "sellerNm": "NAVER Corp.",
+    "prodId": "0000030320",
+    "title": "네이버 - NAVER"
 }
 ```
+
