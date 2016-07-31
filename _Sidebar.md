@@ -10,6 +10,7 @@
 * 인앱 개발하기
   * [다운로드](./IAP-Download)
   * [개발자 가이드](./IAP-Developer-Guide)
+  * [게임엔진 개발가이드](./IAP-Game-Developer-Guide)
   * [레퍼런스(SDK)](./IAP-Reference-SDK)
   * [레퍼런스(Server-API)](./IAP-Reference-Server-API)
   * [레퍼런스(Result-Code)](./IAP-Reference-Result-Code)
@@ -31,4 +32,5 @@
   * [개발자 가이드](./CS-Developer-Guide)
   * [레퍼런스](./CS-Reference)
   * [FAQ](./FAQ-CS)
+* [FAQ](./FAQ)
 * [약관 및 법률]()
