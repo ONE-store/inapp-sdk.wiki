@@ -11,9 +11,7 @@
  * 계좌 정보 오류 또는 자동 송금에서 문제가 발생할 경우 해당 월의 송금액은 다음 달에 통합 처리됩니다. 
  * 매 월 판매된 금액은 결제방법에 상관없이 익월 중순 이후 정산 처리되며, 정산금액은 월 말일에 송금됩니다. 
 
-(% style="text-align: center;" %)
-[[image:salesreport.png||width="440"]]
-[그림] 국내 개발자 월별 판매현황 화면 
+![](https://github.com/ONE-store/inapp-sdk/wiki/images/salesreport.png)
 
 
 **해외 개발자의 경우** 
@@ -40,33 +38,27 @@
 * 기본으로 10건의 정산 정보가 보여지고, 추가로 검색을 할 수 있습니다. 
 * 판매내역은 전일 기준으로 업데이트 합니다. (오늘 판매된 내역은 익일 확인 가능) 
 
-(% style="text-align: center;" %)
-[[image:daily.png||width="440"]] 
-[그림] 일별 판매현황 검색 화면(default) 
+![](https://github.com/ONE-store/inapp-sdk/wiki/images/daily.png)
+
 
 ### 월별 판매현황 
 
 월별 총 판매건수 및 금액, 취소 금액 등 월별 판매 현황을 확인할 수 있습니다. 
 
-(% style="text-align: center;" %)
-[[image:Monthly.png||width="440"]] 
-[그림] 월별 판매현황 화면 
+![](https://github.com/ONE-store/inapp-sdk/wiki/images/Monthly.png) 
 
 ### 상품별 판매현황 
 
 상품별로 따른 총 판매건수 또는 취소건수 및 금액 등을 확인할 수 있습니다. 
 
-(% style="text-align: center;" %)
-[[image:salesperapp.png||width="440"]] 
-[그림] 상품별 판매현황 화면 
+![](https://github.com/ONE-store/inapp-sdk/wiki/images/salesperapp.png) 
 
 #### 판매상세현황 제공 
 
 일자별 또는 상품별 화면에서 각 판매의 상세내역을 팝업으로 확인할 수 있습니다. 
 
-(% style="text-align: center;" %)
-[[image:salesreport.png||width="440"]] 
-[그림] 판매내역 상세 조회 화면 
+![](https://github.com/ONE-store/inapp-sdk/wiki/images/salesreport.png)
+
 
 팝업 화면에서 상품 종류별로 판매/구매취소/환불 상태를 알 수 있습니다. 
 확인가능한 상품 종류는 아래와 같습니다. 
@@ -80,9 +72,8 @@
 
 상품의 유형,구매 상태 등 상세한 판매 내역을 조회 확인할 수 있습니다. 
 
-(% style="text-align: center;" %)
-[[image:salesdetail_popup.png||width="440"]]
-[그림] 상품별 판매상세내역 팝업 화면 
+![](https://github.com/ONE-store/inapp-sdk/wiki/images/salesdetail_popup.png)
+
 
 구매상태 구분은 아래의 표와 같습니다. 
 보다 자세한 내용은 [레퍼런스](./Payout-Reference)를 참고합니다. 
@@ -98,38 +89,33 @@
 
 효율적인 서비스를 제공하기 위해 각 판매현황별에서 다운로드 건수가 5만건 이상의 대용량 판매내역에 대해 다운로드 신청된 내역들을 확인하실 수 있습니다. 
 
-(% style="text-align: center;" %)
-[[image:salesdetail_popup.png||style="margin-right: auto; margin-left: auto; display: block;" width="440"]][그림] 다운로드 신청내역 조회 화면
+![](https://github.com/ONE-store/inapp-sdk/wiki/images/salesdetail_popup.png)
 
 ### 정산 현황: 종합현황 
 
 개발자가 지급받는 정산 금액을 한눈에 볼 수 있습니다. 
 정산 내역은 매월 20일 이후에 제공하며, 관련 현황은 아래 [그림]과 같이 확인할 수 있습니다 
 
-(% style="text-align: center;" %)
-[[image:request_download.png||width="440"]]
-[그림] 정산현황 Status 메뉴
+![](https://github.com/ONE-store/inapp-sdk/wiki/images/request_download.png)
+
 
 정산 현황에서 필요한 확인할 수 있는 정보는 아래와 같으며, 최종적으로 정산을 받는 금액은 아래 계산식에 따릅니다.
 
 `정산금액= 판매금액 - (차감금액 + 서비스이용료 + 조정금액 + 소급금액)`
 
-----
 
 
 ### 판매 내역 
 
  정산 월의 상품 및 인앱상품의 판매 자료 합계 건수 또는 금액을 확인할 수 있습니다. 
 
-(% style="text-align: center;" %)
-[[image:report_sales.png||width="440"]] 
-[그림] 판매내역 화면 
+![](https://github.com/ONE-store/inapp-sdk/wiki/images/report_sales.png)
+
 
 ### 차감항목 
 
-(% style="text-align: center;" %)
-[[image:deduction.png||width="440"]] 
-[그림] 차감내역 화면 
+![](https://github.com/ONE-store/inapp-sdk/wiki/images/deduction.png)
+
 
 판매 내역 중, 정산에서 차감되는 건수 및 금액을 확인할 수 있습니다 
 차감되는 항목은 다음과 같습니다. 
@@ -192,11 +178,7 @@ ONE스토어는 국가간 조세 협약 등에 따라서 원천세, 부가세 �
 
 국내 판매회원은 매월 1일부터 말일까지 판매된 실적에 대해 익월 18~~20일(영업일 기준) 이후에 정산 마감을 진행하며, 송금은 정산월 말일에 서비스 이용료를 제외한 정산금액이 아래 [그림]과 같이 입금됩니다. 
 
-(% style="text-align: center;" %)
-[[image:payment02.gif]] 
-[그림] 정산 프로세스 overview 
-
-예를 들어, M월 1일~~31일(매월 말일)까지 판매된 금액에 대해서는 아래와 같이 진행됩니다. 
+![](https://github.com/ONE-store/inapp-sdk/wiki/images/payment02.gif)
 
 
 #### 해외 개발자 
@@ -210,7 +192,7 @@ ONE스토어는 국가간 조세 협약 등에 따라서 원천세, 부가세 �
 |M+1월 20일-26일 |10만원 이상인 경우, Invoice 발행 및 송금 신청 진행 |
 |M+2월초 |송금신청이 완료된 금액에 대해서 일괄 해외 송금 진행 |
 
->해외 송금의 경우 은행의 업무 처리에 따라서 약 10일까지 지연이 되어 보통 송금을 받는 날짜는 매달 첫째 주에 확인하는 것을 권장합니다. 
+> 해외 송금의 경우 은행의 업무 처리에 따라서 약 10일까지 지연이 되어 보통 송금을 받는 날짜는 매달 첫째 주에 확인하는 것을 권장합니다. 
 
 
 # 세금 

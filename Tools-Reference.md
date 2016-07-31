@@ -87,9 +87,9 @@ onestore://{스토어 선택}/product/{상품PID}?view_type={값}
 
 ```{http}
 
-onestore://tstore/product/{product id}?[view_type={view_type}] 
-onestore://ollehmarket/product/{product id}?[view_type={view_type}] 
-onestore://uplusstore/product/{product id}?[view_type={view_type}]
+onestore://tstore/product/{product id}?view_type={view_type}
+onestore://ollehmarket/product/{product id}?view_type={view_type}
+onestore://uplusstore/product/{product id}?view_type={view_type}
 
 ```
 
