@@ -224,7 +224,7 @@ onestore://common/product/0000652407?refType=1&referrer=com.square_enix.android.
 ```
 
 
-이벤트 웹페이지(http://goo.gl/tQu1mP)에서 파이널판타지6(0000652407)다운로드 페이지를 연결하는 경우, 
+이벤트 웹페이지에서 파이널판타지6(0000652407)다운로드 페이지를 연결하는 경우, 
 
 ```{http}
 onestore://common/product/0000652407?refType=2&referrer=http://goo.gl/tQu1mP&callerType=8
