@@ -14,14 +14,11 @@ ONE스토어 개발자센터에서는 그 중에서 애플리케이션 상품을
 1.	아래 화면의 App버튼(그림 내①)을 선택하여 상품현황을 진입합니다.
 1.	상품현황 내 상품등록버튼(그림 내②)을 선택하면 상품제목 등록 팝업이 노출됩니다.
 
-
-
-
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps000.png)
 
 3.	상품제목 등록 팝업(그림 내①)에서 상폼 제목을 입력 후 확인버튼(그림 내 ②)을 선택하면 상품현황 리스트에 상품이 등록됩니다.
 
-
-
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps001.png)
 
 
 ## 판매정보 등록하기
@@ -33,30 +30,35 @@ ONE스토어 개발자센터에서는 그 중에서 애플리케이션 상품을
 
 1.	상품현황 리스트에서 방금 등록한 상품항목(그림 내①)을 선택하면 해당 상품의 판매정보로 이동합니다
 
-
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps002.png)
 
 2. 판매정보 화면 내 상품정보 영역은 상품제목, 상품설명, 상품설명 이미지, Youtube URL의 입력 및 수정이 가능합니다. 
 
-
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps003.png)
 
 3. 판매정보 화면 내 상품이미지 영역은 대표아이콘, 스크린샷의 입력 및 수정이 가능합니다
 
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps004.png)
 
 
 4. 판매정보 화면 내 카테고리영역은 상품 유형 및 이용등급을 설정할 수 있습니다.
 
 > 이용 등급 구분 등 상세한 내용은 [레퍼런스](./Apps-Reference)를 참고하시기 바랍니다.
 
-
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps005.png)
 
 5. 판매정보 화면 내 검색 및 연결정보 영역은 상품 검색 시 노출 조건을 설정합니다.
 
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps006.png)
 
 6. 판매정보 화면 내 수집정보 및 지적재산권 영역은 상품에서 개인정보 및 위치정보사용에 관련된 설정을 할 수 있습니다.
+
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps007.png)
 
 
 7. 판매정보 화면 내 판매자정보 영역은 상품을판매하는 판매자정보를 입력할 수 있습니다.
 
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps008.png)
 
 
 ## 가격 및 배포 정보 등록하기
@@ -64,22 +66,28 @@ ONE스토어 개발자센터에서는 그 중에서 애플리케이션 상품을
 유료 상품의 경우 해당 상품의 가격 및 이통사 스토어, 네이버 스토어에 배포정보를 설정할 수 있습니다.
 상세 내용은 [레퍼런스](./Apps-Reference)를 참고하시기 바랍니다.
 
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps009.png)
+
+
 1. 상품판매 정보 내 가격 및 배포 정보를 선택(그림 내 ①)하여 가격을 설정할 수 있습니다.
 2. 채널설정 버튼(그림 내 ②)을 선택하여 판매 채널을 설정할 수 있습니다.
 3. 가격설정 영역(그림 내 ③)은 판매채널 별 가격설정을 할 수 있는 영역입니다.
 
-
-* 상품가격은 부가가치세가 포함된 금액입니다.
-* 기본적으로 "0원" 으로 입력되어 있으며, 이 경우 상품은 무료상품으로 판매가 됩니다.
-* 유료상품 혹은 In-App 상품이 적용된 상품은 정산정보 승인 이후에 검증/판매 가능합니다.
-* 정산 정보 등록에 관한 세부 내용은 회원>정산정보를 참고하세요.
-* 유료 상품의 가격은 최대 10만원까지 입력 가능합니다. (멀티미디어 상품 제외)
+> **참고사항**
+> * 상품가격은 부가가치세가 포함된 금액입니다.
+> * 기본적으로 "0원" 으로 입력되어 있으며, 이 경우 상품은 무료상품으로 판매가 됩니다.
+> * 유료상품 혹은 In-App 상품이 적용된 상품은 정산정보 승인 이후에 검증/판매 가능합니다.
+> * 정산 정보 등록에 관한 세부 내용은 회원>정산정보를 참고하세요.
+> * 유료 상품의 가격은 최대 10만원까지 입력 가능합니다. (멀티미디어 상품 제외)
 
 
 ## 신규 APK
 
 * 상품의 파일(apk)을 등록하고, 상품이 지원하는 단말을 선택하는 단계입니다. 바이너리를 수정할 경우 반드시 재검증이 필요합니다.
 * 판매중인 상품의 대상단말을 일부 삭제할 경우 삭제된 대상단말 구매자는 재 다운로드가 불가능하여 환불처리가 필요하므로 대상단말 변경 시 신중하게 변경바랍니다 
+
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps010.png)
+
 
 ### ARM 정보
 
@@ -142,6 +150,8 @@ ONE스토어 개발자센터에서는 그 중에서 애플리케이션 상품을
 
 ## In-App 정보
 
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps012.png)
+
 > - 인앱상품 가격은 부가세를 포함한 가격입니다.
 > - 인앱 상품의 종류 등 보다 상세한 내용은 [레퍼런스](./Apps-Reference) 를 참고하시기 바랍니다.
 
@@ -153,22 +163,29 @@ ONE스토어 개발자센터에서는 그 중에서 애플리케이션 상품을
 
 
 ## 셀프테스트 진행
+
 테스트 진행으로 등록된 상품 테스트 진행 및 과금 로그 확인이 가능합니다. 테스트를 완료한 상품에 한해 검증을 요청할 수 있습니다.
 
 1. In-App정보 화면에서 [테스트]버튼(그림 내①)을 선택한다.
+
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps013.png)
 
 
 2. 테스트 팝업이 노출되면 먼저 [테스트 단말] Tab에서 테스트할 단말 정보를 등록한다.
 > MDN 입력 시 `- ` 를 제외한 숫자만 입력 요망.
 
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps014.png)
+
 
 3. [상품별 설정]Tab(그림 내①)을 선택 시 In-App 상품리스트가 노출되며, In-App상품 리스트 내 테스트할 In-App상품 제목(그림 내②)을 선택 시, 해당 상품의 설정화면으로 이동한다.
 
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps015.png)
 
 
 4. 해당 상품의 설정화면으로 이동하여 상품의 상태를 다양하게 설정하여 과금테스트를 진행 할 수 있다
 > 구매자의 상태 및 조건을 변경하여, 이용가능 여부를 체크할 수 있으며, 가급적 다양한 설정 값으로 테스트하길 권장.
 
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps016.png)
 
 
 5. 과금로그 조회
@@ -177,6 +194,8 @@ ONE스토어 개발자센터에서는 그 중에서 애플리케이션 상품을
 - 과금 로그 조회화면에서는 과금이 적용되었는지 여부(성공,실패)를 확인 가능합니다
 - In-App ID 클릭후, 좀 더 자세한 결과 내역을 조회할 수 있습니다.
 - 기간선택 및 검색 조건으로 검색하여 상세한 결과 로그를 조회할 수 있습니다.
+
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps017.png)
 
 
 
@@ -189,15 +208,14 @@ ONE스토어 개발자센터에서는 그 중에서 애플리케이션 상품을
 - 테스트완료가 되지 않아, 미완료된 상품 존재 팝업 발생할 경우 모든 PID 상품 테스트 여부를 파악하여, 등록된 모든 In-App상품 테스트완료 후 버튼을 다시 누르시면 됩니다.
 
 
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps018.png)
 
 
 	
 ## 상품관리
 등록한 상품현황은 홈페이지 상단 메뉴 내 [App] 버튼 선택 시 이동하는 ‘상품현황’ 화면에서 확인 가능합니다.
 
-
-
-
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps019.png)
 
 
 ###	상품정보 수정
@@ -234,22 +252,15 @@ ONE스토어 개발자센터에서는 그 중에서 애플리케이션 상품을
 
 1. 신규APK메뉴 선택(그림 내①) 후, 등록된 바이너리에서 ‘파일업데이트’선택 (그림 내②)
 
-
-
-
-
-
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps021.png)
 
 
 2. 업데이트하고자 하는 바이너리 파일 선택(그림 내①) 및 [확인]버튼 선택(그림 내②)
 
-
-
-
-
-
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps022.png)
 
 
 3. 업데이트 등록 이후 [검증요청]버튼 선택을 통해 최종 업데이트 
 
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps023.png)
 
