@@ -1,5 +1,3 @@
-[toc]
-
 # Server API 
 ONE스토어 IAP는 SDK를 통해서 사용자가 정당하게 해당 Item을 구매했는지 여부를 조회할 수 있는 2가지 API를 제공한다.
 
@@ -18,7 +16,7 @@ ONE스토어 IAP는 SDK를 통해서 사용자가 정당하게 해당 Item을 �
 
 ###API 연동 흐름
 
-![](https://github.com/ONE-store/inapp-sdk/wiki/images/img_tid_api_flow.png)
+![alt text](https://github.com/ONE-store/inapp-sdk/wiki/images/img_tid_api_flow.png)
 
 > **주의 사항** 
 > 
@@ -114,7 +112,7 @@ http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action?DATE=2016
 서버없이 동작하는 Built-in Model의 경우, App내에서 IAP Library를 통해 결제 완료 통보를 받게 되는데, Application에서는 본 연동 흐름을 통해 아이템 발급(권한 부여 등) 처리 전에 실제 IAP Server를 통해 해당 상품에 대한 결제가 정상적으로 완료되었는지를 확인할 수 있다.
 
 
-![](https://github.com/ONE-store/inapp-sdk/wiki/images/img_txid_builtin_api_flow.png)
+![alt text](https://github.com/ONE-store/inapp-sdk/wiki/images/img_txid_builtin_api_flow.png)
 
 > 실선: 필수 
 
@@ -125,7 +123,7 @@ http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action?DATE=2016
 
 서버 연동형 상품의 경우, App 서버에서 IAP 서버와 연동을 통하여 발급된 전자 영수증 검증 요청하도록 제공하는 기능이다. 아래 시나리오는 예시이며, App의 서비스 시나리오에 따라 적절히 구현될 수 있다.
 
-![](https://github.com/ONE-store/inapp-sdk/wiki/images/img_txid_stos_api_flow.png)
+![alt text](https://github.com/ONE-store/inapp-sdk/wiki/images/img_txid_stos_api_flow.png)
 
 > 실선: 필수 
 

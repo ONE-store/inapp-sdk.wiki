@@ -1,4 +1,3 @@
-[toc]
 # 소개 
 
 ONE store에서 상품 판매 및 업데이트를 위해서 반드시 검증절차를 거쳐야 합니다. (일부 판매정보 제외)
@@ -57,7 +56,7 @@ ONE store에서 상품 판매 및 업데이트를 위해서 반드시 검증절�
 
 아래와 같은 케이스에 대해서 검증 알림 이메일이 발송됩니다.
 
-![](https://github.com/ONE-store/inapp-sdk/wiki/images/img_review_email.png)
+![alt text](https://github.com/ONE-store/inapp-sdk/wiki/images/img_review_email.png)
 
 
 

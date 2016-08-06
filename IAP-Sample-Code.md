@@ -1,4 +1,4 @@
-[toc]
+
 
 # AndroidManifest.xml 샘플
 
