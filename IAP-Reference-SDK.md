@@ -1,37 +1,20 @@
+[toc]
+
 # 용어정리
 
 |필수 용어|설명|
-|-----|-----|
+|-----|
 |AID|Application ID의 줄임말로, 통합 개발자센터에 Application을 등록하면 그 Application에 발급되는 고유한 ID 값이다.|
 |PID|Product ID의 줄임말로, 등록한 Application에서 판매할 In-App상품을 추가하면 발급되는 고유한 In-App상품 ID 값이다.|
 |MDN|Mobile Device Number의 줄임말로, 휴대전화 번호를 의미한다.|
 |TID|TID 는 IAP API 를 이용해 생성하지 않고 App 내에서 자체적으로 생성 해야 하며 TID 조회 API 를 사용할 경우, Uniqueness 를 보장해야 한다.|
 |TxID|IAP에서 생성하여 전자영수증과 함께 전달되는 식별자|
+|-----|
 
 > 기타 주요 용어는 '[FAQ > 용어정의](./FAQ_Terminology)'를 참고하시기 바랍니다.
 
 
 
-
-# AndroidManifest.xml 설정 
-
-* In-app Purchase 라이브러리 메타데이터 목록
-
-|Name|Value type|Description|
-|------|------|------|
-|iap:api_version|Integer|In-App Purchase API Version|
-
-> In-App Purchase 서비스에서 제공되는 API 레벨을 의미하며 정수 타입의 값을 가진다.
-
-* SDK API Version 안내
-
-|SDK version|API version|Description|Note|
-|------|------|------|------|
-|14.01.00 미만 | 1 ||Legacy|
-|14.01.01 | 2 | Android 5.0 Lollipop 대응 버전|Legacy|
-|15.01.00 | 3 | Android 6.0 Marshmallow 대응 버전|업데이트 가능|
-
-In-app Purchase 라이브러리 SDK 메타데이터 목록
 
 # <span id="InAppProductTypes"> In-App Product (인앱 상품)의 종류 </span>
 
@@ -41,9 +24,10 @@ In-app Purchase 라이브러리 SDK 메타데이터 목록
 구매 후 사용할 수 있는 상품을 건당 상품이라고 하며, 구매한 상품의 영구 유지 여부에 따라 영구성 상품과 소멸성 상품으로 나뉜다. 
 
 |구분 |설명|
-|------|------|
+|------|
 |영구성 상품(non-consumable)|사용자가 한 번 구매하면 영구적으로 사용할 수 있는 상품 <br />단말 번호(MDN)를 기준으로 중복 구매가 불가능|
 |소멸성 상품(consumable) |사용자가 사용할 수 있는 회수(혹은 개수)정보를 가지고 있는 상품<br /><br />예시적으로, 별100개, 물약 1000개 등으로 애플리케이션 내에서 해당 Item의 수량을 차감하면서 사용하는 상품 유형<br />중복 구매가 가능하며, 차감의 방법과 관리는 Application 혹은 Application Server에서자체적으로 처리해야 하며 통합 개발자센터 IAP에서는 관련 기능을 미 제공|
+|------|
 
 
 ## 기간성 상품 
@@ -53,11 +37,12 @@ In-app Purchase 라이브러리 SDK 메타데이터 목록
 * 단, 구매한 상품의 기간이 만료되는 경우 해당 상품을 다시 구매할 수 있다. 
 
 |구분 |설명|
-|-------|-------|
+|-------|
 |일간 상품 (one-day-pass) |이용 가능한 기간이 구매한 시점부터 24시간인 상품|
 |주간 상품 (one-week-pass) |이용 가능한 기간이 구매한 시점부터 7일(168시간)인 상품|
 |월간 상품 (one-month-pass) |이용 가능한 기간이 구매한 시점부터 30일인 상품|
 |월정액 상품 (auto-renewal-month) |매월 정기적으로 결제되는 상품<br /><br />사용자에 의해 해지 요청이 없는 한,1년 동안 월 단위로 자동으로 결제됨|
+|-------|
 
 
 ## 정식판 전환 상품 
@@ -67,28 +52,62 @@ In-app Purchase 라이브러리 SDK 메타데이터 목록
 
 # IAP SDK 레퍼런스
 
-IAP SDK는 4개의 Java 클래스(또는 인터페이스)들을 제공한다.
+IAP SDK는 7개의 Java 클래스(또는 인터페이스)들을 제공한다.
 
-|컴포넌트 |설명 |API 버전|
-|-------|-------|-------|
-|IapPlugin |IAP 서버와의 상호작용을 위한 기본 IAP Plugin 클래스 |1|
-|RequestCallback |요청 결과를 받기 위한 콜백 인터페이스 |1|
-|IapResponse |응답 데이터 인터페이스 |1|
-|IapWeb |구매를 위한 WebView 생성과 구매 처리를 위한 로직이 구현된 클래스 |1|
+|컴포넌트 |설명 |비고|
+|-------|
+|IapPlugin |IAP 서버와의 상호작용을 위한 기본 IAP Plugin 클래스 |
+|IapResultCallback |요청 결과를 받기 위한 콜백 추상클래스 |신규|
+|Response | 응답 데이터 클래스 |신규|
+|ProcessType |요청을 처리하는 방식 정의  |신규|
+|VerifyReceiptResult |영수증 검증 결과를 받기 위한 콜백 인터페이스 |신규|
+|RequestCallback |요청 결과를 받기 위한 콜백 인터페이스 |
+|IapResponse |응답 데이터 인터페이스 |
+|-------|
 
 [표] com.skplanet.dodo 패키지
 
-## IapPlugin Class Methods
+## IapPlugin Class
 
-IapPlugin 는 인앱상품 결제 및 관련 처리를 하기 위해 다음과 같은 메서드를 제공한다.
+###기본
+|Methods|Return| Note
+|-----|
+|getPlugin(Context context, String pluginmMode) |IapPlugin |
+|exit() |void |
+|-----|
 
-|Methods|Description |Note|
-|-----|-----|-----|
-|getPlugin |초기화 ||
-|sendPaymentRequest|결제 요청||
-|sendCommendRequest|쿼리 요청|request_product_info<br />request_purchase_history<br />check_purchasability<br />change_product_properties <br />|
-|exit|종료||
 
+
+
+###Explicit 요청 방식
+
+>함수 호출 시에, 값들을 파라미터로 넘겨서 요청을 한다. 
+>직접 요청전문을 String으로 만들지 않도록 해준다.
+
+|Methods|Return| Note
+|-----|
+|sendPaymentRequest(IapResultCallback requestCallback, PaymentParams params) |String |신규 |
+|sendCommandPurchaseHistory(IapResultCallback requestCallback, ProcessType type, String appId, String... productIds) |String |신규 |
+|sendCommandProductInfo(IapResultCallback requestCallback, ProcessType type, String appId) |String |신규 |
+|sendCommandCheckPurchasability(IapResultCallback requestCallback, ProcessType type, String appId, String... productIds) |String |신규 |
+|sendCommandChnageProductProperties(IapResultCallback requestCallback, ProcessType type, String appId, String action, String... productIds)|String |신규 |
+|sendVerifyReceiptRequest(VerifyReceiptResult callback, String txId, String appId, String signData)|void |신규 |
+|-----|
+
+
+###Implicit 요청 방식
+
+>직접 요청전문을 String으로 만들어서 요청을 한다.
+
+|Methods|Return| Note
+|-----|
+|sendCommandRequest(String param, RequestCallback requestCallback, ProcessType type) |Bundle |신규 |
+|sendCommandRequest(String param, RequestCallback requestCallback) |Bundle |(종류)<br>request_product_info<br>request_purchase_history<br>check_purchasability<br>change_product_properties <br>|
+|sendPaymentRequest(String param, RequestCallback requestCallback) |Bundle | |
+|-----|
+
+
+## 주요함수 설명
 각 함수는 다음과 같은 항목으로 설명한다.
 
 |column name|Description|
