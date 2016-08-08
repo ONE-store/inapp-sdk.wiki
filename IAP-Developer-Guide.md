@@ -184,7 +184,7 @@ IAP 모듈이 정상 동작하기 위해 `AndroidManifest.xml` 파일에 `IAP �
 
 App은 반드시 나열된 meta-data를 모두 설정 해야 한다.
 ```{xml}
-<App ...... >
+<application ...... >
    <meta-data
       android:name="iap:api_version" 
       android:value="4" />
