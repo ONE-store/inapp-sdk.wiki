@@ -3,7 +3,7 @@
 
 ## SDK 다운로드  
 
-IAP SDK 라이브러리와 샘플 코드, 가이드 문서는 아래에서 다운로드할 수 있다. 
+IAP SDK 라이브러리와 샘플 코드, 가이드 문서는 아래에서 다운로드 할 수 있다.
 
 > * [ONE스토어 개발자센터](http://dev.onestore.co.kr/) > Support > 인앱결제 개발하기 > 다운로드 
 > * [ONE스토어 Github](https://github.com/ONE-store/inapp-sdk)

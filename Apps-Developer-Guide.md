@@ -16,7 +16,7 @@ ONE스토어 개발자센터에서는 그 중에서 애플리케이션 상품을
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps000.png)
 
-* 상품제목 등록 팝업(그림 내①)에서 상폼 제목을 입력 후 확인버튼(그림 내 ②)을 선택하면 상품현황 리스트에 상품이 등록됩니다.
+* 상품제목 등록 팝업(그림 내①)에서 상폼 제목을 입력 후 확인버튼(그림 내 ②)을 선택하면 상품 리스트에 상품이 등록됩니다.
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps001.png)
 
@@ -33,6 +33,8 @@ ONE스토어 개발자센터에서는 그 중에서 애플리케이션 상품을
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps002.png)
 
 * 판매정보 화면 내 상품정보 영역은 상품제목, 상품설명, 상품설명 이미지, Youtube URL의 입력 및 수정이 가능합니다. 
+
+> 상품설명이미지는 상품 상세화면에 Youtube 비디오 배경이미지 및 프로모션 배너 제작시 활용 예정되며 현재는 등록하셔도 반영되지 않습니다.
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps003.png)
 
@@ -56,7 +58,7 @@ ONE스토어 개발자센터에서는 그 중에서 애플리케이션 상품을
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps007.png)
 
 
-* 판매정보 화면 내 판매자정보 영역은 상품을판매하는 판매자정보를 입력할 수 있습니다.
+* 판매정보 화면 내 판매자정보 영역은 상품을 판매하는 판매자정보를 입력할 수 있습니다.
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps008.png)
 
@@ -118,9 +120,9 @@ ONE스토어 개발자센터에서는 그 중에서 애플리케이션 상품을
 ### 지원단말 선택
 
 1. `AndroidManifest.xml`내 해상도/OS version기준으로 지원단말 리스트에서 단말 선택합니다.
-2. 해상도별로 선택된 모델 목록에서 단말의 지원 여부를 변경 가능합니다.
-3. 바이너리 파일 등록이 완료되면, 자동적으로 ONE store에서 지원되는 모든 단말에 해당 상품을 판매하실 수 있으며, 만약 특정 단말에만 판매를 하실 경우 프로비저닝 정보 및 지원단말를 수정하셔서 판매하실 수 있습니다.
-4. 신규APK 메뉴의 바이너리는 검증을 통해 승인되었을 때 반영되므로, 승인 전에는 지원단말을 변경하시거나 파일을 삭제하더라도 판매중인 상품의 상태에 영항을 주지 않습니다.
+2. 제조사, 통신사, 해상도별로 선택된 모델 목록에서 단말의 지원 여부를 변경 가능합니다.
+3. 바이너리 파일 등록이 완료되면, 자동적으로 ONE store에서 지원되는 모든 단말에 해당 상품을 판매하실 수 있으며, 만약 특정 단말에만 판매를 하실 경우 프로비저닝 정보 및 지원 단말을 수정하셔서 판매하실 수 있습니다.
+4. 신규APK 메뉴의 바이너리는 검증을 통해 승인되었을 때 반영되므로, 승인 전에는 지원단말을 변경하시거나 파일을 삭제하더라도 판매중인 상품의 상태에 영향을 주지 않습니다.
 
 
 
