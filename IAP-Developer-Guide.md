@@ -222,7 +222,7 @@ IapPlugin 객체를 얻은 후, 인앱 상품 구매 요청 호출/응답 결과
 /**
  * 결제 요청
  */
-String sendPaymentRequest(RequestCallbackImpl requestCallback, PaymentParams params)
+String sendPaymentRequest(IapResultCallback requestCallback, PaymentParams params)
 ```
 
 ```{java}
@@ -231,7 +231,7 @@ String sendPaymentRequest(RequestCallbackImpl requestCallback, PaymentParams par
  * 구매내역 조회
  * 단일, 다중, 전체 상품 조회가 가능하다.
  */
-String sendCommandPurchaseHistory(RequestCallbackImpl requestCallback, ProcessType type, String appId, String... productIds)
+String sendCommandPurchaseHistory(IapResultCallback requestCallback, ProcessType type, String appId, String... productIds)
 ```
 
 ```{java}
@@ -239,7 +239,7 @@ String sendCommandPurchaseHistory(RequestCallbackImpl requestCallback, ProcessTy
 /**
  * 상품정보 가져오기
  */
-String sendCommandProductInfo(RequestCallbackImpl requestCallback, ProcessType type, String appId)
+String sendCommandProductInfo(IapResultCallback requestCallback, ProcessType type, String appId)
 ```
 
 ```{java}
@@ -247,7 +247,7 @@ String sendCommandProductInfo(RequestCallbackImpl requestCallback, ProcessType t
 /**
  * 구매 가능여부 체크
  */
-String sendCommandCheckPurchasability(RequestCallbackImpl requestCallback, ProcessType type, String appId, String... productIds)
+String sendCommandCheckPurchasability(IapResultCallback requestCallback, ProcessType type, String appId, String... productIds)
 ```
 
 ```{java}
@@ -256,7 +256,7 @@ String sendCommandCheckPurchasability(RequestCallbackImpl requestCallback, Proce
  * 구매한 상품 상태 변경
  * 정액제 상품의 경우 가입 해지, 소멸성 상품의 경우 포읶트 차감 등을 요청
  */
-String sendCommandChnageProductProperties(RequestCallbackImpl requestCallback, ProcessType type, String appId, String action, String... productIds)
+String sendCommandChnageProductProperties(IapResultCallback requestCallback, ProcessType type, String appId, String action, String... productIds)
 ```
 
 ```{java}
@@ -277,13 +277,13 @@ void exit()
 ```
 
 
-### RequestCallbackImpl 클래스 설명
+### IapResultCallback 클래스 설명
 
 요청 결과를 받기 위한 추상 클래스이다.
 해당 클래스를 구현하고, 객체를 생성하여 요청 시에 매개변수로 넘겨야 한다. 리스너는 WeakReference로 관리 되므로 메서드 내에서, 익명 클래스로 생성하여 넘기면 안된다.
 ```{java}
 
-private RequestCallbackImpl mRequestCallbackImpl = new RequestCallbackImpl() {
+private IapResultCallback mIapResultCallback = new IapResultCallback() {
         @Override
         protected void onResponse(Response response) {
             // 정상적인 응답을 받음
@@ -299,7 +299,7 @@ private RequestCallbackImpl mRequestCallbackImpl = new RequestCallbackImpl() {
 
 ### Response 클래스 설명
 
-응답 클래스 (결과를 객체 형태로 가지고 있음)이다. RequestCallbackImpl의 onResponse 호출(콜백) 시에 매개변수로 전달 된다.
+응답 클래스 (결과를 객체 형태로 가지고 있음)이다. IapResultCallback의 onResponse 호출(콜백) 시에 매개변수로 전달 된다.
 
 이 클래스는 서버로 부터 받은 String형태의 결과를 클래스의 형태로 변환한 것이다. 기존에는 샘플프로젝트의 helper 패키지를 통해서 개발자가 직접 변환하였으나, 이번 버전 부터는 변환 후 결과를 주는 것으로 수정 되었다.
 
@@ -388,7 +388,7 @@ public enum ProcessType {
 
 // 필드 선언
 private IapPlugin mPlugin;
-private RequestCallbackImpl mRequestCallbackImpl = new RequestCallbackImpl() {
+private IapResultCallback mIapResultCallback = new IapResultCallback() {
 
 	@Override
     protected void onResponse(Response response) {
@@ -419,7 +419,7 @@ PaymentParams params = new PaymentParams.Builder("OA00123456", "0910012345").bui
 ...
 
 // 결제 요청
-mPlugin.sendPaymentRequest(mRequestCallbackImpl, params);
+mPlugin.sendPaymentRequest(mIapResultCallback, params);
 
 ```
 
@@ -427,7 +427,7 @@ mPlugin.sendPaymentRequest(mRequestCallbackImpl, params);
 
 ```{java}
 
-mPlugin.sendCommandPurchaseHistory(mRequestCallbackImpl, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", "0910012345");
+mPlugin.sendCommandPurchaseHistory(mIapResultCallback, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", "0910012345");
 
 ```
 
@@ -435,7 +435,7 @@ mPlugin.sendCommandPurchaseHistory(mRequestCallbackImpl, ProcessType.FOREGROUND_
 
 ```{java}
 
-mPlugin.sendCommandProductInfo(mRequestCallbackImpl, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456");
+mPlugin.sendCommandProductInfo(mIapResultCallback, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456");
 
 ```
 
@@ -443,7 +443,7 @@ mPlugin.sendCommandProductInfo(mRequestCallbackImpl, ProcessType.FOREGROUND_IF_N
 
 ```{java}
 
-mPlugin.sendCommandCheckPurchasability(mRequestCallbackImpl, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", "0910012345");
+mPlugin.sendCommandCheckPurchasability(mIapResultCallback, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", "0910012345");
 
 ```
 
@@ -451,7 +451,7 @@ mPlugin.sendCommandCheckPurchasability(mRequestCallbackImpl, ProcessType.FOREGRO
 
 ```{java}
 
-mPlugin.sendCommandChnageProductProperties(mRequestCallbackImpl, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", Action.cancel_subscription.action(), "0910012345");
+mPlugin.sendCommandChnageProductProperties(mIapResultCallback, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", Action.cancel_subscription.action(), "0910012345");
 
 ```
 
@@ -629,7 +629,7 @@ public void onResponse(final VerifyReceipt verifyReceipt) {
 public void onError(String reqid, String errcode, String errmsg)
 ```
 
-RequestCallbackImpl 클래스의 `onError()` 메서드로 에러 코드와 에러 메시지가 전달된다. 
+IapResultCallback 클래스의 `onError()` 메서드로 에러 코드와 에러 메시지가 전달된다. 
 
 > onError 에러 코드, 메시지 정의는 [레퍼런스](./Reference-(ErrorCode))를 참고한다.
 > 
