@@ -263,6 +263,7 @@ String sendCommandProductInfo(IapResultCallback requestCallback, ProcessType typ
 
 /**
  * 구매 가능여부 체크
+ * 단일, 다중 상품 조회가 가능하다.
  */
 String sendCommandCheckPurchasability(IapResultCallback requestCallback, ProcessType type, String appId, String... productIds)
 ```
