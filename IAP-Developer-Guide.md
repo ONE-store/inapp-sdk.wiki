@@ -220,6 +220,23 @@ IapPlugin 객체를 얻은 후, 인앱 상품 구매 요청 호출/응답 결과
 ```{java}
 
 /**
+ * 요청을 위한 IapPlugin 객체 생성
+ */
+IapPlugin getPlugin(Context context, String pluginmMode)
+
+...
+
+// 디버그용
+//mPlugin = IapPlugin.getPlugin(activity, IapPlugin.DEVELOPMENT_MODE);
+
+// 상용
+mPlugin = IapPlugin.getPlugin(activity, IapPlugin.RELEASE_MODE);
+```
+
+
+```{java}
+
+/**
  * 결제 요청
  */
 String sendPaymentRequest(IapResultCallback requestCallback, PaymentParams params)
