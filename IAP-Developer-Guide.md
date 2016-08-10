@@ -374,9 +374,9 @@ public static class Status {
 }
 ```
 
-### ProcessType 클래스 설명
+### ProcessType Enum 설명
 
-요청 처리 타입을 정의한 enum클래스이다. 
+요청 처리 타입을 정의한 enum이다. 
 ```{java}
 
 public enum ProcessType {
