@@ -63,11 +63,24 @@ IAP SDK는 7개의 Java 클래스(또는 인터페이스)들을 제공한다.
 |VerifyReceiptResult |영수증 검증 결과를 받기 위한 콜백 인터페이스 |신규|
 |RequestCallback |요청 결과를 받기 위한 콜백 인터페이스 |
 |IapResponse |응답 데이터 인터페이스 |
-
+|-------|-------|-------|
 
 [표] com.skplanet.dodo 패키지
 
-## IapPlugin Class
+
+
+__주요 함수는 다음과 같은 항목으로 설명한다.__
+
+|column name|Description|
+|-----|-----|
+|Description |함수의 설명|
+|Syntax|함수의 코드 Signature|
+|Parameters|함수에 사용되는 파라미터 설명|
+|Return|호출시 리턴 값
+|-----|-----|
+
+
+## IapPlugin 클래스
 
 ###기본
 |Methods|Return| Note
@@ -77,6 +90,62 @@ IAP SDK는 7개의 Java 클래스(또는 인터페이스)들을 제공한다.
 |-----|
 
 
+- - - 
+
+#### (1) getPlugin(Context context, String pluginmMode) 
+
+- - - 
+
+**Description**
+
+결제 또는 조회 요청을 위한, 새로운 IapPlugin 객체를 생성하여 반환한다. 
+
+호출시 필수 파라미터로 pluginmode 문자열을 넘겨줘야 한다. 정상적인 값을, 넘겨주지 않을 경우 상용 서버(release) 모드로 셋팅된다.
+
+> 호출 시마다, 새로 생성한 객체를 돌려준다.
+> 각 객체별로 서버 셋팅이 달라 질 수 있다.
+
+**Syntax**
+
+```java
+static final IapPlugin getPlugin(Context context, String pluginmMode)
+
+```
+
+**Parameters**
+
+_context_
+
+- Android Context, 해당 context의 경우 안드로이드 Activity context를 넣는 것을 추천
+
+_pluginmode_
+
+- String, 상용/개발 서버 설정용 문자열
+
+- development : 개발 서버 (IapPlugin.DEVELOPMENT_MODE)
+- release : 상용 서버 (IapPlugin.RELEASE_MODE)
+
+
+**Return**
+정상적으로 성공시에 `IapPlugin` 인스턴스를 리턴
+
+
+- - - 
+
+#### (2) exit() 
+
+- - - 
+
+**Description**
+
+IapPlugin 객체의 사용이 종료되면, 호출 해 주어야 한다. 미호출 시에는 메모리 누수가 발생 할 수 있으므로, 필수로 호출해야 한다.
+
+**Syntax**
+
+```java
+void exit()
+
+```
 
 
 ###Explicit 요청 방식
@@ -86,13 +155,250 @@ IAP SDK는 7개의 Java 클래스(또는 인터페이스)들을 제공한다.
 
 |Methods|Return| Note
 |-----|
-|sendPaymentRequest(IapResultCallback requestCallback, PaymentParams params) |String |신규 |
-|sendCommandPurchaseHistory(IapResultCallback requestCallback, ProcessType type, String appId, String... productIds) |String |신규 |
-|sendCommandProductInfo(IapResultCallback requestCallback, ProcessType type, String appId) |String |신규 |
-|sendCommandCheckPurchasability(IapResultCallback requestCallback, ProcessType type, String appId, String... productIds) |String |신규 |
-|sendCommandChnageProductProperties(IapResultCallback requestCallback, ProcessType type, String appId, String action, String... productIds)|String |신규 |
-|sendVerifyReceiptRequest(VerifyReceiptResult callback, String txId, String appId, String signData)|void |신규 |
+|sendPaymentRequest |String |신규 |
+|sendCommandPurchaseHistory |String |신규 |
+|sendCommandProductInfo |String |신규 |
+|sendCommandCheckPurchasability |String |신규 |
+|sendCommandChangeProductProperties|String |신규 |
+|sendVerifyReceiptRequest|void |신규 |
 |-----|
+
+- - - 
+
+#### (1) sendPaymentRequest
+
+- - - 
+
+**Description**
+
+결제를 요청한다. 호출 시에 필요한 PaymentParams값은 PaymentParams.Builder를 이용하여 만든다.
+
+**Syntax**
+
+```java
+String sendPaymentRequest(IapResultCallback requestCallback, PaymentParams params)
+
+```
+
+**Parameters**
+
+_requestCallback_
+
+- 결제 요청에 대한 결과를 받을 콜백
+
+_params_
+
+- PaymentParams.Builder로 생성된 결제 요청 내용
+
+**Return**
+정상적으로 요청 시에, 요청식별자(RequestId)를 반환
+
+
+- - - 
+
+#### (2) sendCommandPurchaseHistory
+
+- - - 
+
+**Description**
+
+구매내역 조회를 요청한다. 단일, 다중, 전체 상품에 대해서 조회가 가능하다.
+
+**Syntax**
+
+```java
+String sendCommandPurchaseHistory(IapResultCallback requestCallback, ProcessType type, String appId, String... productIds)
+
+```
+
+**Parameters**
+
+_requestCallback_
+
+- 조회 요청에 대한 결과를 받을 콜백
+
+_type_
+
+- 요청에 대해서, Background(UI노출 없임)로만 처리 할지, 필요한 경우 Foreground(UI노출 허용)를 허용 할지를 결정
+- ProcessType.BACKGROUND_ONLY
+- ProcessType.FOREGROUND_IF_NEEDED
+
+_appId_
+
+- 조회를 하려는 상품(앱)의 ID
+
+_productIds_
+
+- 조회를 하려는 상품(인앱상품)의 ID
+- 조회를 원하는 상품을 복수개 입력 가능
+- null 입력 할 경우, 전체 상품(인앱상품)에 대해서 조회를 수행
+
+**Return**
+정상적으로 요청 시에, 요청식별자(RequestId)를 반환
+
+
+- - - 
+
+#### (3) sendCommandProductInfo
+
+- - - 
+
+**Description**
+
+앱의 상품(인앱상품)정보 조회를 요청한다.
+
+**Syntax**
+
+```java
+String sendCommandProductInfo(IapResultCallback requestCallback, ProcessType type, String appId)
+
+```
+
+**Parameters**
+
+_requestCallback_
+
+- 조회 요청에 대한 결과를 받을 콜백
+
+_type_
+
+- 요청에 대해서, Background(UI노출 없임)로만 처리 할지, 필요한 경우 Foreground(UI노출 허용)를 허용 할지를 결정
+- ProcessType.BACKGROUND_ONLY
+- ProcessType.FOREGROUND_IF_NEEDED
+
+_appId_
+
+- 조회를 하려는 상품(앱)의 ID
+
+**Return**
+정상적으로 요청 시에, 요청식별자(RequestId)를 반환
+
+
+- - - 
+
+#### (4) sendCommandCheckPurchasability
+
+- - - 
+
+**Description**
+
+구매 가능여부 조회를 요청한다. 단일, 다중 상품에 대해서 조회가 가능하다.
+
+**Syntax**
+
+```java
+String sendCommandCheckPurchasability(IapResultCallback requestCallback, ProcessType type, String appId, String... productIds)
+
+```
+
+**Parameters**
+
+_requestCallback_
+
+- 조회 요청에 대한 결과를 받을 콜백
+
+_type_
+
+- 요청에 대해서, Background(UI노출 없임)로만 처리 할지, 필요한 경우 Foreground(UI노출 허용)를 허용 할지를 결정
+- ProcessType.BACKGROUND_ONLY
+- ProcessType.FOREGROUND_IF_NEEDED
+
+_appId_
+
+- 조회를 하려는 상품(앱)의 ID
+
+_productIds_
+
+- 조회를 하려는 상품(인앱상품)의 ID
+- 조회를 원하는 상품을 복수개 입력 가능 (null 입력 불가)
+
+**Return**
+정상적으로 요청 시에, 요청식별자(RequestId)를 반환
+
+- - - 
+
+#### (5) sendCommandChangeProductProperties
+
+- - - 
+
+**Description**
+
+구매한 상품 상태 변경을 요청한다. 
+정액제 상품의 경우 가입 해지, 소멸성 상품의 경우 포인트 차감 등을 요청
+
+**Syntax**
+
+```java
+String sendCommandChnageProductProperties(IapResultCallback requestCallback, ProcessType type, String appId, String action, String... productIds)
+
+```
+
+**Parameters**
+
+_requestCallback_
+
+- 조회 요청에 대한 결과를 받을 콜백
+
+_type_
+
+- 요청에 대해서, Background(UI노출 없임)로만 처리 할지, 필요한 경우 Foreground(UI노출 허용)를 허용 할지를 결정
+- ProcessType.BACKGROUND_ONLY
+- ProcessType.FOREGROUND_IF_NEEDED
+
+_appId_
+
+- 상태 변경을 하려는 상품(앱)의 ID
+
+_action_
+
+- cancel_subscription : 정액 가입 해지 요청 액션 (Action.cancel_subscription.action())
+- subtract_points : 가용 포인트 차감 요청 액션 (Action.subtract_points.action())
+- null 입력 불가
+
+_productIds_
+
+- 상태 변경을 하려는 상품(인앱상품)의 ID
+- 상태 변경을 원하는 상품을 복수개 입력 가능 (null 입력 불가)
+
+**Return**
+정상적으로 요청 시에, 요청식별자(RequestId)를 반환
+
+
+- - - 
+
+#### (6) sendVerifyReceiptRequest
+
+- - - 
+
+**Description**
+
+전자 영수증 검증을 요청한다.
+
+**Syntax**
+
+```java
+void sendVerifyReceiptRequest(VerifyReceiptResult callback, String txId, String appId, String signData)
+
+```
+
+**Parameters**
+
+_callback_
+
+- 검증 요청에 대한 결과를 받을 콜백
+
+_txId_
+
+- 구매 결과로서 받은 TxID
+
+_appId_
+
+- 검증을 하려는 상품(앱)의 ID
+
+_signData_
+
+- 구매 결과로서 받은 영수증 (receipt)
+
 
 
 ###Implicit 요청 방식
@@ -101,77 +407,30 @@ IAP SDK는 7개의 Java 클래스(또는 인터페이스)들을 제공한다.
 
 |Methods|Return| Note
 |-----|
-|sendCommandRequest(String param, RequestCallback requestCallback, ProcessType type) |Bundle |신규 |
-|sendCommandRequest(String param, RequestCallback requestCallback) |Bundle |(종류)<br>request_product_info<br>request_purchase_history<br>check_purchasability<br>change_product_properties <br>|
-|sendPaymentRequest(String param, RequestCallback requestCallback) |Bundle | |
+|sendPaymentRequest |Bundle | |
+|sendCommandRequest |Bundle |(종류)<br>request_product_info<br>request_purchase_history<br>check_purchasability<br>change_product_properties <br>|
+|sendCommandRequest |Bundle |신규 |
 |-----|
 
 
-## 주요함수 설명
-각 함수는 다음과 같은 항목으로 설명한다.
-
-|column name|Description|
-|-----|-----|
-|Description |함수의 설명|
-|Syntax|함수의 코드 Signature|
-|Parameters|함수에 사용되는 파라미터 설명|
-|Callback|응답 시 호출되는 메서드|
-
-### getPlugin 
-- - - 
-**Description**
-
-결제가 가능하도록 만들어주는 메서드로, 애플리케이션에서 결제를 사용하기 위해 필수로 호출해야 한다. 이 메서드를 호출하면 새로운 IapPlugin 객체를 생성하여 반환한다. 
-
-호출시 필수 파라미터로 pluginmode 문자열을 넘겨줘야 한다. 넘겨주지 않을 경우 강제로 상용 서버(release) 모드로 셋팅된다.
-
-> 한 번 생성된 IAP Plugin 객체는 변경이 불가능하다. 
-> 따라서 상용/개발 서버 재설정이 필요한 경우 어플리케이션을 다시 빌드해야 한다.
-
-**Syntax**
-
-```java
-public static final IapPlugin getPlugin(Context context, String pluginmode)
-
-```
-
-**Parameters**
-
-_context_
-
-- Android Context, 해당 context의 경우 안드로이드 어플리케이션의 Activity를 사용하므로 activity를 통해 초기화 한다.
-
-_pluginmode_
-
-- String, 상용/개발 서버 설정용 문자열
-
-- development : 개발 서버
-- release : 상용 서버
-
-
-**Callback**
-`IapPlugin Instance`
-
 
 - - - 
 
 
-### sendPaymentRequest 
+#### (1) sendPaymentRequest 
 
 - - - 
 
 **Description**
 
-결제를 요청한다. 
-
-이 메서드를 통한 요청이 성공하면 모바일 웹 페이지가 열리며 페이지 내에서 구매 절차를 수행할 수 있다.  요청 메시지 형식은 HTTP Post 파라미터 구성을 따르며 응답 메시지는 JSON 포맷을 따른다. 
-> 요청/응답 메시지 구성은 [requestcallback interface](#requestcallback-interface)에서 상세하게 설명한다.
+결제를 요청한다.
+기존 버전에서 제공 하던 것으로, 하위 호환성을 위해서 제공한다.
 
 
 **Syntax**
 
 ```java
-public Bundle sendPaymentRequest(String param, RequestCallback cb)
+Bundle sendPaymentRequest(String param, RequestCallback requestCallback)
 
 ```
 
@@ -179,27 +438,24 @@ public Bundle sendPaymentRequest(String param, RequestCallback cb)
 
 _param_
 
-- http post, In-App Product 구매를 위한 HTTP Post 파라미터 포맷 문자열
+- `Key=Value[&Key=Value]` 포맷으로 이루어진 요청 parameter들의 String 값
 
-_cb_
+_requestCallback_
 
-- 요청 처리 결과를 전달받기 위한 RequestCallback 인스턴스
+- 결제 요청에 대한 결과를 받을 콜백
 
-> 상세 내용은 [sendPaymentRequest 샘플코드](./Sample-Code)을 참고
+**Return**
+정상적으로 요청 시에, 요청식별자(RequestId)를 포함한 정보를 반환 (실패시에는 null을 리턴)
+
+***bundle의 Extra Key***
+
+ - req.id : 요청식별자
+ - req.rescode : 요청에 대한 에러 코드
+ - req.resmsg : 요청에 대한 결과 메시지
 
 
-**Callback**
+#####param에 대한 추가 설명
 
-> [RequestCallback Interface](#requestcallback-interface)를 참고한다.
-
-- - - 
-
-
-### sendPaymentRequest 결제처리 구현
-
-#### request  (http post)
-
-* 구매 요청은 http post 파라미터로 전달된다. 
 * 각 파라미터는 키-값(key=value) 쌍으로 간주하며 각 파라미터는 `&` 를 이용하여 구분한다. 
 * 파라미터 간의 순서는 중요하지 않으며 동일한 이름의 파라미터를 중복해서 선언할 수 없다. 
 * Application은 다음의 Syntax에 맞게 파라미터를 구성하여 요청 메소드를 호출해야 한다. 
@@ -213,23 +469,20 @@ _cb_
 |product_name|String|O|50|product_name=`커스텀 인앱 상품명`|인앱 상품명|
 |tid|String|O|100|tid=`20150301_purchase_1110112`|개발사 생성하는 ID값|
 |bp_info|String|O|1024|`utm_source=onestore&utm_medium=iap&utm_campaign=20160325_promotion`|캠페인 통계 등을 위해서 개발사가 자유롭게 사용하는 태그|
+|-----|-----|-----|-----|-----|-----|
 
 > * `product_name` 은 한글은 50자, 영문은 100자까지 가능하나, 50자 이하를 권장함
 * `tid`, `product_name`에서   쌍따옴표( ", double quotation ) 는 사용 불가 
 * `tid` 에서 띄어쓰기 불가 
 
-
-#### req Format
-
-> 전체 내용은 [샘플코드](./Sample-Code)를 참고
-
-```http
+#####Example(param)
+```Text
 
 appid=OA12345678&product_id=0000000011&product_name=커스텀 인앱 상품명&tid=20150301_purchase_1110112&utm_source=onestore&utm_medium=iap&utm_campaign=20160325_promotion
 
 ```
 
-#### response  (json)
+##### Callback으로 전달 되는 결과 전문
 
 IAP 서버는 구매 요청에 대한 결과를 JSON 형태의 응답 데이터를 생성하여 전송한다. 구매 처리에 대한 응답 데이터 형식은 다음과 같다.
 
@@ -266,9 +519,7 @@ IAP 서버는 구매 요청에 대한 결과를 JSON 형태의 응답 데이터�
 |LG|LGXXXXXXXX_20150515102510XXXXXXXXXXXXXXX|LG+8자리의 식별자|
 
 
-#### Res Format
-> 전체 내용은 [샘플코드](./Sample-Code)를 참고
-
+##### Example(결과 전문)
 ```json
 {
 	"api_version" : "(api version)", 
@@ -288,48 +539,48 @@ IAP 서버는 구매 요청에 대한 결과를 JSON 형태의 응답 데이터�
 
 - - - 
 
-### sendCommandRequest 
+#### (2) sendCommandRequest 
 
 - - - 
 
 **Description**
 
-Application내에서 구매한 상품 목록 조회, 상세 조회, 상태 변경 등의 명령을 IAP Server에 요청하는 메서드이다. 요청과 응답의 메시지 형식은 JSON 포맷을 따른다.  
+여러가지 조회(요청)을 수행한다.
 
-> 요청/응답 메시지 구성은 [아래](#RequestCallback-Interface)에서 상세하게 설명한다.
+ - 구매내역 조회
+ - 상품정보 가져오기
+ - 구매 가능여부 체크
+ - 구매한 상품 상태 변경 요청
 
 
 **Syntax**
 
 ```java
-public native Bundle sendCommandRequest(String json, RequestCallback cb)
+Bundle sendCommandRequest(String param, RequestCallback requestCallback)
 
 ```
 
 **Parameters**
 
-_json_ 
+_param_ 
 
-- In-App Product 구매를 위한 HTTP Post 파라미터 포맷 문자열 
+- 조회를 위한 json 포맷의 요청 전문
 
-_cb_ 
+_requestCallback_ 
 
-- 요청 처리 결과를 전달받기 위한 RequestCallback 인스턴스
+- 결제 요청에 대한 결과를 받을 콜백
 
-> 상세한 sendCommandRequest 및  Query 처리 구현은 샘플코드(./Sample-Code)을 참고
+**Return**
+정상적으로 요청 시에, 요청식별자(RequestId)를 포함한 정보를 반환 (실패시에는 null을 리턴)
+
+***bundle의 Extra Key***
+
+ - req.id : 요청식별자
+ - req.rescode : 요청에 대한 에러 코드
+ - req.resmsg : 요청에 대한 결과 메시지
 
 
-
-**Callback**
-  
-> [RequestCallback Interface](#requestcallback-interface)를 참고한다.
-
-- - - 
-
-
-### sendCommandRequest 및  Query 처리 구현
-
-#### request  (json)
+#####param에 대한 추가 설명 (json)
 
 |Parameter|Type|Mandatory|Limit |sample|Description|	
 |-----|-----|-----|-----|-----|-----|
@@ -365,9 +616,7 @@ _cb_
 |item_use |소멸성 상품 포인트 차감 요청 |appid, product_id|
 
 
-#### Req Format
-> 전체 내용은 [샘플코드](./Sample-Code)를 참고
-
+#####Example(param)
 ```json
 {
 	"method" : "(method name)", 
@@ -380,7 +629,7 @@ _cb_
 ```
 
 
-#### response  (json)
+##### response  (json)
 
 > 결과 및 에러코드는  [결과 코드 및 메시지](./Reference-(ErrorCode)) 참조한다
 
@@ -420,8 +669,7 @@ _cb_
 	- item_use
 	- monthly_withdraw
 
-#### Res Format
-> 전체 내용은 [샘플코드](./Sample-Code)를 참고
+##### Example(결과 전문)
 
 **응답 데이터 기본 형식**
 
@@ -456,9 +704,215 @@ _cb_
  
 ```
 
-## RequestCallback Interface
+- - - 
 
-IapPlugin의 `sendCommandRequest`, `sendPaymentRequest` 호출을 통한 요청 처리 결과를 받기 위한 `Callback` 인터페이스이다. 
+#### (3) sendCommandRequest 
+
+- - - 
+
+> 위와 동일한 기능이며, Foreground허용 여부를 결정 할 수 있십니다.
+
+**Description**
+
+여러가지 조회(요청)을 수행한다.
+
+ - 구매내역 조회
+ - 상품정보 가져오기
+ - 구매 가능여부 체크
+ - 구매한 상품 상태 변경 요청
+
+
+**Syntax**
+
+```java
+Bundle sendCommandRequest(String param, RequestCallback requestCallback, ProcessType type)
+
+```
+
+**Parameters**
+
+_param_ 
+
+- 조회를 위한 json 포맷의 요청 전문
+
+_requestCallback_ 
+
+- 결제 요청에 대한 결과를 받을 콜백
+
+_type_
+
+- 요청에 대해서, Background(UI노출 없임)로만 처리 할지, 필요한 경우 Foreground(UI노출 허용)를 허용 할지를 결정
+- ProcessType.BACKGROUND_ONLY
+- ProcessType.FOREGROUND_IF_NEEDED
+
+
+**Return**
+정상적으로 요청 시에, 요청식별자(RequestId)를 포함한 정보를 반환 (실패시에는 null을 리턴)
+
+- - - 
+
+
+## IapResultCallback 클래스
+
+요청 결과를 받기 위한 추상 클래스이다. 해당 클래스를 구현하고, 객체를 생성하여 요청 시에 매개변수로 넘겨야 한다. 리스너는 WeakReference로 관리 되므로 메서드 내에서, 익명 클래스로 생성하여 넘기면 안된다.
+
+```{java}
+
+private IapResultCallback mIapResultCallback = new IapResultCallback() {
+        @Override
+        protected void onResponse(Response response) {
+            // 정상적인 응답을 받음
+        }
+
+        @Override
+        public void onError(String reqid, String errcode, String errmsg) {
+            // 에러발생
+        }
+    };
+```
+
+IapResultCallback 은 아래와 같은 메서드를 제공한다.
+
+|Methods|Description|
+|------|------|
+|onError|요청 처리 중 실패하면 호출되는 콜백 함수|
+|onResponse|정상적으로 요청 처리결과를 응답 받은 경우 호출되는 콜백 함수|
+
+
+### onError
+
+- - - 
+
+**Description**
+
+요청 처리 중 실패하면 호출되는 콜백
+
+> onError 에러 코드, 메시지 정의는 [아래 항목을 참고](./Reference-(ErrorCode))한다.
+
+
+**Syntax**
+
+```java
+void onError(String reqid, String errcode, String errmsg)
+
+```
+
+**Parameters**
+
+- reqid 요청 아이디
+- errcode 실패 코드
+- errmsg 실패 메시지
+
+
+
+- - - 
+
+### onResponse
+
+- - - 
+
+**Description**
+
+ 정상적으로 요청 처리결과를 응답 받은 경우 호출되는 콜백
+ 
+
+**Syntax**
+
+```java
+void onResponse(Response response)
+
+```
+
+- - - 
+
+
+## Response 클래스
+
+응답 클래스 (결과를 객체 형태로 가지고 있음)이다. IapResultCallback의 onResponse 호출(콜백) 시에 매개변수로 전달 된다.
+
+이 클래스는 서버로 부터 받은 String형태의 결과를 클래스의 형태로 변환한 것이다. 기존에는 샘플프로젝트의 helper 패키지를 통해서 개발자가 직접 변환하였으나, 이번 버전 부터는 변환 후 결과를 주는 것으로 수정 되었다.
+
+모든 필드는 public으로서 직접 접근이 가능하다. 모든 필드는 null 일 수 있다. 서버로 부터 정보를 받지 못한 부분에 대해서는 기본적으로 null이 셋팅 된다.
+
+```{java}
+
+public class Response {
+    public final String api_version;
+    public final String identifier;
+    public final String method;
+    public final Result result;
+    ...
+}
+```
+
+```{java}
+
+public static class Result {
+    public final String message;
+    public final String code;
+    public final String txid;
+    public final String receipt;
+    public final Integer count;
+    public final List<Product> product;
+    ...
+}
+```
+
+```{java}
+
+public static class Product {
+    public String appid;
+    public String id;
+    public String name;
+    public String type;
+    public String kind;
+    public Integer validity;
+    public Double price;
+    public String startDate;
+    public String endDate;
+    public Boolean purchasability;
+    public Status status;
+    ...
+}
+```
+
+```{java}
+
+public static class Status {
+    public String code;
+    public String message;
+    ...
+}
+```
+
+
+## ProcessType Enum 설명
+
+요청 처리 타입을 정의한 enum이다. 
+```{java}
+
+public enum ProcessType {
+    BACKGROUND_ONLY,
+    FOREGROUND_IF_NEEDED,
+}
+```
+
+> 기본적으로 `FOREGROUND_IF_NEEDED`을 설정을 추천한다.
+
+요청 처리 과정에서 Ui 노출이 필요한 경우가 있다.
+예를 들어,
+
+- 퍼미션 요구 화면
+- ONE store service 설치 요구 화면
+
+위와 같은 상황들이 존재한다. 이런 상황에 대해서 요청을 중지 시키고 에러를 받고 싶다면,  `BACKGROUND_ONLY`로 요청을 하면 된다.
+
+
+
+
+## RequestCallback 인터페이스
+
+IapPlugin의 호출을 통한, 결과를 받기 위한 `Callback` 인터페이스이다. 
 
 요청 메서드 호출 시, 구현된 RequestCallback 인스턴스를 파라미터로 전달함으로 콜백이 설정되며 요청 처리 실패, 성공에 따라 해당하는 인터페이스 메서드가 호출 된다.
 
@@ -485,20 +939,17 @@ RequestCallback 은 아래와 같은 메서드를 제공한다.
 **Syntax**
 
 ```java
-public void onError(String requestid, String errcode, String errmsg)
+void onError(String rid, String errcode, String errmsg)
 
 ```
 
 **Parameters**
 
-- requestid 요청 아이디
+- rid 요청 아이디
 - errcode 실패 코드
 - errmsg 실패 메시지
 
 
-**Callback**
-  
-없음
 
 - - - 
 
@@ -533,13 +984,9 @@ response
 |getContentEncoding|문자 데이터 인코딩 타입을 반환한다|
 
 
-**Callback**
-  
-없음
-
 - - - 
 
-## IapResponse Interface
+## IapResponse 인터페이스
 
 서버 응답 데이터에 대한 인터페이스로 메서드 목록은 아래와 같다. 
 
@@ -550,7 +997,6 @@ response
 |getContentToString|응답 데이터를 String으로 반환한다. |
 |getContentEncoding|문자 데이터 인코딩 타입을 반환한다|
 
-> 전체 내용은 [샘플코드](./Sample-Code)를 참고한다.
 
 
 ### getContentLength
@@ -569,11 +1015,7 @@ long getContentLength())
 
 ```
 
-**Parameters**
-없음
-
-
-**Callback**
+**Return**
   
 응답 데이터 길이
 
@@ -595,13 +1037,9 @@ InputStream getContent() throws IOException
 
 ```
 
-**Parameters**
-없음
-
-
-**Callback**
+**Return**
   
-InputStream
+응답 데이터를 읽을 수 있는 InputStream을 리턴
 
 - - - 
 
@@ -609,7 +1047,7 @@ InputStream
 - - - 
 **Description**
 
-응답 데이터를 String으로 반환한다. 문자열은 getContentEncoding 반환되는 인코딩 방식으로 변환된다. (기본 인코딩 방식은 utf-8 이 사용된다.) 
+응답 데이터를 String으로 반환한다. 문자열은 getContentEncoding 반환되는 인코딩 방식으로 변환된다. (기본 인코딩 방식은 utf-8 이 사용된다) 
 
 **Syntax**
 
@@ -618,13 +1056,9 @@ String getContentToString()
 
 ```
 
-**Parameters**
-없음
-
-
-**Callback**
+**Return**
   
-String
+인코딩되어진 결과를 String으로 리턴
 
 - - - 
 
@@ -642,11 +1076,6 @@ String getContentEncoding()
 
 ```
 
-**Parameters**
-없음
-
-
-**Callback**
-  
-String
+**Return**
+  인코딩 타입을 String으로 반환한다.
 - - - 
