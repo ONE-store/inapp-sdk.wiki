@@ -274,7 +274,7 @@ String sendCommandCheckPurchasability(IapResultCallback requestCallback, Process
  * 구매한 상품 상태 변경
  * 정액제 상품의 경우 가입 해지, 소멸성 상품의 경우 포인트 차감 등을 요청
  */
-String sendCommandChnageProductProperties(IapResultCallback requestCallback, ProcessType type, String appId, String action, String... productIds)
+String sendCommandChangeProductProperties(IapResultCallback requestCallback, ProcessType type, String appId, String action, String... productIds)
 ```
 
 ```{java}
@@ -469,7 +469,7 @@ mPlugin.sendCommandCheckPurchasability(mIapResultCallback, ProcessType.FOREGROUN
 
 ```{java}
 
-mPlugin.sendCommandChnageProductProperties(mIapResultCallback, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", Action.cancel_subscription.action(), "0910012345");
+mPlugin.sendCommandChangeProductProperties(mIapResultCallback, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", Action.cancel_subscription.action(), "0910012345");
 
 ```
 
