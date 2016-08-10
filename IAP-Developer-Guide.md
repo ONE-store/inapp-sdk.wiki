@@ -272,7 +272,7 @@ String sendCommandCheckPurchasability(IapResultCallback requestCallback, Process
 
 /**
  * 구매한 상품 상태 변경
- * 정액제 상품의 경우 가입 해지, 소멸성 상품의 경우 포읶트 차감 등을 요청
+ * 정액제 상품의 경우 가입 해지, 소멸성 상품의 경우 포인트 차감 등을 요청
  */
 String sendCommandChnageProductProperties(IapResultCallback requestCallback, ProcessType type, String appId, String action, String... productIds)
 ```
