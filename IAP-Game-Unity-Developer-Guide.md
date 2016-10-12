@@ -323,6 +323,6 @@ iapRequestAdapter.Call ("exit");
 >
 >./gradlew buildUnityAdaptorJar
 >
->결과를 아래 경로에 있다.
+>결과물은 아래 경로에 있다.
 >
 >unity_adaptor/library/build/outputs/aar/unity_adaptor_[버전]_[빌드날짜].jar
