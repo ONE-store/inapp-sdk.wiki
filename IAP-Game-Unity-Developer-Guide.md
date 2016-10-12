@@ -266,6 +266,8 @@ iapRequestAdapter.Call ("exit");
 ```
 
 
+```
+
 #수정이 필요한 경우
 
 >개발사의 환경에 따라, _unity_adaptor_ 라이브러리를 수정해야 할 필요가 있다.
