@@ -1,1 +1,323 @@
-# 작성중
+[toc]
+
+해당 내용은 Unity3D를 사용하는 안드로이드 앱에서 IAP SDK 적용을 하고자 할때, 원활하게 작업 할 수 있도록 돕기 위한 설명서이다.
+
+#Unity 3D에서 인앱 결제 모델
+
+##IAP SDK와의 관계
+인앱결제를 위해 제공하는 라이브러리(iap_plugin)를 그대로 사용한다. 
+이를 Unity3D 레이어에서 사용할 수 있도록, 추가라이브러리(unity_adaptor)를 만들었으며, 이는 스크립트파일(IapSample.cs)에서 직접 사용한다.
+
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/unity01.png)
+
+##라이브러리 설명
+|제공파일|설명|비고|
+|-----|-----|-----|
+|libs/iap_plugin_v16.02.00_20161010.jar|IAP 라이브러리||
+|libs/unity_adaptor_v1.0_20161011.jar|Unity3D Adaptor 라이브러리||
+|src/IapSample.cs|요청과 콜백이 구현된 예시 파일||
+|src/AndroidManifest.xml|meta-data와 기본 Activity가 선언된 파일||
+|src/Response.cs|json형태의 결과를 파싱하는 경우 사용||
+|src/Error.cs|json형태의 결과를 파싱하는 경우 사용||
+|src/Response.cs|json형태의 결과를 파싱하는 경우 사용||
+
+
+#인앱결제 구현
+
+아래의 설명은 _unity_sample_프로젝트와  _IapSample.cs_를 바탕으로 한다.
+
+
+##Unity3D프로젝트에 라이브러리 추가
+
+>AndroidManifest.xml과 라이브러리를 /Assets/Plugins/Android 에 위치시킨다
+
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/unity02.png)
+
+
+##초기화 
+
+```{c#}
+	//-----------------
+	// Initialize
+	//-----------------
+	unityPlayerClass = new AndroidJavaClass ("com.unity3d.player.UnityPlayer");
+	currentActivity = unityPlayerClass.GetStatic<AndroidJavaObject> ("currentActivity");
+
+	if (currentActivity != null) {
+		// RequestAdapter를 초기화
+		// ---------------------------------
+		// 함수 parameter 정리
+		// ---------------------------------
+		// (1) 콜백을 받을 클래스 이름
+		// (2) Activity Context
+		// (3) debug 여부
+		iapRequestAdapter = new AndroidJavaObject("com.onestore.iap.unity.RequestAdapter", "IapSample", currentActivity, false); //Release
+		//iapRequestAdapter = new AndroidJavaObject("com.onestore.iap.unity.RequestAdapter", "IapSample", currentActivity, true); //Debug
+	}
+```
+
+##쿼리(Command)처리
+
+>_iapRequestAdapter_를 이용하여 요청을 하며, 콜백은 공통으로 받는다.
+
+```{c#}
+	//------------------------------------------------
+	//
+	// Command - Request
+	//
+	//------------------------------------------------
+	public void RequestPurchaseHistory() 
+	{
+		// ---------------------------------
+		// 함수 parameter 정리
+		// ---------------------------------
+		// (0) 메소드이름 : 구매내역 조회
+		// ---------------------------------
+		// (1) 필요시에는 UI 노출
+		// (2) appId
+		// (3) productIds
+		// ----------------------------------
+		string[] productIds = {"0910024112"};
+		iapRequestAdapter.Call ("requestPurchaseHistory", false, "OA00679020", productIds);
+		//iapRequestAdapter.Call ("requestPurchaseHistory", true, "OA00679020", productIds); // UI노출 없이 Background로만 진행
+	}
+
+	public void RequestProductInfo() 
+	{
+		// ---------------------------------
+		// 함수 parameter 정리
+		// ---------------------------------
+		// (0) 메소드이름 : 상품정보 조회
+		// ---------------------------------
+		// (1) 필요시에는 UI 노출
+		// (2) appId
+		// ----------------------------------
+		iapRequestAdapter.Call ("requestProductInfo", false, "OA00679020");
+		//iapRequestAdapter.Call ("requestProductInfo", true, "OA00679020"); // UI노출 없이 Background로만 진행
+	}
+
+	public void RequestCheckPurchasability() 
+	{
+		// ---------------------------------
+		// 함수 parameter 정리
+		// ---------------------------------
+		// (0) 메소드이름 : 구매가능여부 조회
+		// ---------------------------------
+		// (1) 필요시에는 UI 노출
+		// (2) appId
+		// (3) productIds
+		// ----------------------------------
+		string[] productIds = {"0910024112"};
+		iapRequestAdapter.Call ("requestCheckPurchasability", false, "OA00679020", productIds);
+		//iapRequestAdapter.Call ("requestCheckPurchasability", true, "OA00679020", productIds); // UI노출 없이 Background로만 진행
+	}
+
+	public void RequestSubtractPoints() 
+	{
+		// ---------------------------------
+		// 함수 parameter 정리
+		// ---------------------------------
+		// (0) 메소드이름 : 상품 속성변경 요청 
+		// ---------------------------------
+		// (1) 필요시에는 UI 노출
+		// (2) action(아이템차감)
+		// (3) appId
+		// (4) productIds
+		// ----------------------------------
+		string[] productIds = {"0910024112"};
+		iapRequestAdapter.Call ("requestChangeProductProperties", false, "subtract_points", "OA00679020", productIds);
+		//iapRequestAdapter.Call ("requestChangeProductProperties", true, "subtract_points", "OA00679020", productIds); // UI노출 없이 Background로만 진행
+	}
+
+	public void RequestCancelSubscription() 
+	{
+		// ---------------------------------
+		// 함수 parameter 정리
+		// ---------------------------------
+		// (0) 메소드이름 : 상품 속성변경 요청 
+		// ---------------------------------
+		// (1) 필요시에는 UI 노출
+		// (2) action(자동결제 취소)
+		// (3) appId
+		// (4) productIds
+		// ----------------------------------
+		string[] productIds = {"0910042744"};
+		iapRequestAdapter.Call ("requestChangeProductProperties", false, "cancel_subscription", "OA00697454", productIds);
+		//iapRequestAdapter.Call ("requestChangeProductProperties", true, "cancel_subscription", "OA00697454", productIds); // UI노출 없이 Background로만 진행
+	}
+
+
+	//------------------------------------------------
+	//
+	// Command - Callback
+	//
+	//------------------------------------------------
+	public void CommandResponse(string response) 
+	{
+		Debug.Log ("[UNITY] CommandResponse >>> " + response);
+		// Parsing Json string to "Reponse" class
+		Response data = JsonUtility.FromJson<Response> (response);
+	}
+
+	public void CommandError(string message) 
+	{
+		Debug.Log ("[UNITY] CommandError >>> " + message);
+		// Parsing Json string to "Error" class
+		Error data = JsonUtility.FromJson<Error> (message);
+	}
+```
+
+
+##결제(Payment)처리
+
+```{c#}
+	//------------------------------------------------
+	//
+	// Payment - Request
+	//
+	//------------------------------------------------
+	public void RequestPaymenet()
+	{
+		// ---------------------------------
+		// 함수 parameter 정리
+		// ---------------------------------
+		// (0) 메소드이름 : 구매요청
+		// ---------------------------------
+		// (1) appId
+		// (2) productId
+		// (3) proudtName
+		// (4) tId
+		// (5) bpInfo
+		// ----------------------------------
+		iapRequestAdapter.Call ("requestPayment", "OA00679020", "0910024112", "UNITY결제", "TID_0123", "BPINFO_0123");
+	}
+
+
+	//------------------------------------------------
+	//
+	// Payment - Callback
+	//
+	//------------------------------------------------
+	public void PaymentResponse(string response) 
+	{
+		Debug.Log ("[UNITY] PaymentResponse >>> " + response);
+		// Parsing Json string to "Reponse" class
+		Response data = JsonUtility.FromJson<Response> (response);
+		// Try ReceiptVerification
+		iapRequestAdapter.Call ("verifyReceipt", "OA00679020", data.result.txid, data.result.receipt);
+	}
+
+	public void PaymentError(string message) 
+	{
+		Debug.Log ("[UNITY] PaymentError >>> " + message);
+		// Parsing Json string to "Error" class
+		Error data = JsonUtility.FromJson<Error> (message);
+	}
+```
+
+##전자영수증검증 처리
+
+```{c#}
+	//------------------------------------------------
+	//
+	// 전자영수증검증 - Request
+	//
+	//------------------------------------------------
+	public void VerifyReceipt() 
+	{
+		// ---------------------------------
+		// 함수 parameter 정리
+		// ---------------------------------
+		// (0) 메소드이름 : 구매요청
+		// ---------------------------------
+		// (1) appId
+		// (2) txId
+		// (3) signData
+		// ----------------------------------
+		iapRequestAdapter.Call ("verifyReceipt", appId, txId, signData);
+	}
+
+
+	//------------------------------------------------
+	//
+	// 전자영수증검증 - Callback
+	//
+	//------------------------------------------------
+	public void ReceiptVerificationResponse(string result) 
+	{
+		Debug.Log ("[UNITY] ReceiptVerificationResponse >>> " + result);
+		// Parsing Json string to "VerifyReceipt" class
+		VerifyReceipt data = JsonUtility.FromJson<VerifyReceipt> (result);
+	}
+
+	public void ReceiptVerificationError(string message) 
+	{
+		Debug.Log ("[UNITY] ReceiptVerificationError >>> " + message);
+		// Parsing Json string to "Error" class
+		Error data = JsonUtility.FromJson<Error> (message);
+	}
+```
+
+
+##종료처리
+
+```{c#}
+iapRequestAdapter.Call ("exit");
+```
+
+
+#수정이 필요한 경우
+
+>개발사의 환경에 따라, _unity_adaptor_ 라이브러리를 수정해야 할 필요가 있다.
+>이 경우, 아래 경로의 프로젝트를 수정하여, _unity_adaptor_ 라이브러리를 만들 수 있다.
+>(프로젝트 경로) 2. project/unity_adaptor
+
+##프로젝트 구성
+
+```{java}
+├── build.gradle
+├── gradle
+│   └── wrapper
+│       └── gradle-wrapper.jar
+├── gradlew
+├── gradlew.bat
+├── library
+│   ├── build.gradle
+│   ├── libs
+│   │   ├── classes.jar
+│   │   └── iap_plugin_v16.02.00_20161010.jar
+│   ├── proguard-rules.pro
+│   └── src
+│       └── main
+│           ├── AndroidManifest.xml
+│           ├── java
+│           │   └── com
+│           │       └── onestore
+│           │           └── iap
+│           │               └── unity
+│           │                   ├── AbsCallbackAdapter.java
+│           │                   ├── MainActivity.java
+│           │                   ├── MessageMaker.java
+│           │                   ├── ReceiptVerificationCallbackAdapter.java
+│           │                   ├── RequestAdapter.java
+│           │                   └── RequestCallbackAdapter.java
+│           └── res
+│               └── values
+│                   └── strings.xml
+└── settings.gradle
+```
+
+
+##주요파일 설명
+|파일|설명|비고|
+|-----|-----|-----|
+|RequestCallbackAdapter.java|Unity레이어로 부터 요청을 받고, 콜백 메서드 정의한다.||
+|-----|-----|-----|
+
+
+##라이브러리 빌드 방법
+>프로젝트에서 아래 명령어를 통해, gradle 빌드를 수행한다.
+>./gradlew buildUnityAdaptorJar
+>
+>결과를 아래 경로에 있다.
+>unity_adaptor/library/build/outputs/aar/unity_adaptor_[버전]_[빌드날짜].jar
