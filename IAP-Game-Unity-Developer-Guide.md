@@ -265,7 +265,7 @@
 iapRequestAdapter.Call ("exit");
 ```
 
-----------
+
 
 
 #수정이 필요한 경우
@@ -314,7 +314,6 @@ iapRequestAdapter.Call ("exit");
 |파일|설명|비고|
 |-----|-----|-----|
 |RequestCallbackAdapter.java|Unity레이어로 부터 요청을 받고, 콜백 메서드 정의한다.||
-|-----|-----|-----|
 
 
 ##라이브러리 빌드 방법
