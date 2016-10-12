@@ -271,7 +271,9 @@ iapRequestAdapter.Call ("exit");
 #수정이 필요한 경우
 
 >개발사의 환경에 따라, _unity_adaptor_ 라이브러리를 수정해야 할 필요가 있다.
+>
 >이 경우, 아래 경로의 프로젝트를 수정하여, _unity_adaptor_ 라이브러리를 만들 수 있다.
+>
 >(프로젝트 경로) 2. project/unity_adaptor
 
 ##프로젝트 구성
@@ -318,7 +320,9 @@ iapRequestAdapter.Call ("exit");
 
 ##라이브러리 빌드 방법
 >프로젝트에서 아래 명령어를 통해, gradle 빌드를 수행한다.
+>
 >./gradlew buildUnityAdaptorJar
 >
 >결과를 아래 경로에 있다.
+>
 >unity_adaptor/library/build/outputs/aar/unity_adaptor_[버전]_[빌드날짜].jar
