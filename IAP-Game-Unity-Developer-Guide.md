@@ -265,8 +265,8 @@
 iapRequestAdapter.Call ("exit");
 ```
 
+----------
 
-```
 
 #수정이 필요한 경우
 
