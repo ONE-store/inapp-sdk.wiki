@@ -289,7 +289,7 @@ iapRequestAdapter.Call ("exit");
 │   ├── build.gradle
 │   ├── libs
 │   │   ├── classes.jar
-│   │   └── iap_plugin_v16.02.00_20161010.jar
+│   │   └── iap_plugin_[버전]_[빌드날짜].jar
 │   ├── proguard-rules.pro
 │   └── src
 │       └── main
