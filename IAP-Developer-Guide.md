@@ -159,7 +159,7 @@ iap_plugin 폴더
     L iap_plugin_[version].jar
 ```
 
-> 자세한 설명은 [레퍼런스](./Reference-(SDK))와 [샘플코드](https://github.com/ONE-store/inapp-sdk/tree/iap_sample)를 참조한다.
+> 자세한 설명은 [레퍼런스](./IAP-Reference-SDK)와 [샘플코드](https://github.com/ONE-store/inapp-sdk/tree/iap_sample)를 참조한다.
 
 <br>
 
@@ -375,7 +375,7 @@ private IapPlugin.AbsRequestCallback mAbsRequestCallback = new IapPlugin.AbsRequ
 <br>
 RequestCallback 인터페이스의 `onError()` 메서드로 에러 코드와 에러 메시지가 전달된다. 
 
-> onError 에러 코드, 메시지 정의는 [레퍼런스](./Reference-(ErrorCode))를 참고한다.
+> onError 에러 코드, 메시지 정의는 [레퍼런스](./IAP-Reference-SDK))를 참고한다.
 > 
 - reqid 요청 아이디
 - errcode 실패 코드
