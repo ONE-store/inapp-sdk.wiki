@@ -1,12 +1,28 @@
-# 사전 준비
+[toc]
 
+<br>
+
+# 사전 준비
 
 ## SDK 다운로드  
 
-IAP SDK 라이브러리와 샘플 코드, 가이드 문서는 아래에서 다운로드 할 수 있다.
+ONE store에서 제공하는 `라이브러리 / 소스코드 / 테스트 APK` 를 제공한다.
 
-> * [ONE스토어 개발자센터](http://dev.onestore.co.kr/) > Support > 인앱결제 개발하기 > 다운로드 
-> * [ONE스토어 Github](https://github.com/ONE-store/inapp-sdk)
+> * [다운로드 페이지](https://github.com/ONE-store/inapp-sdk/wiki/IAP-Download)
+
+가이드문서는 웹에서 확인 가능하며, 별도의 파일 배포는 하지 않는다.
+
+샘플코드는 GitHub에 공유 되며, 별도의 배포는 하지 않는다.
+> * [샘플코드 페이지](https://github.com/ONE-store/inapp-sdk)
+> * Clone URL : https://github.com/ONE-store/inapp-sdk.git
+
+프로젝트의 구분은 branch로 하며, 아래와 같이 구분한다.
+> * [master](https://github.com/ONE-store/inapp-sdk/tree/master) : 기본 설명
+> * [iap_sample](https://github.com/ONE-store/inapp-sdk/tree/iap_sample) : IAP를 적용하여 구현한 어플리케이션 프로젝트
+> * [unity_adaptor](https://github.com/ONE-store/inapp-sdk/tree/unity_adaptor) : Unity에 IAP를 적용하기 위한 라이브러리의 프로젝트
+> * [unity_sample](https://github.com/ONE-store/inapp-sdk/tree/unity_sample) : unity_adaptor를 적용하여 구현한 Unity 어플리케이션 프로젝트
+> * [unreal_adaptor](https://github.com/ONE-store/inapp-sdk/tree/unreal_adaptor) : Unreal에 IAP를 적용하기 위한 소스코드
+> * [unreal_sample](https://github.com/ONE-store/inapp-sdk/tree/unreal_sample) : unity_adaptor를 적용하여 구현한 Unreal 어플리케이션 프로젝트
 
 IAP 라이브러리는 서비스 정책의 변경, 기능의 추가 또는 버그 패치를 목적으로 비 정기적으로 업데이트될 수 있다. IAP 라이브러리가 업데이트되면 ONE스토어 개발자센터에 공지사항으로 안내 되고, ONE스토어 개발자센터에 등록한 개발자들에게 e-mail 을 통해 공지한다.
 
@@ -78,10 +94,11 @@ ONE스토어 개발자센터에 로그인 한 후 Apps 메뉴에 들어가서 �
 
 ## ONE스토어 및 서비스 앱 다운로드
 
-ONE스토어 IAP 4버전은 사용자의 단말기에 최신 버전의 ONE스토어 앱과 서비스모듈이 설치되어 있어야 정상적으로 동작한다. 
+ONE스토어 IAP 4버전은 사용자의 단말기에 최신 버전의 ONE스토어 앱과 서비스모듈 (ONE store service)이 설치되어 있어야 정상적으로 동작한다. 
 
 ONE스토어 앱을 실행하면 자동으로 서비스 모듈을 다운로드한다. 
 
+<br>
 
 # 인앱결제 모델 (Model) 고려하기
 
@@ -96,7 +113,7 @@ IAP SDK를 적용 하기에 앞서, 모델을 고려 할 필요가 있다.
 
 본 방식은 App Server와의 접속 없이, Smart Phone에 설치된 App 단독으로 인앱 상품를 즉시 제공하고자 할 경우에 사용된다.
 
-App 내에 인앱 상품가 내장되어 있고, 결제가 완료되면 App내에서 구매한 인앱 상품의 사용 잠금을 해제하는 방식이다. 
+App 내에 인앱 상품이 내장되어 있고, 결제가 완료되면 App내에서 구매한 인앱 상품의 사용 잠금을 해제하는 방식이다. 
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/img_builtin_model.png "Built-in Model.png")
 
@@ -126,26 +143,28 @@ ONE스토어에서는 App Server에서 사용 권한 확인을 위해 실시간�
 > > [강력 권고 흐름(Flow)]
 > >  5-1 App Server는 IAP 서버에 구매 재확인 요청 후 인앱 상품의 사용을 승인한다.
 
+<br>
 
 # 인앱결제 구현 (IAP SDK 적용)
 
 IAP SDK는 애플리케이션에서 ONE스토어 IAP를 사용할 수 있도록 지원하는 개발 도구로서 라이브러리와 샘플앱으로 제공된다.
-라이브러리는 아래 두 가지 형태로 제공된다.
 
- - Android Library (.aar)
- - Java Library (.jar)
+라이브러리는 아래 두 가지 형태로 제공된다. (현재 aar형태의 제공은 고려 중)
+
+> * Android Library (.aar)
+> * Java Library (.jar)
 
 Android용 Java 라이브러리 형태로 제공되며 아래와 같은 구조로 되어 있다.
 
-```{java}
-Onestore_IAP_API
-L release
-    L libs
-        L iap_plugin_[version].aar
-        L iap_plugin_[version].jar
-L sample
+```
+iap_plugin 폴더
+    L iap_plugin_[version].aar
+    L iap_plugin_[version].jar
 ```
 
+> 자세한 설명은 [레퍼런스](./Reference-(SDK))와 [샘플코드](https://github.com/ONE-store/inapp-sdk/tree/iap_sample)를 참조한다.
+
+<br>
 
 ## <span id="lib_setting">라이브러리(Library) 설정</span>
 IAP SDK에 포함되어 있는 라이브러리를 App 적절히 위치시킨다.
@@ -157,7 +176,7 @@ IAP SDK에 포함되어 있는 라이브러리를 App 적절히 위치시킨다.
  - Java Library (.jar)
 ```{gradle}
 dependencies {
-    compile files('libs/iap_plugin_v16.01.00.jar')
+    compile files('libs/iap_plugin_[버전]_[빌드날짜].jar')
 }
 ```
  - Android Library (.aar)
@@ -171,9 +190,11 @@ allprojects {
 }
 
 dependencies {
-    compile(name:'iap_plugin_v16.01.00', ext:'aar')
+    compile(name:'iap_plugin_[버전]_[빌드날짜]', ext:'aar')
 }
 ```
+
+<br>
 
 ## AndroidManifest.xml 설정
 
@@ -183,6 +204,10 @@ IAP 모듈이 정상 동작하기 위해 `AndroidManifest.xml` 파일에 `IAP �
 ### iap:api_version 설정  
 
 App은 반드시 나열된 meta-data를 모두 설정 해야 한다.
+`name` 의 값은 고정이지만, `value` 의 값은 API 버전에 따라서 바뀐다.
+
+> 버전 16.XX.XX의 경우, 아래와 같이 입력하면 된다.
+
 ```{xml}
 <application ...... >
    <meta-data
@@ -191,11 +216,15 @@ App은 반드시 나열된 meta-data를 모두 설정 해야 한다.
 
 ```
 
-## 패키지
+<br>
 
-IAP SDK는 3개의 주요 패키지를 제공한다. com.skplanet.dodo 패키지만을 이용하여, 모든 구현이 가능하다.
+## 패키지 설명
 
-이전 버전에서는 구현에 도움을 주기 위해, helper와 pdu 패키지를 제공했었다. 하지만, API_VERSION 4 부터는 사용할 필요가 없다. 하위 호환성을 고려하여, 안정성을 강화하여 SDK에 포함 시켰다.
+IAP SDK는 3개의 주요 패키지를 제공한다. 
+com.skplanet.dodo 패키지만을 이용하여, 모든 구현이 가능하다.
+
+이전 버전에서는 구현에 도움을 주기 위해, helper와 pdu 패키지 별도로 제공했었다. 
+하지만, API_VERSION 4 부터는 사용할 필요가 없다. 하위 호환성을 고려하여, 안정성을 강화하여 SDK에 포함 시켰다.
 
 |컴포넌트 |설명 |
 |-----|-----|
@@ -204,18 +233,22 @@ IAP SDK는 3개의 주요 패키지를 제공한다. com.skplanet.dodo 패키지
 |com.skplanet.dodo.pdu |기존 샘플에서 제공하던 내용
 
 
-## 클래스
+<br>
+
+## 클래스 설명
 
 IAP SDK는 IapPlugin 객체에 요청을 하고, 리스너를 통해서 결과를 전달 받는 비동기 방식을 사용하고 있다.
 
 IapPlugin 객체를 얻은 후, 인앱 상품 구매 요청 호출/응답 결과에 따라 적합한 처리는 개발자가 App 내부에 정의하여 구현해야 한다. 
-> 자세한 함수 및 메서드 설명은 [레퍼런스](./Reference-(SDK))와 [샘플코드](./Sample-Code) 문서를 참조한다.
+
+<br>
 
 ### IapPlugin 클래스 설명
 
 원하는 요청을 할 수 있는 클래스이다. 
 중복 객체를 가질 수 있으며, 각 객체 별로 Development/Release가 설정 된다.
-사용이 종료 되면 exit() 메서드를 호출 해야 하며, 이후 IapPlugin에 요청을 하게 되면 런타임 Exception이 발생한다.
+
+>사용이 종료 되면 __exit()__ 메서드를 호출 해야 하며, 이후 IapPlugin에 요청을 하게 되면 런타임 Exception이 발생한다.
 
 ```{java}
 
@@ -237,9 +270,15 @@ mPlugin = IapPlugin.getPlugin(activity, IapPlugin.RELEASE_MODE);
 ```{java}
 
 /**
+ * 결제 요청 (추천)
+ */
+String sendPaymentRequest(IapPlugin.RequestCallback requestCallback, PaymentParams params)
+
+
+/**
  * 결제 요청
  */
-String sendPaymentRequest(IapResultCallback requestCallback, PaymentParams params)
+Bundle sendPaymentRequest(String appId, String pId, String productName, String tId, String bpInfo, IapPlugin.RequestCallback requestCallback)
 ```
 
 ```{java}
@@ -248,7 +287,7 @@ String sendPaymentRequest(IapResultCallback requestCallback, PaymentParams param
  * 구매내역 조회
  * 단일, 다중, 전체 상품 조회가 가능하다.
  */
-String sendCommandPurchaseHistory(IapResultCallback requestCallback, ProcessType type, String appId, String... productIds)
+String sendCommandPurchaseHistory(IapPlugin.RequestCallback requestCallback, ProcessType type, String appId, String... productIds)
 ```
 
 ```{java}
@@ -256,7 +295,7 @@ String sendCommandPurchaseHistory(IapResultCallback requestCallback, ProcessType
 /**
  * 상품정보 가져오기
  */
-String sendCommandProductInfo(IapResultCallback requestCallback, ProcessType type, String appId)
+String sendCommandProductInfo(IapPlugin.RequestCallback requestCallback, ProcessType type, String appId)
 ```
 
 ```{java}
@@ -265,7 +304,7 @@ String sendCommandProductInfo(IapResultCallback requestCallback, ProcessType typ
  * 구매 가능여부 체크
  * 단일, 다중 상품 조회가 가능하다.
  */
-String sendCommandCheckPurchasability(IapResultCallback requestCallback, ProcessType type, String appId, String... productIds)
+String sendCommandCheckPurchasability(IapPlugin.RequestCallback requestCallback, ProcessType type, String appId, String... productIds)
 ```
 
 ```{java}
@@ -274,7 +313,7 @@ String sendCommandCheckPurchasability(IapResultCallback requestCallback, Process
  * 구매한 상품 상태 변경
  * 정액제 상품의 경우 가입 해지, 소멸성 상품의 경우 포인트 차감 등을 요청
  */
-String sendCommandChangeProductProperties(IapResultCallback requestCallback, ProcessType type, String appId, String action, String... productIds)
+String sendCommandChangeProductProperties(IapPlugin.RequestCallback requestCallback, ProcessType type, String appId, String action, String... productIds)
 ```
 
 ```{java}
@@ -282,7 +321,7 @@ String sendCommandChangeProductProperties(IapResultCallback requestCallback, Pro
 /**
  * 전자 영수증 검증을 위한 함수
  */
-void sendVerifyReceiptRequest(VerifyReceiptResult callback, String txId, String appId, String signData)
+void sendReceiptVerificationRequest(String appId, String txId, String signData, ReceiptVerificationTask.RequestCallback callback)
 ```
 
 ```{java}
@@ -294,14 +333,36 @@ void sendVerifyReceiptRequest(VerifyReceiptResult callback, String txId, String 
 void exit()
 ```
 
+<br>
 
-### IapResultCallback 클래스 설명
+### IapPlugin.RequestCallback 인터페이스 설명
 
-요청 결과를 받기 위한 추상 클래스이다.
-해당 클래스를 구현하고, 객체를 생성하여 요청 시에 매개변수로 넘겨야 한다. 리스너는 WeakReference로 관리 되므로 메서드 내에서, 익명 클래스로 생성하여 넘기면 안된다.
 ```{java}
 
-private IapResultCallback mIapResultCallback = new IapResultCallback() {
+public interface RequestCallback {
+    void onResponse(IapResponse data);
+    void onError(String reqid, String errcode, String errmsg);
+}
+```
+요청(쿼리/결제)에 대한 콜백은 해당 인터페이스를 구현한 것이어야 한다.
+
+> 인터페이스를 직접 구현 하기 보다는 IapPlugin.AbsRequestCallback를 사용한 것을 추천한다.
+
+<br>
+
+### IapPlugin.AbsRequestCallback 추상클래스 설명
+
+`IapPlugin.RequestCallback` 인터페이스를 구현하고 있으며, 요청 결과를 받기 위한 추상 클래스이다.
+
+인터페이스를 직접 구현하는 경우에, json결과를 String 전문으로 획득하게 되고 개별적으로 파싱을 구현해야 한다.
+
+하지만, `IapPlugin.AbsRequestCallback 추상클래스`를 아래와 같이 구현하고, 객체를 생성하여 요청(쿼리, 결제) 시에 매개변수로 넘기면 파싱된 결과를 데이터클래스 형태로 받을 수 있다. 
+
+> 리스너는 WeakReference로 관리 되므로 메서드 내에서, 익명 클래스로 생성하여 넘기면 안된다.
+
+```{java}
+
+private IapPlugin.AbsRequestCallback mAbsRequestCallback = new IapPlugin.AbsRequestCallback() {
         @Override
         protected void onResponse(Response response) {
             // 정상적인 응답을 받음
@@ -314,14 +375,27 @@ private IapResultCallback mIapResultCallback = new IapResultCallback() {
     };
 ```
 
+<br>
+RequestCallback 인터페이스의 `onError()` 메서드로 에러 코드와 에러 메시지가 전달된다. 
+
+> onError 에러 코드, 메시지 정의는 [레퍼런스](./Reference-(ErrorCode))를 참고한다.
+> 
+- reqid 요청 아이디
+- errcode 실패 코드
+- errmsg 실패 메시지
+
+<br>
 
 ### Response 클래스 설명
 
-응답 클래스 (결과를 객체 형태로 가지고 있음)이다. IapResultCallback의 onResponse 호출(콜백) 시에 매개변수로 전달 된다.
+응답 클래스 (결과를 객체 형태로 가지고 있음)이다. `IapPlugin.AbsRequestCallback`의 onResponse 호출(콜백) 시에 매개변수로 전달 된다.
 
-이 클래스는 서버로 부터 받은 String형태의 결과를 클래스의 형태로 변환한 것이다. 기존에는 샘플프로젝트의 helper 패키지를 통해서 개발자가 직접 변환하였으나, 이번 버전 부터는 변환 후 결과를 주는 것으로 수정 되었다.
+이 클래스는 서버로 부터 받은 String형태의 결과를 데이터클래스의 형태로 변환한 것이다. 
 
-모든 필드는 public으로서 직접 접근이 가능하다. 모든 필드는 null 일 수 있다. 서버로 부터 정보를 받지 못한 부분에 대해서는 기본적으로 null이 셋팅 된다.
+기존에는 샘플프로젝트의 helper 패키지를 통해서 개발자가 직접 변환하였으나, 이번 버전 부터는 변환 후 결과를 주는 것으로 수정 되었다.
+
+모든 필드는 public으로서 직접 접근이 가능하다. 
+> 모든 필드는 null 일 수 있다. 서버로 부터 정보를 받지 못한 부분에 대해서는 기본적으로 null이 셋팅 된다.
 
 ```{java}
 
@@ -374,6 +448,8 @@ public static class Status {
 }
 ```
 
+<br>
+
 ### ProcessType Enum 설명
 
 요청 처리 타입을 정의한 enum이다. 
@@ -395,34 +471,33 @@ public enum ProcessType {
 
 위와 같은 상황들이 존재한다. 이런 상황에 대해서 요청을 중지 시키고 에러를 받고 싶다면,  `BACKGROUND_ONLY`로 요청을 하면 된다.
 
+<br>
 
 ## <span id="example_request">Example(요청)</span>
-
-상세한 것은 샘플프로젝트의 코드와 [레퍼런스](./Reference-(SDK)), [샘플코드](./Sample-Code)를 참조한다.
 
 - 초기화
 
 ```{java}
 
-// 필드 선언
+// IapPlugin 레퍼런스 선언
 private IapPlugin mPlugin;
-private IapResultCallback mIapResultCallback = new IapResultCallback() {
+
+// 요청결과(쿼리/결제)를 받을 클래스 선언과 생성
+private IapPlugin.AbsRequestCallback mAbsRequestCallback = new IapPlugin.AbsRequestCallback() {
+	@Override
+	protected void onResponse(Response response) {
+		// 응답
+	}
 
 	@Override
-    protected void onResponse(Response response) {
-    // 응답
-    }
-
-    @Override
-    public void onError(String reqid, String errcode, String errmsg) {
-        // 에러
-    }
-    
+	public void onError(String reqid, String errcode, String errmsg) {
+		// 에러
+	}
 };
 
 ...
 
-// 요청을 위한 객체 획득
+// 요청을 위한 객체 생성 및 레퍼런스 저장
 mPlugin = IapPlugin.getPlugin(activity, IapPlugin.RELEASE_MODE);
 
 ```
@@ -437,7 +512,7 @@ PaymentParams params = new PaymentParams.Builder("OA00123456", "0910012345").bui
 ...
 
 // 결제 요청
-mPlugin.sendPaymentRequest(mIapResultCallback, params);
+mPlugin.sendPaymentRequest(mAbsRequestCallback, params);
 
 ```
 
@@ -445,7 +520,7 @@ mPlugin.sendPaymentRequest(mIapResultCallback, params);
 
 ```{java}
 
-mPlugin.sendCommandPurchaseHistory(mIapResultCallback, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", "0910012345");
+mPlugin.sendCommandPurchaseHistory(mAbsRequestCallback, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", "0910012345");
 
 ```
 
@@ -453,7 +528,7 @@ mPlugin.sendCommandPurchaseHistory(mIapResultCallback, ProcessType.FOREGROUND_IF
 
 ```{java}
 
-mPlugin.sendCommandProductInfo(mIapResultCallback, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456");
+mPlugin.sendCommandProductInfo(mAbsRequestCallback, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456");
 
 ```
 
@@ -461,7 +536,7 @@ mPlugin.sendCommandProductInfo(mIapResultCallback, ProcessType.FOREGROUND_IF_NEE
 
 ```{java}
 
-mPlugin.sendCommandCheckPurchasability(mIapResultCallback, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", "0910012345");
+mPlugin.sendCommandCheckPurchasability(mAbsRequestCallback, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", "0910012345");
 
 ```
 
@@ -469,7 +544,7 @@ mPlugin.sendCommandCheckPurchasability(mIapResultCallback, ProcessType.FOREGROUN
 
 ```{java}
 
-mPlugin.sendCommandChangeProductProperties(mIapResultCallback, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", Action.cancel_subscription.action(), "0910012345");
+mPlugin.sendCommandChangeProductProperties(mAbsRequestCallback, ProcessType.FOREGROUND_IF_NEEDED, "OA00123456", Action.cancel_subscription.action(), "0910012345");
 
 ```
 
@@ -477,32 +552,30 @@ mPlugin.sendCommandChangeProductProperties(mIapResultCallback, ProcessType.FOREG
 
 ```{java}
 
-// 검증 결과를 받기 위한 리스너 생성
-private VerifyReceiptResult mVerifyReceiptResult = new VerifyReceiptResult() {
-
+// 요청결과(전자영수증검증)를 받을 클래스 선언과 생성
+private ReceiptVerificationTask.AbsRequestCallback mRvRequestCallback = new ReceiptVerificationTask.AbsRequestCallback {
+  
     @Override
-    public void onResponse(final VerifyReceipt verifyReceipt) {
-        // 응답성공
+    protected void onResponse(VerifyReceipt response) {
+    	// 응답
     }
 
     @Override
-    public void onError() {
-        // 에러
+    public void onError(int code) {
+    	// 에러
     }
 };
     
 ...
 
 // 전자 영수증 검증 요청
-mPlugin.sendVerifyReceiptRequest(mVerifyReceiptResult, response.result.txid, "OA00123456", response.result.receipt);
+mPlugin.sendVerifyReceiptRequest(mRvRequestCallback, response.result.txid, "OA00123456", response.result.receipt);
 
 ```
 
+<br>
 
-
-## <span id="example_request">Example(결과)</span>
-
-상세한 것은 샘플프로젝트의 코드와 [레퍼런스](./Reference-(SDK)), [샘플코드](./Sample-Code)를 참조한다.
+## <span id="example_response">Example(응답)</span>
 
 - 결제 응답
 
@@ -637,24 +710,7 @@ public void onResponse(final VerifyReceipt verifyReceipt) {
 
 ```
 
-
-
-## 에러 로그
-
-상세한 에러 코드는 [레퍼런스(에러코드)](./Reference-(ErrorCode))를 참조한다.
-
-```{java}
-public void onError(String reqid, String errcode, String errmsg)
-```
-
-IapResultCallback 클래스의 `onError()` 메서드로 에러 코드와 에러 메시지가 전달된다. 
-
-> onError 에러 코드, 메시지 정의는 [레퍼런스](./Reference-(ErrorCode))를 참고한다.
-> 
-- reqid 요청 아이디
-- errcode 실패 코드
-- errmsg 실패 메시지
-
+<br>
 
 # 인앱결제 테스트
 
@@ -714,6 +770,8 @@ Self Test Pop-up 창의 [과금 로그 조회] 탭에서는 이전 단계에서 
 ![enter image description here](https://lh3.googleusercontent.com/avW1XXg25JTP59QoYmW_Ae35RPGZMwtxXAMkGH2FzOdeuETpqPkzAHsTvtG8jmA0Sgh5h_mx=s0 "Tools_IAP-6.png")
 
 
+<br>
+
 # 검증 요청 
 
 IAP 상품은 ONE개발자센터의 App 검증을 통해서 상용 결제 테스트를 완료해야만 배포 및 판매가 가능하다. Self Test가 완료되면, 개발자는 App에 적용된 **개발용 서버 세팅을 상용 서버 세팅으로 변경**하여 빌드한 다음 검증을 요청한다. 
@@ -728,6 +786,8 @@ public void onAttach(Activity activity) {
     mPlugin = IapPlugin.getPlugin(activity, "release");
 }
 ```
+
+<br>
 
 # 인앱결제 환불
 
@@ -744,4 +804,4 @@ public void onAttach(Activity activity) {
 1. 개발자센터 > 고객지원 > TxID 구매이력 관리
 2. 개발자센터 > 직접 문의하기 > 고객VOC > 상세보기(팝업)
 
-보다 상세한 내용은 [고객관리]()가이드를 참고한다. 
+보다 상세한 내용은 [고객 관리하기](https://github.com/ONE-store/inapp-sdk/wiki/CS-Developer-Guide)가이드를 참고한다. 
