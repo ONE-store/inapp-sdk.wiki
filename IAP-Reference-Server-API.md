@@ -134,7 +134,7 @@ http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action?DATE=2016
 > 점선: 선택  
 
 
-### TxID 전자영수증 검증 Request
+### 전자영수증 검증 Request
 
 요청 데이터는 JSON 형식을 가지며 상세 규격은 다음과 같다.
 
@@ -163,7 +163,7 @@ http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action?DATE=2016
 }  
 ```
 
-### TxID 전자영수증 검증 Response
+### 전자영수증 검증 Response
 
 IAP 서버는 요청 프로토콜내에 포함된 전자 영수증에 대한 검증 수행 후 결과값을 JSON 데이터 로 생성하여 요청자에게 전달한다.
 
