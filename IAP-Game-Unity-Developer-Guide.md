@@ -1,4 +1,9 @@
 해당 내용은 Unity3D를 사용하는 안드로이드 앱에서 IAP SDK 적용을 하고자 할때, 원활하게 작업 할 수 있도록 돕기 위한 설명서이다.
+Unity 관련 모든 라이브러리는 소스까지도 함께 제공하며, 필요에 따라서 개발사에서 수정 하여 사용해야 한다.
+
+> * [unity_adaptor](https://github.com/ONE-store/inapp-sdk/tree/unity_adaptor) : Unity에 IAP를 적용하기 위한 라이브러리의 프로젝트
+> * [unity_sample](https://github.com/ONE-store/inapp-sdk/tree/unity_sample) : unity_adaptor를 적용하여 구현한 Unity 어플리케이션 프로젝트
+
 
 #Unity 3D에서 인앱 결제 모델
 
