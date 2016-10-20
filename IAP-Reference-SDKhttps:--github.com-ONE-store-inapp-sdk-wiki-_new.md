@@ -69,7 +69,7 @@ IAP SDK는 7개의 Java 클래스(또는 인터페이스)들을 제공한다.
 __주요 함수는 다음과 같은 항목으로 설명한다.__
 
 |column name|Description|
-|-----|-----|
+|-----|-----|-----|
 |Description |함수의 설명|
 |Syntax|함수의 코드 Signature|
 |Parameters|함수에 사용되는 파라미터 설명|
@@ -151,7 +151,7 @@ void exit()
 >직접 요청전문을 String으로 만들지 않도록 해준다.
 
 |Methods|Return| Note
-|-----|
+|-----|-----|-----|
 |sendPaymentRequest |String |신규 |
 |sendCommandPurchaseHistory |String |신규 |
 |sendCommandProductInfo |String |신규 |
@@ -402,8 +402,8 @@ _callback_
 
 >직접 요청전문을 String으로 만들어서 요청을 한다.
 
-|Methods|Return| Note
-|-----|
+|Methods|Return| Note|
+|-----|-----|-----|
 |sendPaymentRequest |Bundle | |
 |sendCommandRequest |Bundle |(종류)<br>request_product_info<br>request_purchase_history<br>check_purchasability<br>change_product_properties <br>|
 |sendCommandRequest |Bundle |신규 |
