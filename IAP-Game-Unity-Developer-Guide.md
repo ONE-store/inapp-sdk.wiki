@@ -1,10 +1,13 @@
 해당 내용은 Unity3D를 사용하는 안드로이드 앱에서 IAP SDK 적용을 하고자 할때, 원활하게 작업 할 수 있도록 돕기 위한 설명서이다.
 
+Unity 관련 기본 라이브러리(unity_adaptor)와 테스트앱은 [다운로드 페이지](./IAP-Download)에서 받을 수 있다.
+
 Unity 관련 모든 라이브러리는 소스까지도 함께 제공하며, 필요에 따라서 개발사에서 수정 하여 사용해야 한다.
 
 > * [unity_adaptor](https://github.com/ONE-store/inapp-sdk/tree/unity_adaptor) : Unity에 IAP를 적용하기 위한 라이브러리의 프로젝트
 > * [unity_sample](https://github.com/ONE-store/inapp-sdk/tree/unity_sample) : unity_adaptor를 적용하여 구현한 Unity 어플리케이션 프로젝트
 
+<br>
 
 #Unity 3D에서 인앱 결제 모델
 
@@ -279,9 +282,8 @@ iapRequestAdapter.Call ("exit");
 
 >개발사의 환경에 따라, _unity_adaptor_ 라이브러리를 수정해야 할 필요가 있다.
 >
->이 경우, 아래 경로의 프로젝트를 수정하여, _unity_adaptor_ 라이브러리를 만들 수 있다.
+>이 경우, [프로젝트](https://github.com/ONE-store/inapp-sdk/tree/unity_adaptor)를 수정하여, _unity_adaptor_ 라이브러리를 만들 수 있다.
 >
->(프로젝트 경로) 2. project/unity_adaptor
 
 ##프로젝트 구성
 
