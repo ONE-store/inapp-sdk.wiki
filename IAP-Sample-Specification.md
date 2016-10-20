@@ -1,6 +1,4 @@
 
-```
-
 # SendCommendRequest 샘플
 
 ```java
