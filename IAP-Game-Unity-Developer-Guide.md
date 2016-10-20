@@ -22,8 +22,8 @@ Unity 관련 모든 라이브러리와 테스트앱은 소스와 프로젝트도
 ##라이브러리 설명
 |제공파일|설명|비고|
 |-----|-----|-----|
-|libs/iap_plugin_v16.02.00_20161010.jar|IAP 라이브러리||
-|libs/unity_adaptor_v1.0_20161011.jar|Unity3D Adaptor 라이브러리||
+|libs/iap_plugin_[버전]_[빌드날짜].jar|IAP 라이브러리||
+|libs/unity_adaptor_[버전]_[빌드날짜].jar|Unity3D Adaptor 라이브러리||
 |src/IapSample.cs|요청과 콜백이 구현된 예시 파일||
 |src/AndroidManifest.xml|meta-data와 기본 Activity가 선언된 파일||
 |src/Response.cs|json형태의 결과를 파싱하는 경우 사용||
