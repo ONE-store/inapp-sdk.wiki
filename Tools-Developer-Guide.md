@@ -3,8 +3,6 @@
 
 본 문서는 ONE스토어에서 제공하는 Application에 대한 불법 복제 방지 솔루션인 Application DRM(이하 ARM), ONE스토어 앱의 URL Scheme 연동 및 각종 API를 설명을 한다. 
 
-> ARM의 용어정리는 [FAQ](./FAQ-Terminology)를 참고한다. 
-
 
 # Application DRM 
 
