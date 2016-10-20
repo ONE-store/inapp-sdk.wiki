@@ -83,7 +83,7 @@ ARM 적용이 완료되면 암호화 및 서명이 적용된 SS-APK 를 다운�
 
 **SS-APK(Signed Secure APK) 를 Test 단말에 설치 및 테스트 진행**
 
-상세한 테스트 체크리스트는 [레퍼런스](./Tools-Refernece)를 참고한다. 
+상세한 테스트 체크리스트는 [레퍼런스](./Tools-Reference)를 참고한다. 
 
 
 > <span name="signing"> Signing & Zipalign 참고</span>
@@ -217,7 +217,7 @@ http://onesto.re/0000252337
 
 intent의 통계값이 필요한 경우, 아래 기준에 맞추어 명령어 뒤에 아래 항목을 공통으로 입력합니다.
 
-> 상세 내용은 [레퍼런스](./Tools-Refernece)를 참고한다. 
+> 상세 내용은 [레퍼런스](./Tools-Reference)를 참고한다. 
 
 
 **규격**
@@ -287,7 +287,7 @@ function onClickApp(url) {
 
 이미 상품을 출시한 상태라면 패키지네임 `openAPI`를 통해서 PID와 각종 를 확인할 수 있습니다. 
 
-> 상세 내용은 [레퍼런스](./Tools-Refernece)를 참고한다. 
+> 상세 내용은 [레퍼런스](./Tools-Reference)를 참고한다. 
 
 **Request 규격**
 ```{http}
