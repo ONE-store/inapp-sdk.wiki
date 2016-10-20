@@ -61,7 +61,6 @@ IAP SDK는 7개의 Java 클래스(또는 인터페이스)들을 제공한다.
 |ReceiptVerificationTask.RequestCallback |영수증 검증 결과를 받기 위한 콜백 인터페이스 |신규|
 |ReceiptVerificationTask.AbsRequestCallback |영수증 검증 결과를 받기 위한 콜백 추상클래스 |신규|
 |IapResponse |응답 데이터 인터페이스 |
-|-------|-------|-------|
 
 [표] com.skplanet.dodo 패키지
 
@@ -87,7 +86,6 @@ __주요 함수는 다음과 같은 항목으로 설명한다.__
 |-----|
 |getPlugin(Context context, String pluginmMode) |IapPlugin |
 |exit() |void |
-|-----|
 
 
 - - - 
@@ -162,7 +160,6 @@ void exit()
 |sendCommandCheckPurchasability |String |신규 |
 |sendCommandChangeProductProperties|String |신규 |
 |sendReceiptVerificationRequest|void |신규 |
-|-----|
 
 - - - 
 
@@ -447,7 +444,6 @@ _appId, pId, productName, tId, bpInfo_
 |productName|String|O|50|product_name=`커스텀 인앱 상품명`|인앱 상품명|
 |tid|String|O|100|tid=`20150301_purchase_1110112`|개발사 생성하는 ID값|
 |bpInfo|String|O|1024|`utm_source=onestore&utm_medium=iap&utm_campaign=20160325_promotion`|캠페인 통계 등을 위해서 개발사가 자유롭게 사용하는 태그|
-|-----|-----|-----|-----|-----|-----|
 
 > * `product_name` 은 한글은 50자, 영문은 100자까지 가능하나, 50자 이하를 권장함
 * `tid`, `product_name`에서   쌍따옴표( ", double quotation ) 는 사용 불가 
