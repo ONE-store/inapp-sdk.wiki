@@ -80,7 +80,7 @@ __주요 함수는 다음과 같은 항목으로 설명한다.__
 ## IapPlugin 클래스
 
 ###기본
-|Methods|Return| Note
+|Methods|Return| Note|
 |-----|
 |getPlugin(Context context, String pluginmMode) |IapPlugin |
 |exit() |void |
