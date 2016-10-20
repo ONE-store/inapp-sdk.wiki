@@ -1,7 +1,5 @@
 ## 용어정리
 
-> 상세 내용은 [FAQ](./FAQ-Terminology)를 참고한다. 
-
 |필수 용어|설명|비고|
 |-----|-----|-----|
 |P-APK|ARM이 적용되지 않은 일반 APK 파일|Plain APK|
@@ -9,6 +7,7 @@
 |SS-APK|S-APK를 배포가 가능하도록 private key signing 한 APK |Signed Secure-APK|
 |PID|Product ID의 줄임말로, 등록한 Application에서 판매할 In-App상품을 추가하면 발급되는 고유한 In-App상품 ID 값이다.|AID와 혼동을 유의한다.|
 
+<br>
 
 # ARM Reference
 
@@ -26,6 +25,8 @@ Device에서 2세대 ARM 처리를 위한 구성요소는 크게 다음과 같�
 
 ![ONE스토어 2세대 ARM 동작 방식 ](https://github.com/ONE-store/inapp-sdk/wiki/images/ARM01.png)
 
+<br>
+
 ## ARM 테스트 체크리스트 
 
 * Application 을 실행하여 정상 작동하는지 확인
@@ -41,6 +42,7 @@ Device에서 2세대 ARM 처리를 위한 구성요소는 크게 다음과 같�
     * ARM Test 번호로 등록된 단말에서는 SS-APK 실행 시 매번 라이선스를 발급한다.
     * ARM Test 번호로 등록된 정보는 검증 용도로만 사용하며 누출되거나 오남용 되지 않도록 주의한다.
 
+<br>
 
 ## ARM 요구 권장사항 및 제한사항 
 
@@ -56,6 +58,8 @@ Device에서 2세대 ARM 처리를 위한 구성요소는 크게 다음과 같�
  *  수정한 SS-APK 를 다시 Code-Signing, Zip-Align
  *  최종 작업이 완료된 SS-APK 를 ONE스토어 개발자센터에 상품 등록
 
+<br>
+
 # URL scheme 연동 Reference
 
 ## 지원 클라이언트 버전
@@ -68,6 +72,7 @@ Device에서 2세대 ARM 처리를 위한 구성요소는 크게 다음과 같�
 |U+스토어 | LTE 단말 | com.lguplus.appstore | Version Name = 02.00.00 / Version Code = 20000 이상 |
 |U+스토어 |3G 단말 | android.lgt.appstore | Version Name = 02.00.00 / Version Code = 20000 이상|
 
+<br>
 
 ## 스토어 지정
 
@@ -93,6 +98,7 @@ onestore://uplusstore/product/{product id}?view_type={view_type}
 
 ```
 
+<br>
 
 ## 상품 상세뷰 Reference
 
@@ -108,6 +114,8 @@ onestore://uplusstore/product/{product id}?view_type={view_type}
 > (2) 무료 상품이고, 구매이력이 없는 경우 구매 이력 자동 생성 후 자동설치
 > (3) 유료인 경우, 결제페이지로 이동 ( 자동 설치 미진행이므로, 사용자 확인 창은 불필요 )
 
+<br>
+
 ## 상품 검색뷰 Reference
 
 > 명령어 `common/search/{검색어}`
@@ -116,6 +124,8 @@ onestore://uplusstore/product/{product id}?view_type={view_type}
 |-----|-----|-----|-----|-----|-----|
 |검색어|String|M|20 byte|`네이버앱`|검색어 입력|
 
+<br>
+
 ## 업데이트 요청 및 단축URL Reference
 
 > 명령어 `common/product/bg_update/{product id}`
@@ -123,6 +133,8 @@ onestore://uplusstore/product/{product id}?view_type={view_type}
 |Parameter|Type|Mandatory|Limit |sample|Description|    
 |-----|-----|-----|-----|-----|-----|
 |product id|String|M|숫자 10자|`0000252337`|상품의 PID (숫자형)|
+
+<br>
 
 ## referrer 통계 조회하기
 
@@ -134,6 +146,7 @@ onestore://uplusstore/product/{product id}?view_type={view_type}
 |2|URL|상동|상동|
 |3|제휴사명 + PID|15|별도로 제휴사 마케팅을 하는 경우, 사용하기를 권장함.|
 
+<br>
 
 # Server side API
 
