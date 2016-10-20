@@ -407,7 +407,6 @@ _callback_
 |sendPaymentRequest |Bundle | |
 |sendCommandRequest |Bundle |(종류)<br>request_product_info<br>request_purchase_history<br>check_purchasability<br>change_product_properties <br>|
 |sendCommandRequest |Bundle |신규 |
-|-----|
 
 
 
