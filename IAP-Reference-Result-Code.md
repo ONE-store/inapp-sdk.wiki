@@ -1,5 +1,7 @@
 # 결과 코드 및 메시지
 
+<br>
+
 ## 요청 메소드 반환 값
 
 신규 SDK (v16.00.01)가 배포 되면서, 신규 API가 추가 되었다. 
@@ -34,6 +36,7 @@ String requestId = bundle.getString(IapPlugin.EXTRA_REQUEST_ID);
 
 ```
 
+<br>
 
 ## onResponse 결과 코드 및 메시지
 
@@ -383,7 +386,7 @@ SDK에서 화면을 점유 하고 있는 경우, 일부 결과코드와 메시�
 |SP01|상품의 잔여개수가 0개입니다.|실패|
 |SP02|아이템 구매내역이 없습니다.|실패|
 
-
+<br>
 
 ## onError 에러 코드 및 메시지
 
