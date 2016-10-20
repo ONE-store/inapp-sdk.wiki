@@ -279,7 +279,9 @@
 }   
 ```
 
-# TID 구매이력 조회 sample
+<br>
+
+# TID 구매이력 조회
 
 **Request**
 
@@ -341,6 +343,8 @@ http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action?DATE=2016
 	</result>
 </GXG_RES>
 ```
+
+<br>
 
 # 전자 영수증 검증 API
 
