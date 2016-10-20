@@ -39,6 +39,7 @@ String requestId = bundle.getString(IapPlugin.EXTRA_REQUEST_ID);
 
 **조회와 결제 관련**
 > void onResponse(Response response)
+>
 > void onResponse(IapResponse response)
 
 **전자영수증 검증 관련**
