@@ -5,7 +5,7 @@
 
 ONE store에서 제공하는 `라이브러리 / 소스코드 / 테스트 APK` 를 제공한다.
 
-> * [다운로드 페이지](https://github.com/ONE-store/inapp-sdk/wiki/IAP-Download)
+> * [다운로드 페이지](./IAP-Download)
 
 가이드문서는 웹에서 확인 가능하며, 별도의 파일 배포는 하지 않는다.
 
