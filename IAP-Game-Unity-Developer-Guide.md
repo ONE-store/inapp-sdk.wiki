@@ -2,8 +2,6 @@
 
 #Unity 3D에서 인앱 결제 모델
 
-<br>
-
 ##IAP SDK와의 관계
 인앱결제를 위해 제공하는 라이브러리(iap_plugin)를 그대로 사용한다. 
 이를 Unity3D 레이어에서 사용할 수 있도록, 추가라이브러리(unity_adaptor)를 만들었으며, 이는 스크립트파일(IapSample.cs)에서 직접 사용한다.
