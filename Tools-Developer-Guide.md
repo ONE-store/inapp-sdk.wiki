@@ -3,6 +3,7 @@
 
 본 문서는 ONE스토어에서 제공하는 Application에 대한 불법 복제 방지 솔루션인 Application DRM(이하 ARM), ONE스토어 앱의 URL Scheme 연동 및 각종 API를 설명을 한다. 
 
+<br>
 
 # Application DRM 
 
@@ -12,7 +13,8 @@ ONE스토어 2세대 ARM 은 ONE스토어를 통해 유통되는 Application 들
 
 불법 유통된 Application 이나 권한을 부여 받지 못한 사용자는 해당 Application 을 실행할 수 없고, 코드가 암호화된 상태로 존재하기 때문에 이에 대한 불법 변조가 불가능하다.
 
-
+<br>
+ 
 ## ARM 동작방식
 
 아래 그림은 ONE스토어 개발자센터 2세대 ARM 이 Application 개발자가 상품 등록 시 어떻게 적용되며, 사용자가 Application 을 구매/실행하는 과정에서 어떻게 동작하는지를 간략하게 설명한다.
@@ -31,6 +33,7 @@ ONE스토어 2세대 ARM 은 ONE스토어를 통해 유통되는 Application 들
 
 5. 2세대 ARM 이 적용된 상품을 실행할 때 정상 구매 여부를 확인하기 위하여 최초 1회 네트워크 연결이 필요하며, 정상적인 구매 이력이 확인된 경우 단말 내 라이선스를 저장한다. 이 후 단말 내 라이선스가 없는 경우에만 네트워크 연결을 통해 정상 구매 여부를 확인한다.
 
+<br>
 
 ## ARM 적용 절차 
 
@@ -94,6 +97,8 @@ ARM 적용이 완료되면 암호화 및 서명이 적용된 SS-APK 를 다운�
 >       * [http://developer.android.com/tools/publishing/app-signing.html](http://developer.android.com/tools/publishing/app-signing.html)
 >       * [http://developer.android.com/intl/ko/tools/help/zipalign.html](http://developer.android.com/intl/ko/tools/help/zipalign.html)
 
+<br>
+
 # ONE스토어 앱 URL Scheme 연동
 
 모바일 애플리케이션 및 브라우저에서 ONE스토어 앱을 실행시키는 custom URL scheme을 사용해보세요. `http://`, `ftp://`, `market://` 과 같은 문자열을 url scheme이라 부릅니다. url scheme을 통해 앱이 실행되는 방식은 다음과 같습니다.
@@ -104,6 +109,8 @@ ARM 적용이 완료되면 암호화 및 서명이 적용된 SS-APK 를 다운�
 - 앱이 실행되면서 url에 포함된 내용을 참조해서 특정 기능을 수행함
 
 > 웹 페이지에서 url scheme을 이용해 ONE스토어 앱을 실행하는 경우, 앱이 미설치된 경우의 예외 처리를 구현해야 합니다.
+
+<br>
 
 ## URL 스킴 구성
 
@@ -263,6 +270,8 @@ function onClickApp(url) {
     location.href = url; 
 
 ```
+
+<br>
 
 # Server side API
 
