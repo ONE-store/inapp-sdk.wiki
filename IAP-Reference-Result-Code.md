@@ -403,6 +403,8 @@ SDK에서 화면을 점유 하고 있는 경우, 일부 결과코드와 메시�
 |-1002|Service not response|모듈 연동에 시간이 초과한 경우|
 |-1003|Service disconnect|모듈과의 연결이 중단된 경우|
 |-1004|In Progress|요청을 처리 중에, 요청이 들어온 경우|
-|-3000|ONE store service is not found|적절한 버전의 모듈이 설치 되어 있지 않은 경우|
+|-3000|ONE store service is not installed|적절한 버전의 모듈이 설치 되어 있지 않은 경우|
+|-3001|ONE store service install is not allowed by user|적절한 버전의 모듈이 설치를 유저가 허용하지 않은 경우|
+|-3002|Trying to install ONE store service|적절한 버전의 설치를 시도하고 있는 경우|
 |-5000|not defined|비정상적인 구동 중 오류 발생|
 
