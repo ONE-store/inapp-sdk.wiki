@@ -1,14 +1,19 @@
 # Server API 
 ONE스토어 IAP는 SDK를 통해서 사용자가 정당하게 해당 Item을 구매했는지 여부를 조회할 수 있는 2가지 API를 제공한다.
 
+<br>
+
 **TID 구매이력 조회 API**
 
 구매 요청 시점에 개발사가 발급한 `TID`를 활용해서 사용자의 인앱상품 구매 이력을 조회하기 위한 API 이다. 
+
+<br>
 
 **전자영수증 검증 API**
 
 구매 완료 시점에 ONE스토어가 발급한 `TxID`와 `receipt` 을 활용해서 검증 Server를 통해 실제 IAP Server에서 발급된 것인지를 검증하고 동시에 구매 이력이 존재하는지 확인 가능하다.
 
+<br>
 
 ## TID 구매이력 조회 API
 
@@ -99,6 +104,8 @@ http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action?DATE=2016
 |9100|결제정보 조회결과 없음|
 |9200|요청개수 최대값(20) 초과|
 |9999|시스템 오류|
+
+<br>
 
 ## 전자 영수증 검증 API
 
