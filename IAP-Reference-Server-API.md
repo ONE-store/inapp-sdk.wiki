@@ -26,6 +26,8 @@ ONE스토어 IAP는 SDK를 통해서 사용자가 정당하게 해당 Item을 �
 * 개발사는 TID 값을 유니크 값으로 관리해야 한다. 
 * 만약 중복된 TID로 구매 요청을 하는 경우, 맨 마지막에 요청된 request에 해당 TID가 할당되며 이전 구매한 내역은 조회가 불가능하다.
 
+<br>
+
 ### TID 구매이력 조회 Request
 
 **요청URI**
@@ -58,6 +60,8 @@ http://iapdev.tstore.co.kr:8082/billIntf/billinglog/billloginquiry.action?DATE=2
 ```http
 http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action?DATE=20160715&APPID=OA00027256&TIDCNT=2&TID=12313|12324
 ```
+
+<br>
 
 ### TID 구매이력 조회 Response
 
@@ -133,6 +137,7 @@ http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action?DATE=2016
 
 > 점선: 선택  
 
+<br>
 
 ### 전자영수증 검증 Request
 
@@ -162,6 +167,7 @@ http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action?DATE=2016
 	"signdata":"MIIH7QYJKoZIhvcNAQcCoIIH3jCCB9oCAQExDzANBglghkgBZQMEAMIIH7QYJKdDFDFFEFEFEFoZIhvcNAQcCoIIH3jCCB9oCAQExDzANBglghkgBZQMEA" 
 }  
 ```
+<br>
 
 ### 전자영수증 검증 Response
 
