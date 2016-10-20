@@ -11,10 +11,7 @@
 |TxID|IAP에서 생성하여 전자영수증과 함께 전달되는 식별자|
 
 
-> 기타 주요 용어는 '[FAQ > 용어정의](./FAQ_Terminology)'를 참고하시기 바랍니다.
-
-
-
+<br>
 
 # <span id="InAppProductTypes"> In-App Product (인앱 상품)의 종류 </span>
 
@@ -50,6 +47,8 @@
 무료로 배포되는 체험판 Application 내에서 In-App 결제를 하면, 유료의 정식판 Application으로 Lock 해제를 통해 전환할 수 있는 상품
 > Legacy 상품 타입 입니다. 사용을 권하지 않습니다. 
 
+<br>
+
 # IAP SDK 레퍼런스
 
 IAP SDK는 7개의 Java 클래스(또는 인터페이스)들을 제공한다.
@@ -57,11 +56,12 @@ IAP SDK는 7개의 Java 클래스(또는 인터페이스)들을 제공한다.
 |컴포넌트 |설명 |비고|
 |-------|-------|-------|
 |IapPlugin |IAP 서버와의 상호작용을 위한 기본 IAP Plugin 클래스 |
-|IapResultCallback |요청 결과를 받기 위한 콜백 추상클래스 |신규|
+|IapPlugin.RequestCallback |요청 결과를 받기 위한 콜백 인터페이스 |
+|IapPlugin.AbsRequestCallback |요청 결과를 받기 위한 콜백 추상클래스 |신규|
 |Response | 응답 데이터 클래스 |신규|
 |ProcessType |요청을 처리하는 방식 정의  |신규|
-|VerifyReceiptResult |영수증 검증 결과를 받기 위한 콜백 인터페이스 |신규|
-|RequestCallback |요청 결과를 받기 위한 콜백 인터페이스 |
+|ReceiptVerificationTask.RequestCallback |영수증 검증 결과를 받기 위한 콜백 인터페이스 |신규|
+|ReceiptVerificationTask.AbsRequestCallback |영수증 검증 결과를 받기 위한 콜백 추상클래스 |신규|
 |IapResponse |응답 데이터 인터페이스 |
 |-------|-------|-------|
 
@@ -79,6 +79,8 @@ __주요 함수는 다음과 같은 항목으로 설명한다.__
 |Return|호출시 리턴 값
 |-----|-----|
 
+
+<br>
 
 ## IapPlugin 클래스
 
@@ -147,6 +149,7 @@ void exit()
 
 ```
 
+<br>
 
 ###Explicit 요청 방식
 
@@ -160,7 +163,7 @@ void exit()
 |sendCommandProductInfo |String |신규 |
 |sendCommandCheckPurchasability |String |신규 |
 |sendCommandChangeProductProperties|String |신규 |
-|sendVerifyReceiptRequest|void |신규 |
+|sendReceiptVerificationRequest|void |신규 |
 |-----|
 
 - - - 
@@ -176,7 +179,7 @@ void exit()
 **Syntax**
 
 ```java
-String sendPaymentRequest(IapResultCallback requestCallback, PaymentParams params)
+String sendPaymentRequest(RequestCallback requestCallback, PaymentParams params)
 
 ```
 
@@ -207,7 +210,7 @@ _params_
 **Syntax**
 
 ```java
-String sendCommandPurchaseHistory(IapResultCallback requestCallback, ProcessType type, String appId, String... productIds)
+String sendCommandPurchaseHistory(RequestCallback requestCallback, ProcessType type, String appId, String... productIds)
 
 ```
 
@@ -250,7 +253,7 @@ _productIds_
 **Syntax**
 
 ```java
-String sendCommandProductInfo(IapResultCallback requestCallback, ProcessType type, String appId)
+String sendCommandProductInfo(RequestCallback requestCallback, ProcessType type, String appId)
 
 ```
 
@@ -287,7 +290,7 @@ _appId_
 **Syntax**
 
 ```java
-String sendCommandCheckPurchasability(IapResultCallback requestCallback, ProcessType type, String appId, String... productIds)
+String sendCommandCheckPurchasability(RequestCallback requestCallback, ProcessType type, String appId, String... productIds)
 
 ```
 
@@ -329,7 +332,7 @@ _productIds_
 **Syntax**
 
 ```java
-String sendCommandChnageProductProperties(IapResultCallback requestCallback, ProcessType type, String appId, String action, String... productIds)
+String sendCommandChnageProductProperties(RequestCallback requestCallback, ProcessType type, String appId, String action, String... productIds)
 
 ```
 
@@ -366,7 +369,7 @@ _productIds_
 
 - - - 
 
-#### (6) sendVerifyReceiptRequest
+#### (6) sendReceiptVerificationRequest
 
 - - - 
 
@@ -377,15 +380,11 @@ _productIds_
 **Syntax**
 
 ```java
-void sendVerifyReceiptRequest(VerifyReceiptResult callback, String txId, String appId, String signData)
+void sendVerifyReceiptRequest(String appId, String txId, String signData, ReceiptVerificationTask.RequestCallback callback)
 
 ```
 
 **Parameters**
-
-_callback_
-
-- 검증 요청에 대한 결과를 받을 콜백
 
 _txId_
 
@@ -399,7 +398,12 @@ _signData_
 
 - 구매 결과로서 받은 영수증 (receipt)
 
+_callback_
 
+- 검증 요청에 대한 결과를 받을 콜백
+
+
+<br>
 
 ###Implicit 요청 방식
 
@@ -430,15 +434,26 @@ _signData_
 **Syntax**
 
 ```java
-Bundle sendPaymentRequest(String param, RequestCallback requestCallback)
+Bundle sendPaymentRequest(String appId, String pId, String productName, String tId, String bpInfo, RequestCallback requestCallback)
 
 ```
 
 **Parameters**
 
-_param_
+_appId, pId, productName, tId, bpInfo_
 
-- `Key=Value[&Key=Value]` 포맷으로 이루어진 요청 parameter들의 String 값
+|Parameter|Type|Mandatory|Limit |sample|Description|	
+|-----|-----|-----|-----|-----|-----|
+|appid|String|M|10|appid=`OA12345678`|Application 아이디 (AID), 영문자 OA와 숫자를 포함한 10글자| 
+|pId|String|M|10|product_id=`0000000011`|인앱 상품ID, 10자리 숫자|
+|productName|String|O|50|product_name=`커스텀 인앱 상품명`|인앱 상품명|
+|tid|String|O|100|tid=`20150301_purchase_1110112`|개발사 생성하는 ID값|
+|bpInfo|String|O|1024|`utm_source=onestore&utm_medium=iap&utm_campaign=20160325_promotion`|캠페인 통계 등을 위해서 개발사가 자유롭게 사용하는 태그|
+|-----|-----|-----|-----|-----|-----|
+
+> * `product_name` 은 한글은 50자, 영문은 100자까지 가능하나, 50자 이하를 권장함
+* `tid`, `product_name`에서   쌍따옴표( ", double quotation ) 는 사용 불가 
+* `tid` 에서 띄어쓰기 불가 
 
 _requestCallback_
 
@@ -454,39 +469,11 @@ _requestCallback_
  - req.resmsg : 요청에 대한 결과 메시지
 
 
-#####param에 대한 추가 설명
-
-* 각 파라미터는 키-값(key=value) 쌍으로 간주하며 각 파라미터는 `&` 를 이용하여 구분한다. 
-* 파라미터 간의 순서는 중요하지 않으며 동일한 이름의 파라미터를 중복해서 선언할 수 없다. 
-* Application은 다음의 Syntax에 맞게 파라미터를 구성하여 요청 메소드를 호출해야 한다. 
-* 필수 항목으로 표시된 key는 반드시 포함되어야 한다.
-
-
-|Parameter|Type|Mandatory|Limit |sample|Description|	
-|-----|-----|-----|-----|-----|-----|
-|appid|String|M|10|appid=`OA12345678`|Application 아이디 (AID), 영문자 OA와 숫자를 포함한 10글자| 
-|product_id|String|M|10|product_id=`0000000011`|인앱 상품ID, 10자리 숫자|
-|product_name|String|O|50|product_name=`커스텀 인앱 상품명`|인앱 상품명|
-|tid|String|O|100|tid=`20150301_purchase_1110112`|개발사 생성하는 ID값|
-|bp_info|String|O|1024|`utm_source=onestore&utm_medium=iap&utm_campaign=20160325_promotion`|캠페인 통계 등을 위해서 개발사가 자유롭게 사용하는 태그|
-|-----|-----|-----|-----|-----|-----|
-
-> * `product_name` 은 한글은 50자, 영문은 100자까지 가능하나, 50자 이하를 권장함
-* `tid`, `product_name`에서   쌍따옴표( ", double quotation ) 는 사용 불가 
-* `tid` 에서 띄어쓰기 불가 
-
-#####Example(param)
-```Text
-
-appid=OA12345678&product_id=0000000011&product_name=커스텀 인앱 상품명&tid=20150301_purchase_1110112&utm_source=onestore&utm_medium=iap&utm_campaign=20160325_promotion
-
-```
-
 ##### Callback으로 전달 되는 결과 전문
 
 IAP 서버는 구매 요청에 대한 결과를 JSON 형태의 응답 데이터를 생성하여 전송한다. 구매 처리에 대한 응답 데이터 형식은 다음과 같다.
 
-> 결과 및 에러코드는  [레퍼런스(에러코드)](./Reference-(ErrorCode)) 참조한다
+> 결과 및 에러코드는 [레퍼런스(Result-Code)](./IAP-Reference-Result-Code) 참조한다
 
 |Parameter|Type|Mandatory|Limit |sample|Description|	
 |-----|-----|-----|-----|-----|-----|
@@ -494,7 +481,7 @@ IAP 서버는 구매 요청에 대한 결과를 JSON 형태의 응답 데이터�
 |identifier|String|M|10|`1234567890`|요청 식별자|
 |method|String|M|-|`purchase`|요청 메소드<br />구매 요청에 대한 메소드는 항상 `purchase` 임|
 |result|Object|M|-||요청 메소드에 따른 결과 Object|
-|code|String|M|4|`1000`|결과 코드 ([결과 코드 및 메시지](./Reference-(ErrorCode)) 참조)|
+|code|String|M|4|`1000`|결과 코드 ([레퍼런스(Result-Code)](./IAP-Reference-Result-Code) 참조)|
 |message|String|M|-|필수 파라미터가 부족합니다. 	|결과 코드에 따른 메시지|
 |txid|String|O|40|`TSTOREXXXX_20160515102510XXXXXXXXXXXXXXX`|전자영수증 ID|
 |receipt|String|O|최대 5kbyte|-|전자 영수증, 구매 유효성에 대한 사이닝값|
@@ -631,7 +618,7 @@ _requestCallback_
 
 ##### response  (json)
 
-> 결과 및 에러코드는  [결과 코드 및 메시지](./Reference-(ErrorCode)) 참조한다
+> 결과 및 에러코드는  [레퍼런스(Result-Code)](./IAP-Reference-Result-Code) 참조한다
 
 |Parameter|Type|Mandatory|Limit |sample|Description|	
 |-----|-----|-----|-----|-----|-----|
@@ -751,14 +738,15 @@ _type_
 
 - - - 
 
+<br>
 
-## IapResultCallback 클래스
+## IapPlugin.AbsRequestCallback 클래스
 
 요청 결과를 받기 위한 추상 클래스이다. 해당 클래스를 구현하고, 객체를 생성하여 요청 시에 매개변수로 넘겨야 한다. 리스너는 WeakReference로 관리 되므로 메서드 내에서, 익명 클래스로 생성하여 넘기면 안된다.
 
 ```{java}
 
-private IapResultCallback mIapResultCallback = new IapResultCallback() {
+private IapPlugin.AbsRequestCallback mAbsRequestCallback = new IapPlugin.AbsRequestCallback() {
         @Override
         protected void onResponse(Response response) {
             // 정상적인 응답을 받음
@@ -771,7 +759,7 @@ private IapResultCallback mIapResultCallback = new IapResultCallback() {
     };
 ```
 
-IapResultCallback 은 아래와 같은 메서드를 제공한다.
+AbsRequestCallback 은 아래와 같은 메서드를 제공한다.
 
 |Methods|Description|
 |------|------|
@@ -787,7 +775,7 @@ IapResultCallback 은 아래와 같은 메서드를 제공한다.
 
 요청 처리 중 실패하면 호출되는 콜백
 
-> onError 에러 코드, 메시지 정의는 [아래 항목을 참고](./Reference-(ErrorCode))한다.
+> onError 에러 코드, 메시지 정의는 [레퍼런스(Result-Code)](./IAP-Reference-Result-Code) 참조한다.
 
 
 **Syntax**
@@ -825,6 +813,7 @@ void onResponse(Response response)
 
 - - - 
 
+<br>
 
 ## Response 클래스
 
@@ -885,6 +874,7 @@ public static class Status {
 }
 ```
 
+<br>
 
 ## ProcessType Enum 설명
 
@@ -907,8 +897,7 @@ public enum ProcessType {
 
 위와 같은 상황들이 존재한다. 이런 상황에 대해서 요청을 중지 시키고 에러를 받고 싶다면,  `BACKGROUND_ONLY`로 요청을 하면 된다.
 
-
-
+<br>
 
 ## RequestCallback 인터페이스
 
@@ -961,7 +950,7 @@ void onError(String rid, String errcode, String errmsg)
 
  정상적으로 요청 처리결과를 응답 받은 경우 호출되는 콜백
  
-> onResponse 결과 코드, 메시지 정의는 [아래 항목을 참고](#onresponse)한다.
+> onResponse 결과 코드, 메시지 정의는 [레퍼런스(Result-Code)](./IAP-Reference-Result-Code) 참조한다.
 
 
 **Syntax**
@@ -974,7 +963,7 @@ public void onResponse(IapResponse response)
 **Parameters**
 
 response
-[IapResponse](iapresponse-interface) 구현한 응답 데이터 인스턴스로 목록은 아래와 같다. 
+`IapResponse` 구현한 응답 데이터 인스턴스로 목록은 아래와 같다. 
 
 |Methods|Descreption|
 |------|------|
@@ -985,6 +974,8 @@ response
 
 
 - - - 
+
+<br>
 
 ## IapResponse 인터페이스
 
