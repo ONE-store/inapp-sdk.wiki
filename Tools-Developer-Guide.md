@@ -144,6 +144,8 @@ ONE스토어 연동규격은 기본적으로 이통 3사를 모든 클라이언�
 > onestore://[tstore|ollehmarket|uplusstore]/product/{상품PID}?view_type={값}
 > ```
 
+<br>
+
 ### 검색호출
 
 검색뷰는 ONE스토어 앱이 해당 검색어에 대한 검색결과 화면으로 보여진다.
@@ -159,6 +161,8 @@ onestore://common/search/{검색어}
 onestore://common/search/네이버앱
 
 ```
+
+<br>
 
 ### 업데이트 요청(자동설치)
 
@@ -179,6 +183,7 @@ onestore://common/product/bg_update/0000252337
 
 ```
 
+<br>
 
 ### Shorten URL로 연동하기
 
@@ -205,6 +210,8 @@ http://onesto.re/0000252337
 > |-----|-----|-----|
 > |![기존연동규격](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore004.png)|![리다이렉트](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore006.png)|![신규 규격](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore005.png)|
 > 
+
+<br>
 
 ### referrer 통계 조회하기
 
@@ -241,6 +248,7 @@ onestore://common/product/0000652407?refType=2&referrer=http://goo.gl/tQu1mP&cal
 onestore://common/product/0000652407?refType=3&referrer=헝그리앱+0000309884&callerType=15
 ```
 
+<br>
 
 ## 모바일 웹페이지에서 URL scheme 호출
 
