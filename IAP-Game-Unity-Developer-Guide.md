@@ -2,7 +2,7 @@
 
 Unity 관련 기본 라이브러리(unity_adaptor)와 테스트앱은 [다운로드 페이지](./IAP-Download)에서 받을 수 있다.
 
-Unity 관련 모든 라이브러리는 소스까지도 함께 제공하며, 필요에 따라서 개발사에서 수정 하여 사용해야 한다.
+Unity 관련 모든 라이브러리와 테스트앱은 소스와 프로젝트도 함께 제공하며, 필요에 따라서 개발사에서 수정 하여 사용해야 한다.
 
 > * [unity_adaptor](https://github.com/ONE-store/inapp-sdk/tree/unity_adaptor) : Unity에 IAP를 적용하기 위한 라이브러리의 프로젝트
 > * [unity_sample](https://github.com/ONE-store/inapp-sdk/tree/unity_sample) : unity_adaptor를 적용하여 구현한 Unity 어플리케이션 프로젝트
