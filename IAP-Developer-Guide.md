@@ -18,8 +18,6 @@ ONE store에서 제공하는 `라이브러리 / 소스코드 / 테스트 APK` �
 > * [iap_sample](https://github.com/ONE-store/inapp-sdk/tree/iap_sample) : IAP를 적용하여 구현한 어플리케이션 프로젝트
 > * [unity_adaptor](https://github.com/ONE-store/inapp-sdk/tree/unity_adaptor) : Unity에 IAP를 적용하기 위한 라이브러리의 프로젝트
 > * [unity_sample](https://github.com/ONE-store/inapp-sdk/tree/unity_sample) : unity_adaptor를 적용하여 구현한 Unity 어플리케이션 프로젝트
-> * [unreal_adaptor](https://github.com/ONE-store/inapp-sdk/tree/unreal_adaptor) : Unreal에 IAP를 적용하기 위한 소스코드
-> * [unreal_sample](https://github.com/ONE-store/inapp-sdk/tree/unreal_sample) : unity_adaptor를 적용하여 구현한 Unreal 어플리케이션 프로젝트
 
 IAP 라이브러리는 서비스 정책의 변경, 기능의 추가 또는 버그 패치를 목적으로 비 정기적으로 업데이트될 수 있다. IAP 라이브러리가 업데이트되면 ONE스토어 개발자센터에 공지사항으로 안내 되고, ONE스토어 개발자센터에 등록한 개발자들에게 e-mail 을 통해 공지한다.
 
