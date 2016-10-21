@@ -15,4 +15,4 @@
 
 |다운로드|설명|
 |-----|-----|
-|[Unity3D (zip)](http://dev.onestore.co.kr/devpoc/reference/attach/Onestore_IAP_API.zip/TstoreDevCenter/Tools_IAP)|Unity3D엔진 대응을 위한 `unity_adaptor라이브러리 / 각종파일(cs파일, AndroidManifest.xml) / 테스트앱(apk)`을 제공 |
+|[Unity3D (zip)](http://dev.onestore.co.kr/devpoc/reference/attach/Onestore_IAP_API.zip/TstoreDevCenter/Tools_IAP)|Unity3D엔진 대응을 위한 `unity_adaptor라이브러리 / 각종파일(cs파일, AndroidManifest.xml) / 테스트앱(apk)` 제공 |
