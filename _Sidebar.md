@@ -9,7 +9,7 @@
   * [다운로드](./IAP-Download)
   * [개발자 가이드](./IAP-Developer-Guide)
   * [게임엔진(Unity) 개발가이드](./IAP-Game-Unity-Developer-Guide)
-  * [레퍼런스(SDK)](./IAP-Reference-SDK)
+  * [레퍼런스(SDK)](./IAP-SDK-Reference)
   * [레퍼런스(Server-API)](./IAP-Reference-Server-API)
   * [레퍼런스(Result-Code)](./IAP-Reference-Result-Code)
   * [요청 및 응답 예시](./IAP-Sample-Specification)
