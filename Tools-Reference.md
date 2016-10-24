@@ -118,7 +118,7 @@ onestore://uplusstore/product/{상품PID}?view_type={view_type}
 |Parameter|Type|Mandatory|Limit |sample|Description|    
 |-----|-----|-----|-----|-----|-----|
 |pkgNm|String|M|`??100`|`com.nhn.android.search` |  App의 Package name|
-|deviceModelCd|String|`O|`??100`|`SM-N920S` |단말의 모델명|
+|deviceModelCd|String|O|`??100`|`SM-N920S` |단말의 모델명|
 |osVer|String|O|5|`6.0.1`| 단말의 OS버전|
 
 **Response Parameters**
