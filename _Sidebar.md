@@ -13,7 +13,10 @@
   * [레퍼런스(Server-API)](./IAP-Reference-Server-API)
   * [레퍼런스(Result-Code)](./IAP-Reference-Result-Code)
   * [요청 및 응답 예시](./IAP-Sample-Specification)
-* 연동규격 및 ARM 개발하기
+* ARM 개발하기
+  * [개발자 가이드](./ARM-Developer-Guide)
+  * [레퍼런스](./ARM-Reference)
+* 연동규격 개발하기
   * [개발자 가이드](./Tools-Developer-Guide)
   * [레퍼런스](./Tools-Reference)
 * 검증하기
