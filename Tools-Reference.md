@@ -52,7 +52,7 @@ onestore://uplusstore/product/{상품PID}?view_type={view_type}
 
 ## 1. 상품 상세뷰 Reference
 
-> 명령어 `common/product/{product id}?[view_type={view_type}]`
+> 명령어 `onestore://common/product/{product id}?[view_type={view_type}]`
 
 |Parameter|Type|Mandatory|Limit |sample|Description|    
 |-----|-----|-----|-----|-----|-----|
@@ -68,7 +68,7 @@ onestore://uplusstore/product/{상품PID}?view_type={view_type}
 
 ## 2. 상품 검색뷰 Reference
 
-> 명령어 `common/search/{검색어}`
+> 명령어 `onestore://common/search/{검색어}`
 
 |Parameter|Type|Mandatory|Limit |sample|Description|    
 |-----|-----|-----|-----|-----|-----|
@@ -78,7 +78,7 @@ onestore://uplusstore/product/{상품PID}?view_type={view_type}
 
 ## 3. 업데이트 요청
 
-> 명령어 `common/product/bg_update/{product id}`
+> 명령어 `onestore://common/product/bg_update/{product id}`
 
 |Parameter|Type|Mandatory|Limit |sample|Description|    
 |-----|-----|-----|-----|-----|-----|
