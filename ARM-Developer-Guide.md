@@ -99,14 +99,3 @@ ARM 적용이 완료되면 암호화 및 서명이 적용된 SS-APK 를 다운�
 
 <br>
 
-# ONE스토어 앱 URL Scheme 연동
-
-모바일 애플리케이션 및 브라우저에서 ONE스토어 앱을 실행시키는 custom URL scheme을 사용해보세요. `http://`, `ftp://`, `market://` 과 같은 문자열을 url scheme이라 부릅니다. url scheme을 통해 앱이 실행되는 방식은 다음과 같습니다.
-
-- 앱이나 웹페이지에서 하이퍼링크 클릭 시 url scheme이 system에 전달됨
-- system에서 전달된 url scheme을 보고 실행 가능한 앱이 있는지 확인
-- 해당 url scheme을 받을 수 있는 앱이 있다면 앱을 실행시키며 이 url을 함께 전달
-- 앱이 실행되면서 url에 포함된 내용을 참조해서 특정 기능을 수행함
-
-> 웹 페이지에서 url scheme을 이용해 ONE스토어 앱을 실행하는 경우, 앱이 미설치된 경우의 예외 처리를 구현해야 합니다.
-
