@@ -373,7 +373,7 @@ private IapPlugin.AbsRequestCallback mAbsRequestCallback = new IapPlugin.AbsRequ
 <br>
 RequestCallback 인터페이스의 `onError()` 메서드로 에러 코드와 에러 메시지가 전달된다. 
 
-> onError 에러 코드, 메시지 정의는 [레퍼런스](./IAP-Reference-SDK))를 참고한다.
+> onError 에러 코드, 메시지 정의는 [레퍼런스](./IAP-Reference-SDK) 를 참고한다.
 > 
 - reqid 요청 아이디
 - errcode 실패 코드
