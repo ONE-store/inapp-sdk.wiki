@@ -752,7 +752,6 @@ Self Test Pop-Up 창의 [상품별 설정] 탭에서는 테스트하고자 하�
 ![enter image description here]
 (https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_setup_selftest_1.png "List of In-apps registered.png")
 
-
 인앱 상품 시험 환경 설정 페이지에서는 다양한 결제 상황을 선택하면서 시험해 볼 수 있다. [결과설정]에 제시된 값들 중 하나를 선택하여 [저장] 버튼을 누르면 앞서의 인앱 상품 목록 화면으로 이동한다.
 
 [결과설정]에서 "정상"을 선택했을 때만 과금이 이루어지고, 나머지 값을 선택하면 과금이 이루어 지지 않아야 한다.
@@ -772,12 +771,14 @@ Self Test Pop-Up 창의 [상품별 설정] 탭에서는 테스트하고자 하�
 Self Test Pop-up 창의 [과금 로그 조회] 탭에서는 이전 단계에서 설정한 시험 환경에 맞추어 시험한 결과를 확인한다.
 [결과설정 과금결과]열에는 이전 단계에서 설정한 "결과설정" 값과 과금의 정상 여부가 "성공" 또는 "실패"로 표시된다. 
 
-![enter image description here](https://lh3.googleusercontent.com/miaeYxOiSwAS5qETbil6DokRonWHi2OjL-OJX8JA7DTqlZFd03-tTKiAJ6bsj-sV1-7HnX24=s0 "Tools_IAP-5.png")
+![enter image description here]
+(https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest_billing_1.png "Test result of In-app self-test_success.png")
+
 
 과금 결과가 "실패"인 과금 로그를 선택하면 아래와 같이 과금 로그 상세 페이지로 바뀌면서, 실패 원인에 대한 설명을 볼 수 있다.
 
-![enter image description here](https://lh3.googleusercontent.com/avW1XXg25JTP59QoYmW_Ae35RPGZMwtxXAMkGH2FzOdeuETpqPkzAHsTvtG8jmA0Sgh5h_mx=s0 "Tools_IAP-6.png")
-
+![enter image description here]
+(https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest_billing_2.png "Test result of In-app self-test_failed.png")
 
 <br>
 
