@@ -55,21 +55,25 @@ ONE스토어 결제는 구글 IAB와 달리 인앱상품 Type 을 미리 구분�
 > 1. 완성된 양식 파일(xls)를 ONE스토어 개발자센터에 업로드 **(그림 내 ②)**
 > 1. 등록된 인앱상품을 확인하여 `AID`와 `product_id`를 확인한다.
 
+![enter image description here]
+(https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_regist_inapp_products_csv.png "Registering In-app products by uploading csv file.png")
 
-![enter image description here](https://lh3.googleusercontent.com/sK2udePTDkTIZHumxUKzfc3JxIlKoAWncpYo42dSYFuhU9NIhK7_eBq6pE-rMqVzX9MwB-us=s0 "001.png")
+
 
 #### 인앱 상품 개별 등록하기 
 
 ONE스토어 개발자센터에 로그인 한 후 Apps 메뉴에 들어가서 상품등록 버튼을 누른 후 상품을 등록한다.
 
-![enter image description here](https://lh3.googleusercontent.com/DQbVFwlRK04vIVZPJ7-tetTim8BRZCjpvQ7UGkSSgrGirI6Q2dz9zp72orb7JdnflAbm1i8w=s0 "002.png")
+![enter image description here]
+(https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_regist_app.png "Registering Application.png")
+
 
 - - - 
 **In-App정보** 에서 인앱상품을 등록한다. 
 > 인앱상품 등록 전에 통장 등 정산정보를 먼저 등록해야 한다.
 
-![enter image description here](https://lh3.googleusercontent.com/XEK2WtvMaRG6mz9Nfmc0wW35AgOjFw0DlY6pEf4JdYkvGOTeDS1d01eK6-XV_YoKew7YVzAk=s0 "004.png")
-
+![enter image description here]
+(https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_regist_inapp_product.png "Registering In-app product.png")
 - - - 
 
 상품등록을 클릭하여 어플리케이션에서 판매할 상품 정보를 등록한다.
@@ -79,7 +83,8 @@ ONE스토어 개발자센터에 로그인 한 후 Apps 메뉴에 들어가서 �
 * 상품가격은 부가세 포함 금액을 입력한다.
 * 모든 입력이 완료되었으면 저장 버튼을 클릭한다.
 
-![enter image description here](https://lh3.googleusercontent.com/yoMoUFBk1kJV8Jq0DfQDg92vHtJjz3EbvVuR1zz0OsBWZyHs7NZKo0PNcjvZ9zwTVCqfyHD2=s0 "005.png")
+![enter image description here]
+(https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_regist_inapp_information.png "Detailed information for In-app product.png")
 
 - - - 
 등록된 인앱상품을 확인하여 `AID`와 `product_id`를 확인한다.
