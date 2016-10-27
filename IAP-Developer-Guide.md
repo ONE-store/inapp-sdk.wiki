@@ -15,7 +15,7 @@ ONE store에서 제공하는 `라이브러리 / 소스코드 / 테스트 APK` �
 
 프로젝트의 구분은 branch로 하며, 아래와 같이 구분한다.
 > * [master](https://github.com/ONE-store/inapp-sdk/tree/master) : 기본 설명
-> * [iap_sample](https://github.com/ONE-store/inapp-sdk/tree/iap_sample) : IAP를 적용하여 구현한 어플리케이션 프로젝트
+> * [iap_sample_dev](https://github.com/ONE-store/inapp-sdk/tree/iap_sample_dev) : IAP를 적용하여 구현한 어플리케이션 프로젝트
 > * [unity_adaptor](https://github.com/ONE-store/inapp-sdk/tree/unity_adaptor) : Unity에 IAP를 적용하기 위한 라이브러리의 프로젝트
 > * [unity_sample](https://github.com/ONE-store/inapp-sdk/tree/unity_sample) : unity_adaptor를 적용하여 구현한 Unity 어플리케이션 프로젝트
 
