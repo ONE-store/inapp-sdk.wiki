@@ -276,6 +276,60 @@ iapRequestAdapter.Call ("exit");
 ```
 
 
+##전달되는 결과의 파싱
+
+Unity레이어로 전달되는 모든 결과는 json 형태의 string으로 전달 된다.
+
+또한, 결과의 파싱을 돕기 위해, 파싱 결과가 될 수 있는 데이터 클래스도 C#파일로 제공한다.
+
+* Response.cs : 요청(쿼리, 결제)결과를 파싱한 결과를 담을 데이터 클래스
+* VerifyReceipt.cs : 전자영수증 검증 결과를 담을 데이터 클래스
+* Error.cs : 에러에 대한 결과를 담을 데이터 클래스
+
+> [unity_sample](https://github.com/ONE-store/inapp-sdk/tree/unity_sample) 에서 파싱하는 방법은 Unity 버전5이상에서 제공하는 _JsonUtility_ 클래스를 사용한다.
+>
+>이하 버전의 경우, 기존에 사용하던 Json Parser 를 이용하여 파싱 할 수 있도록 한다.
+
+###Response 예시 (결제)
+
+성공 결과의 경우, 인앱SDK로부터 전달되는 결과와 동일하며, [요청 및 응답 예시](./IAP-Sample-Specification)을 통해 확인 가능하다.
+
+```{json}
+{
+	"api_version":"4",
+	"identifier":"1477984099815",
+	"method":"purchase",
+	"result":
+		{
+			"code":"0000",
+			"message":"요청이 성공했습니다.",
+			"count":1,
+			"txid":"TSTOREXXXX_..",
+			"receipt":"......."
+		}
+}
+```
+
+###Error 예시 (결제)
+
+에러의 경우, 아래의 값을 키로 사용하며, 선택적으로 전달한다.
+
+* requestId : 요청식별자
+* errorCode : 요청에 대한 에러코드
+* errorMessage : 에러에 대한 결과 메시지
+
+
+> 경우에 따라서, 전달 되지 않는 값도 있으니 주의하라.
+
+```{json}
+{
+	"requestId":"",
+	"errorCode":"-1001",
+	"errorMessage":"Service has not allowed."
+}
+```
+
+
 <br>
 
 #수정이 필요한 경우
