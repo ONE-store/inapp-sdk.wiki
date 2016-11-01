@@ -1,4 +1,3 @@
-
 # 사전 준비
 
 ## SDK 다운로드  
@@ -718,6 +717,10 @@ public void onResponse(final VerifyReceipt verifyReceipt) {
 App에 In-App SDK 적용이 완료되었으면 검증을 요청하기 전에 반드시 Self Test 과정을 거쳐야한다.
 정상적인 테스트 결과로 생성된 과금 로그와 구매 내역이 있어야 개발자센터에서의 검수 절차를 거쳐 상품 판매를 개시할 수 있다.
 
+>상용에서버에 대한 추가적인 테스트는 여러가지 제약 사항이 존재한다.
+>
+>따라서, 인앱결제 테스트는 Self Test를 완료 한 후, 상용서버세팅으로 전환 후 검수요청을 하면된다.
+
 
 ## Test 단말 등록
 
@@ -780,6 +783,16 @@ Self Test Pop-up 창의 [과금 로그 조회] 탭에서는 이전 단계에서 
 ![enter image description here]
 (https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest_billing_2.png "Test result of In-app self-test_failed.png")
 
+## 상용 테스트
+
+상품의 상태에 따라서, 상용테스트가 가능한 것이 다르며 불가 할 수도 있다.
+
+* __등록중__ : 테스트 불가, 인앱SDK와 연동 과정에서, -1001에러가 발생 (참고 : [레퍼런스(Result-Code)](./IAP-Reference-Result-Code))
+* __검증중__
+	* 신규검증의 경우 : 테스트 불가 (판매중인 상품이 없는 상태)
+	* 업데이트의 검증의 경우 : _판매중인 상품_ 에 대해서만 테스트 가능
+* __판매중__ : 테스트 가능
+
 <br>
 
 # 검증 요청 
@@ -790,11 +803,11 @@ IAP 상품은 ONE개발자센터의 App 검증을 통해서 상용 결제 테스
 > > 보다 상세한 내용은 [상품 등록 가이드]() 를 참고
 
 ```{java}
-@Override
-public void onAttach(Activity activity) {
-    super.onAttach(activity);
-    mPlugin = IapPlugin.getPlugin(activity, "release");
-}
+// 디버그용
+//mPlugin = IapPlugin.getPlugin(activity, IapPlugin.DEVELOPMENT_MODE);
+
+// 상용
+mPlugin = IapPlugin.getPlugin(activity, IapPlugin.RELEASE_MODE);
 ```
 
 <br>
