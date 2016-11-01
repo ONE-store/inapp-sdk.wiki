@@ -201,6 +201,10 @@ dependencies {
 
 IAP 모듈이 정상 동작하기 위해 `AndroidManifest.xml` 파일에 `IAP 버전 정보`을 반드시 설정되어야 한다. 아래의 내용이 설정되지 않으면, 정상적인 동작이 어려울 뿐만 아니라, App의 상품 등록이 실패할 수 있다. 
 
+> 신규버전부터는 `AndroidManifest.xml`에 퍼미션을 선언할 필요가 없다.
+>
+> 또한, SDK에서 필요로 하는 런타임퍼미션에 대한 대응도, SDK에서 처리 하므로 구현할 필요가 없다.
+
 ### iap:api_version 설정  
 
 App은 반드시 나열된 meta-data를 모두 설정 해야 한다.
