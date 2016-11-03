@@ -744,7 +744,7 @@ App에 In-App SDK 적용이 완료되었으면 검증을 요청하기 전에 반
 > 
 selfTest 를 하기 어려운 해외개발사 또는 ONE스토어 미지원 단말기를 사용하는 분들은 "IAP Setting App" 을 사용하시면 정상적으로 테스트를 할 수 있습니다. 위의 APP을 다운받고 아래 설명에 따라서 설정을 하기시 바랍니다. 
 >
-<a class="c_btn" id="MDMsetting" style="color:#ffebee;"> [IAP설정 앱 다운로드](http://dev.onestore.co.kr/devpoc/reference/attach/iap_mdn_setting.apk/TstoreDevCenter/Tools_IAP")</a>
+<a class="c_btn" id="MDMsetting" style="color:#ffebee;"> [IAP설정 앱 다운로드](http://dev.onestore.co.kr/devpoc/reference/attach/iap_mdn_setting.apk/TstoreDevCenter/Tools_IAP)</a>
 >
 >>1. "Enable Setting" 을 체크하세요.
 2. "통신사(Carrier)"를 설정하고 "핸드폰번호(MDN)"를 입력하세요.
