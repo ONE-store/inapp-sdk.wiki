@@ -220,6 +220,23 @@ App은 반드시 나열된 meta-data를 모두 설정 해야 한다.
 
 ```
 
+### orientation 변경 고려하기
+
+결제 또는 쿼리(UI 노출 되는 경우)에, portrait인 Activity가 노출된다.
+
+이로인해, 요청을 실행하는 Activity의 시스템환경 변화가 발생한고, 특별한 설정이 없다면 생명주기함수(ex: onDestroy)가 호출될 수 있다.
+
+이로인해, IapPlugin과 콜백인스턴스가 재생성되어, 응답(콜백)이 정상적으로 수신되지 않는 문제가 발생 할 수 있다.
+
+> 간단 하게는 IapPlugin을 사용하는 Activity에, 아래와 같이 `configChanges`설정하여 문제를 해결 할 수 있다.
+
+```{xml}
+<activity 
+    ...
+    android:configChanges="orientation|screenSize" />
+```
+
+
 <br>
 
 ## 패키지 설명
