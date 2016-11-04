@@ -228,7 +228,9 @@ App은 반드시 나열된 meta-data를 모두 설정 해야 한다.
 
 이로인해, IapPlugin과 콜백인스턴스가 재생성되어, 응답(콜백)이 정상적으로 수신되지 않는 문제가 발생 할 수 있다.
 
-> 간단 하게는 IapPlugin을 사용하는 Activity에, 아래와 같이 `configChanges`설정하여 문제를 해결 할 수 있다.
+> 간단 하게는 IapPlugin을 사용하는 Activity에, 
+> 
+> 아래와 같이 `configChanges`값을 설정하여 문제를 해결 할 수 있다.
 
 ```{xml}
 <activity 
