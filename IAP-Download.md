@@ -14,5 +14,5 @@ ONE스토어 인앱결제는 Unity3D와 Unreal 엔진을 공식 지원합니다.
 기본적으로 인앱결제를 구현하는 방법은 동일하나, 약간의 부과적인 설정이 필요합니다.
 
 |다운로드|설명|
-|-----|-----|
+|-------|-----|
 |[Unity3D (zip)](http://dev.onestore.co.kr/devpoc/reference/attach/Unity3D.zip/TstoreDevCenter/Tools_IAP)|Unity3D엔진 대응을 위한 `unity_adaptor라이브러리 / 각종파일(cs파일, AndroidManifest.xml) / 테스트앱(apk)` 제공 |
