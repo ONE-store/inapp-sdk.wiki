@@ -13,15 +13,12 @@ OIAPhelper는 IAP SDK 내 결제 관련 메서드를 호출하고, 응답 결과
 <br>
 |Folder|File Name|Description|
 |----|----|----|
-|UE4/release/src|OnestoreIapHelper.java|IAP SDK 결제 API와 연동하기 위한 샘플 가이드 코드. <br><br>호출 결과는 native 메서드를 통해 엔진으로 전달.<br><br>|
+|UE4/src|OnestoreIapHelper.java|IAP SDK 결제 API와 연동하기 위한 샘플 가이드 코드. <br><br>호출 결과는 native 메서드를 통해 엔진으로 전달.<br><br>|
 |----|----|----|
 <br>
 
 ###2. OIAPhelper 적용
 ---
-
-그림 삽입 예정
-
 
 IAP SDK(.jar)에서 제공하는 API를 사용하기 위해 OIAPhelper를 연진과 연동시켜야 한다. 
 
@@ -240,29 +237,19 @@ void FJavaWrapper::FindClassesAndMethods(JNIEnv* Env)
 ```
 상기 작업을 통해 Native 영역에서는 JavaWrapper 클래스의 멤버함수인 FindClassesAndMethods 함수를 통해 GameActivity에 작성해놓은 메서드에 접근할 수 있으므로 결제가 필요한 시점에 호출하여 사용하면 된다.<br><br>
 5. native 메서드 구현
-   결제 응답에 대한 콜백은 OnestoreIapHelper.java내에 정의된 native 메서드로 전달되기 때문에 native 영역에 해당 메서드들을 구현해야 한다. 보통 결제 응답에 따른 아이템 지급등의 로직을 구현하게 된다.<br><br>
+   결제 응답에 대한 콜백은 OnestoreIapHelper.java내에 정의된 native 메서드로 전달되기 때문에 native 영역에 해당 메서드들을 구현해야 한다. 보통 결제 응답에 따른 전자영수증 정보의 검증(서버 to 서버)과 이에 따른 아이템 지급등의 로직을 구현하게 된다.<br><br>
 6. 안드로이드 세팅
 IAP SDK와 정상적으로 연동하기 위해서는 반드시 안드로이드 Manifest 설정을 해주어야 한다. 언리얼 엔진의 프로젝트 설정 메뉴에서 아래와 같이 설정할 수 있다.
 
 ![enter image description here](https://raw.githubusercontent.com/wiki/ONE-store/inapp-sdk/images/unreal01.png)
 
-추가 정보는 아래와 같이 3가지이다. Meta-data 설정과 Acttivity설정은 'Extra Settings for <application> setction..' 항목에 추가하고, Permission 설정은 'Extra Permissions..' 항목에 추가한다.
+추가 정보는 아래와 같이 3가지이다. Meta-data 설정은 'Extra Settings for <application> section..' 항목에 추가하고, Permission 설정은 'Extra Permissions..' 항목에 추가한다.
 
 **Meta-data**
 ```{java}
 <meta-data 
     android:name="iap:api_version"
     android:value="4" />
-```
-
-**IAP 결제 화면 Acttivity**
-```{java}
-<activity
-android:name="com.skplanet.dodo.IapWeb"
-android:configChanges="orientation|screenSize|locale|keyboardHidden|layoutDirection"
-android:excludeFromRecents="true"
-android:windowSoftInputMode="stateHidden" >
-</activity>
 ```
 
 **Permission**
@@ -303,13 +290,6 @@ android:windowSoftInputMode="stateHidden" >
         <meta-data
             android:name="iap:api_version"
             android:value="4" />
-        
-         <activity
-            android:name="com.skplanet.dodo.IapWeb"
-            android:configChanges="orientation|screenSize|locale|keyboardHidden|layoutDirection"
-            android:excludeFromRecents="true"
-            android:windowSoftInputMode="stateHidden" >
-        </activity>
         
         <activity
             android:name=".MainActivity"
@@ -425,6 +405,8 @@ public native void nativeOnCommandError(String reqId, String errCode, String err
 <br>
 ####전자영수증검증 처리
 ---
+결제 결과 영수증에 대한 검증 기능을 한다. 별도의 개발서버가 없을 경우에만 사용하길 권장한다. 가급적 개발서버에서 Server API를 통해 호출하는 것을 추천한다. 
+(https://github.com/ONE-store/inapp-sdk/wiki/IAP-Reference-Server-API)
 ```{java}
 public void AndroidThunkJava_OnestoreIapReceiptVerify(final String appId, final String txId, final String receiptSignData)
 {
@@ -441,4 +423,3 @@ public native void nativeOnVerifyReceiptComplete(String resultString);
 public native void nativeOnVerifyReceiptError(String errCode);
 ```
 
-###4. 샘플 코드 다운로드
