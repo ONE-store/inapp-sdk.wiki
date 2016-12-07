@@ -237,7 +237,7 @@ void FJavaWrapper::FindClassesAndMethods(JNIEnv* Env)
 6. 안드로이드 세팅
 IAP SDK와 정상적으로 연동하기 위해서는 반드시 안드로이드 Manifest 설정을 해주어야 한다. 언리얼 엔진의 프로젝트 설정 메뉴에서 아래와 같이 설정할 수 있다.
 
-![enter image description here](https://raw.githubusercontent.com/wiki/ONE-store/inapp-sdk/images/unreal01.png)
+![enter image description here](https://raw.githubusercontent.com/wiki/ONE-store/inapp-sdk/images/unreal01_setup.png)
 
 추가 정보는 아래와 같이 3가지이다. Meta-data 설정은 'Extra Settings for <application> section..' 항목에 추가하고, Permission 설정은 'Extra Permissions..' 항목에 추가한다.
 
