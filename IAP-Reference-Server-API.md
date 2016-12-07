@@ -34,8 +34,8 @@ ONE스토어 IAP는 SDK를 통해서 사용자가 정당하게 해당 Item을 �
 
 |구분|URI|
 |-----|-----|
-|상용|http://iapdev.tstore.co.kr:8082/billIntf/billinglog/billloginquiry.action|
-|개발|http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action|
+|상용|http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action|
+|개발|http://iapdev.tstore.co.kr:8082/billIntf/billinglog/billloginquiry.action|
 
 
 **Reference**
