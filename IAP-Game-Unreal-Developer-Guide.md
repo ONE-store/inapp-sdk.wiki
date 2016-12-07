@@ -16,7 +16,7 @@ OIAPhelper는 IAP SDK 내 결제 관련 메서드를 호출하고, 응답 결과
 ###2. OIAPhelper 적용
 ---
 
-IAP SDK(.jar)에서 제공하는 API를 사용하기 위해 OIAPhelper를 연진과 연동시켜야 한다. 
+IAP SDK(.jar)에서 제공하는 API를 사용하기 위해 OIAPhelper를 엔진과 연동시켜야 한다. 
 
 1. 최신 IAP SDK(.jar)를 작업 프로젝트 libs 폴더에 복사
 
