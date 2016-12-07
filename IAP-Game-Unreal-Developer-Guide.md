@@ -8,8 +8,8 @@ OIAPhelper는 IAP SDK 내 결제 관련 메서드를 호출하고, 응답 결과
 
 |Folder|File Name|Description|
 |----|----|----|
-|UE4/src|OnestoreIapHelper.java|IAP SDK 결제 API와 연동하기 위한 샘플 가이드 코드. <br><br>호출 결과는 native 메서드를 통해 엔진으로 전달.<br><br>|
-|----|----|----|
+|UE4/src|OnestoreIapHelper.java|IAP SDK 결제 API와 연동하기 위한 샘플 가이드 코드 <br><br>호출 결과는 native 메서드를 통해 엔진으로 전달<br><br>|
+
 
 <br>
 
