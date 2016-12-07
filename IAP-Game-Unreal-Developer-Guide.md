@@ -5,10 +5,12 @@ Unreal 개발 환경에서 원스토어 인앱결제를 쉽게 적용하기 위�
 ----
 OIAPhelper는 IAP SDK 내 결제 관련 메서드를 호출하고, 응답 결과를 엔진쪽에 보내는 역할을 하는 **샘플 가이드 코드**이다. 응답 결과는 OIAPhelper내에 정의된 native 메서드를 통해 엔진으로 전달되기 때문에, **OIAPhelper 내에 정의된 native 메서드들은 엔진 단에서 필수로 구현을 해야 한다.**
 <br>
+
 |Folder|File Name|Description|
 |----|----|----|
 |UE4/src|OnestoreIapHelper.java|IAP SDK 결제 API와 연동하기 위한 샘플 가이드 코드. <br><br>호출 결과는 native 메서드를 통해 엔진으로 전달.<br><br>|
 |----|----|----|
+
 <br>
 
 ###2. OIAPhelper 적용
