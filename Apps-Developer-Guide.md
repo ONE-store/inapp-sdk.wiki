@@ -16,7 +16,7 @@ ONE스토어 개발자센터에서는 그 중에서 애플리케이션 상품을
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps000.png)
 
-* 상품제목 등록 팝업(그림 내①)에서 상폼 제목을 입력 후 확인버튼(그림 내 ②)을 선택하면 상품 리스트에 상품이 등록됩니다.
+* 상품제목 등록 팝업(그림 내①)에서 상품 제목을 입력 후 확인버튼(그림 내 ②)을 선택하면 상품 리스트에 상품이 등록됩니다.
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps001.png)
 
