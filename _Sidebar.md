@@ -29,3 +29,5 @@
 * 고객 관리하기
   * [개발자 가이드](./CS-Developer-Guide)
   * [레퍼런스](./CS-Reference)
+* 약관 및 법률
+  * [개발자 가이드](./Legal-Developer-Guide)
