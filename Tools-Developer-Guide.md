@@ -1,20 +1,20 @@
 
 # 개요 
 
-본 문서는 ONE스토어 앱의 URL Scheme 연동 및 각종 API를 설명합니다.
+본 문서는 ONE 스토어 앱의 URL Scheme 연동 및 각종 API를 설명합니다.
 
 <br>
 
-# ONE스토어 앱 URL Scheme 연동
+# ONE 스토어 앱 URL Scheme 연동
 
-모바일 애플리케이션 및 브라우저에서 ONE스토어 앱을 실행시키는 custom URL scheme을 사용해보세요. `http://`, `ftp://`, `market://` 과 같은 문자열을 url scheme이라 부릅니다. url scheme을 통해 앱이 실행되는 방식은 다음과 같습니다.
+모바일 애플리케이션 및 브라우저에서 ONE 스토어 앱을 실행시키는 custom URL scheme을 사용해보세요. `http://`, `ftp://`, `market://` 과 같은 문자열을 url scheme이라 부릅니다. url scheme을 통해 앱이 실행되는 방식은 다음과 같습니다.
 
 - 앱이나 웹페이지에서 하이퍼링크 클릭 시 url scheme이 system에 전달됨
 - system에서 전달된 url scheme을 보고 실행 가능한 앱이 있는지 확인
 - 해당 url scheme을 받을 수 있는 앱이 있다면 앱을 실행시키며 이 url을 함께 전달
 - 앱이 실행되면서 url에 포함된 내용을 참조해서 특정 기능을 수행함
 
-> 웹 페이지에서 url scheme을 이용해 ONE스토어 앱을 실행하는 경우, 앱이 미설치된 경우의 예외 처리를 구현해야 합니다.
+> 웹 페이지에서 url scheme을 이용해 ONE 스토어 앱을 실행하는 경우, 앱이 미설치된 경우의 예외 처리를 구현해야 합니다.
 
 <br>
 
@@ -45,7 +45,7 @@ onestore://common/product/0000252337?view_type=1
 
 ### 검색호출
 
-검색뷰는 ONE스토어 앱이 해당 검색어에 대한 검색결과 화면을 보여줍니다.
+검색뷰는 ONE 스토어 앱이 해당 검색어에 대한 검색결과 화면을 보여줍니다.
 
 **규격**
 ```{http}
@@ -164,7 +164,7 @@ function onClickApp(url) {
                                                
     AppCheckTimer = setTimeout(function() { 
     if (+new Date - clickedAt < 2000){ 
-        if (window.confirm("ONE스토어 앱 최신 버전이 설치되어 있지 않습니다. \n모바일웹 페이지로 이동합니다.")) 
+        if (window.confirm("ONE 스토어 앱 최신 버전이 설치되어 있지 않습니다. \n모바일웹 페이지로 이동합니다.")) 
         { location.href = ONEstoreUrl; } 
             }
     }, 1500);
