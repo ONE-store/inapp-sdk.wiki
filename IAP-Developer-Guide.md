@@ -2,7 +2,7 @@
 
 ## SDK 다운로드  
 
-ONE스토어에서 제공하는 `라이브러리 / 소스코드 / 테스트 APK` 를 제공한다.
+ONE 스토어에서 제공하는 `라이브러리 / 소스코드 / 테스트 APK` 를 제공한다.
 
 > * [다운로드 페이지](./IAP-Download)
 
@@ -18,9 +18,9 @@ ONE스토어에서 제공하는 `라이브러리 / 소스코드 / 테스트 APK`
 > * [unity_adaptor](https://github.com/ONE-store/inapp-sdk/tree/unity_adaptor) : Unity에 IAP를 적용하기 위한 라이브러리의 프로젝트
 > * [unity_sample](https://github.com/ONE-store/inapp-sdk/tree/unity_sample) : unity_adaptor를 적용하여 구현한 Unity 어플리케이션 프로젝트
 
-IAP 라이브러리는 서비스 정책의 변경, 기능의 추가 또는 버그 패치를 목적으로 비 정기적으로 업데이트될 수 있다. IAP 라이브러리가 업데이트되면 ONE스토어 개발자센터에 공지사항으로 안내 되고, ONE스토어 개발자센터에 등록한 개발자들에게 e-mail 을 통해 공지한다.
+IAP 라이브러리는 서비스 정책의 변경, 기능의 추가 또는 버그 패치를 목적으로 비 정기적으로 업데이트될 수 있다. IAP 라이브러리가 업데이트되면 ONE 스토어 개발자센터에 공지사항으로 안내 되고, ONE 스토어 개발자센터에 등록한 개발자들에게 e-mail 을 통해 공지한다.
 
-App을 개발하는 시점에 ONE스토어 개발자센터에 등록되어 있는 최신의 라이브러리를 사용 하여 개발해야 한다. 그렇지 않으면, App 내에서의 인앱 상품 구매가 비정상적으로 동작할 수 있고, ONE스토어 개발자센터에 App 등록이 불가할 수 있다.
+App을 개발하는 시점에 ONE 스토어 개발자센터에 등록되어 있는 최신의 라이브러리를 사용 하여 개발해야 한다. 그렇지 않으면, App 내에서의 인앱 상품 구매가 비정상적으로 동작할 수 있고, ONE 스토어 개발자센터에 App 등록이 불가할 수 있다.
 
 
 ## 인앱 상품 등록
@@ -29,7 +29,7 @@ IAP 를 사용하기 위해서는 상품의 `AID`와 `인앱상품ID`가 반드�
 
 > AID만 발급하면 되므로 APK파일을 미리 업로드 할 필요는 없다.
 
-ONE스토어 결제는 구글 IAB와 달리 인앱상품 Type 을 미리 구분해야 하며 개발사가 직접 consume 처리 개념이 따로 없다. 
+ONE 스토어 결제는 구글 IAB와 달리 인앱상품 Type 을 미리 구분해야 하며 개발사가 직접 consume 처리 개념이 따로 없다. 
 
 |구분|내용|비고|
 |-----|-----|-----|
@@ -49,9 +49,9 @@ ONE스토어 결제는 구글 IAB와 달리 인앱상품 Type 을 미리 구분�
  구글 플레이 개발자 콘솔, 네이버 앱스토어 개발자센터 등에서 다운로드 받은 인앱상품 목록(CSV)를 간단한 편집 후 한번에 등록할 수 있다.  
 
 > 1. 타사 개발자콘솔에서 인앱 상품 목록을 csv 로 다운로드 
-> 1. ONE스토어 개발자센터 업로드 양식 다운로드 또는 [링크 클릭](http://dev.onestore.co.kr/devpoc/reference/attach/inapp-excel-sample-kr.xlsx/TstoreDevCenter/FAQ_googlePlay2ONEstore) **(그림 내 ①)**
+> 1. ONE 스토어 개발자센터 업로드 양식 다운로드 또는 [링크 클릭](http://dev.onestore.co.kr/devpoc/reference/attach/inapp-excel-sample-kr.xlsx/TstoreDevCenter/FAQ_googlePlay2ONEstore) **(그림 내 ①)**
 > 1. 타사에서 받은 CSV파일을 양식에 복사/붙여넣기
-> 1. 완성된 양식 파일(xls)를 ONE스토어 개발자센터에 업로드 **(그림 내 ②)**
+> 1. 완성된 양식 파일(xls)를 ONE 스토어 개발자센터에 업로드 **(그림 내 ②)**
 > 1. 등록된 인앱상품을 확인하여 `AID`와 `product_id`를 확인한다.
 
 ![enter image description here]
@@ -61,7 +61,7 @@ ONE스토어 결제는 구글 IAB와 달리 인앱상품 Type 을 미리 구분�
 
 #### 인앱 상품 개별 등록하기 
 
-ONE스토어 개발자센터에 로그인 한 후 Apps 메뉴에 들어가서 상품등록 버튼을 누른 후 상품을 등록한다.
+ONE 스토어 개발자센터에 로그인 한 후 Apps 메뉴에 들어가서 상품등록 버튼을 누른 후 상품을 등록한다.
 
 ![enter image description here]
 (https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_regist_app.png "Registering Application.png")
@@ -94,9 +94,9 @@ ONE스토어 개발자센터에 로그인 한 후 Apps 메뉴에 들어가서 �
 
 ## ONE스토어 및 서비스 앱 다운로드
 
-ONE스토어 IAP 4버전은 사용자의 단말기에 최신 버전의 ONE스토어 앱과 서비스모듈 (ONE store service)이 설치되어 있어야 정상적으로 동작한다. 
+ONE 스토어 IAP 4버전은 사용자의 단말기에 최신 버전의 ONE 스토어 앱과 서비스모듈 (ONE store service)이 설치되어 있어야 정상적으로 동작한다. 
 
-ONE스토어 앱을 실행하면 자동으로 서비스 모듈을 다운로드한다. 
+ONE 스토어 앱을 실행하면 자동으로 서비스 모듈을 다운로드한다. 
 
 <br>
 
@@ -129,7 +129,7 @@ App 내에 인앱 상품이 내장되어 있고, 결제가 완료되면 App내�
 
 인앱 상품의 결제 완료 후, App에서 개발사의  App Server로 접속하여 인앱 상품에 대한 사용 권한을 요청하고 허가를 받거나 해당 상품을 다운로드 할 필요성이 있을 때 사용하는 방식이다. 
 
-ONE스토어에서는 App Server에서 사용 권한 확인을 위해 실시간으로 IAP Server에 구매 이력 조회를 할 수 있도록 **TID 구매내역 조회 API** 및 **TxID 전자영수증 검증 API** 를 제공한다. 
+ONE 스토어에서는 App Server에서 사용 권한 확인을 위해 실시간으로 IAP Server에 구매 이력 조회를 할 수 있도록 **TID 구매내역 조회 API** 및 **TxID 전자영수증 검증 API** 를 제공한다. 
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/img_server_model.png  "Server Model.png")
 
@@ -147,7 +147,7 @@ ONE스토어에서는 App Server에서 사용 권한 확인을 위해 실시간�
 
 # 인앱결제 구현 (IAP SDK 적용)
 
-IAP SDK는 애플리케이션에서 ONE스토어 IAP를 사용할 수 있도록 지원하는 개발 도구로서 라이브러리와 샘플앱으로 제공된다.
+IAP SDK는 애플리케이션에서 ONE 스토어 IAP를 사용할 수 있도록 지원하는 개발 도구로서 라이브러리와 샘플앱으로 제공된다.
 
 라이브러리는 아래 두 가지 형태로 제공된다. (현재 aar형태의 제공은 고려 중)
 
@@ -490,7 +490,7 @@ public enum ProcessType {
 예를 들어,
 
 - 퍼미션 요구 화면
-- ONE store service 설치 요구 화면
+- ONE store service(OSS) 설치 요구 화면
 
 위와 같은 상황들이 존재한다. 이런 상황에 대해서 요청을 중지 시키고 에러를 받고 싶다면,  `BACKGROUND_ONLY`로 요청을 하면 된다.
 
@@ -761,7 +761,7 @@ App에 In-App SDK 적용이 완료되었으면 검증을 요청하기 전에 반
 
 > **selfTest 강제 설정** 
 > 
-selfTest 를 하기 어려운 해외개발사 또는 ONE스토어 미지원 단말기를 사용하는 분들은 "IAP Setting App" 을 사용하시면 정상적으로 테스트를 할 수 있습니다. 위의 APP을 다운받고 아래 설명에 따라서 설정을 하기시 바랍니다. 
+selfTest 를 하기 어려운 해외개발사 또는 ONE 스토어 미지원 단말기를 사용하는 분들은 "IAP Setting App" 을 사용하시면 정상적으로 테스트를 할 수 있습니다. 위의 APP을 다운받고 아래 설명에 따라서 설정을 하기시 바랍니다. 
 >
 <a class="c_btn" id="MDMsetting" style="color:#ffebee;"> [IAP설정 앱 다운로드](http://dev.onestore.co.kr/devpoc/reference/attach/iap_mdn_setting.apk/TstoreDevCenter/Tools_IAP)</a>
 >
@@ -820,7 +820,7 @@ Self Test Pop-up 창의 [과금 로그 조회] 탭에서는 이전 단계에서 
 
 # 검증 요청 
 
-IAP 상품은 ONE개발자센터의 App 검증을 통해서 상용 결제 테스트를 완료해야만 배포 및 판매가 가능하다. Self Test가 완료되면, 개발자는 App에 적용된 **개발용 서버 세팅을 상용 서버 세팅으로 변경**하여 빌드한 다음 검증을 요청한다. 
+IAP 상품은 ONE 스토어 개발자센터의 App 검증을 통해서 상용 결제 테스트를 완료해야만 배포 및 판매가 가능하다. Self Test가 완료되면, 개발자는 App에 적용된 **개발용 서버 세팅을 상용 서버 세팅으로 변경**하여 빌드한 다음 검증을 요청한다. 
 
 > 인앱 상품의 테스트 결과가 `Y`가 아닌 상품이  하나라도 있으면 검증 요청 버튼이 활성화 되지 않는다. 
 > > 보다 상세한 내용은 [상품 등록 가이드]() 를 참고
@@ -840,9 +840,9 @@ mPlugin = IapPlugin.getPlugin(activity, IapPlugin.RELEASE_MODE);
 
 이용자가 구매한 인앱상품에 대해서 아이템 미지급 등의 이유로 구매취소를 요청할 경우, 취소 절차는 다음과 같다.
 
-1. 이용자가 개발사 또는 ONE스토어 고객센터에 구매취소 요청
+1. 이용자가 개발사 또는 ONE 스토어 고객센터에 구매취소 요청
 1. 개발사가 개발자센터에서 결제이력 확인 후 구매취소 요청
-1. ONE스토어 담당부서에서 확인 후 구매취소 처리 
+1. ONE 스토어 담당부서에서 확인 후 구매취소 처리 
 
 
 > 고객의 구매이력을 확일할 수 있는 방법은 아래와 같다.  
