@@ -1,5 +1,5 @@
 # Server API 
-ONE스토어 IAP는 SDK를 통해서 사용자가 정당하게 해당 Item을 구매했는지 여부를 조회할 수 있는 2가지 API를 제공한다.
+ONE 스토어 IAP는 SDK를 통해서 사용자가 정당하게 해당 Item을 구매했는지 여부를 조회할 수 있는 2가지 API를 제공한다.
 
 
 **TID 구매이력 조회 API**
@@ -8,7 +8,7 @@ ONE스토어 IAP는 SDK를 통해서 사용자가 정당하게 해당 Item을 �
 
 **전자영수증 검증 API**
 
-구매 완료 시점에 ONE스토어가 발급한 `TxID`와 `receipt` 을 활용해서 검증 Server를 통해 실제 IAP Server에서 발급된 것인지를 검증하고 동시에 구매 이력이 존재하는지 확인 가능하다.
+구매 완료 시점에 ONE 스토어가 발급한 `TxID`와 `receipt` 을 활용해서 검증 Server를 통해 실제 IAP Server에서 발급된 것인지를 검증하고 동시에 구매 이력이 존재하는지 확인 가능하다.
 
 <br>
 
