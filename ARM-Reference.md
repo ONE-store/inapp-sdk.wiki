@@ -15,14 +15,14 @@
 2세대 ARM 이 적용된 APK(SS-APK)가 실행되면 해당 단말에 설치되어 있는 ARM Client Service 모듈과 연동을 통해서 사용자의 Application 실행 권한 여부를 체크하고, 적합한 권한을 보유한 경우 해당 Application의 실행을 허가하고 실행 가능하도록 암호화된 코드의 복호화를 수행한다. 
 Device에서 2세대 ARM 처리를 위한 구성요소는 크게 다음과 같다.
 
-* ONE스토어 개발자센터 ARM Client Loader
+* ONE 스토어 개발자센터 ARM Client Loader
     * Application 내 ARM 적용 시 추가되는 ARM Module
     * ARM Service 와 연동하여 권한 체크 및 실행 여부에 따른 처리를 수행.
-* ONE스토어 개발자센터 ARM Service v3.0
+* ONE 스토어 개발자센터 ARM Service v3.0
     *  권한에 따른 실행 제어를 관리하는 Android Service 형태의 Contents Provider
     *  2세대 ARM 이 적용된 Application 실행 시 Application 내 적용된 Client Loader 와 연동하여 권한 체크 및 실행 여부 판별.
 
-![ONE스토어 2세대 ARM 동작 방식 ](https://github.com/ONE-store/inapp-sdk/wiki/images/ARM01.png)
+![ONE 스토어 2세대 ARM 동작 방식 ](https://github.com/ONE-store/inapp-sdk/wiki/images/ARM01.png)
 
 <br>
 
@@ -45,7 +45,7 @@ Device에서 2세대 ARM 처리를 위한 구성요소는 크게 다음과 같�
 
 ## ARM 요구 권장사항 및 제한사항 
 
-1. Application 내 암호화/복호화 기반의 보안 솔루션 적용 시 ONE스토어 개발자센터 2세대 ARM 이 호환되지 않을 수 있다. (ex. HoseDex2Jar)
+1. Application 내 암호화/복호화 기반의 보안 솔루션 적용 시 ONE 스토어 개발자센터 2세대 ARM 이 호환되지 않을 수 있다. (ex. HoseDex2Jar)
 1. 개발자가 Signing 을 직접 수행하는 경우, SS-APK 를 등록하는 과정에서 signing & zipalign 외 추가적인 APK 변경은 권장하지 않는다.
 1. ARM 적용 시 APK 내부 암호화 적용으로 인하여 APK 파일 정보변경이 발생하므로 상품 내 위/변조 방지를 위한 APK 물리적인 파일 정보를 확인하는 기능이 적용된 경우 오동작 할 수 있다. (파일 사이즈, CRC, Code-Signing 체크 등)
 1. Code-Signing 을 체크하는 로직이 Shared-Library(SO) 에 구현된 경우 아래와 같은 방식으로 적용 가능
@@ -55,4 +55,4 @@ Device에서 2세대 ARM 처리를 위한 구성요소는 크게 다음과 같�
  *  Code-Signing 체크 로직을 수정하여 SO 재빌드
  *  SS-APK 내에 있던 SO 파일을 재빌드된 SO 파일로 교체
  *  수정한 SS-APK 를 다시 Code-Signing, Zip-Align
- *  최종 작업이 완료된 SS-APK 를 ONE스토어 개발자센터에 상품 등록
+ *  최종 작업이 완료된 SS-APK 를 ONE 스토어 개발자센터에 상품 등록
