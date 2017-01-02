@@ -2,7 +2,7 @@
 
 |필수 용어|설명|
 |-----|-----|
-|AID|Application ID의 줄임말로, 통합 개발자센터에 Application을 등록하면 그 Application에 발급되는 고유한 ID 값이다.|
+|AID|Application ID의 줄임말로, ONE 스토어 개발자센터에 Application을 등록하면 그 Application에 발급되는 고유한 ID 값이다.|
 |PID|Product ID의 줄임말로, 등록한 Application에서 판매할 In-App상품을 추가하면 발급되는 고유한 In-App상품 ID 값이다.|
 |MDN|Mobile Device Number의 줄임말로, 휴대전화 번호를 의미한다.|
 |TID|TID 는 IAP API 를 이용해 생성하지 않고 App 내에서 자체적으로 생성 해야 하며 TID 조회 API 를 사용할 경우, Uniqueness 를 보장해야 한다.|
