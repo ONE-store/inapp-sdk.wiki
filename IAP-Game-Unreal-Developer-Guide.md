@@ -1,14 +1,14 @@
-Unreal 개발 환경에서 원스토어 인앱결제를 쉽게 적용하기 위해 OnestoreIapHelper 클래스(이하 OIAPhelper)를 제공한다.
+해당 내용은 Unreal을 사용하는 안드로이드 앱에서 IAP SDK 적용을 돕기 위한 설명서이다. 이를 위해 OnestoreIapHelper 클래스(이하 OIAPhelper)를 제공한다.
 <br>
 
 ###1. OIAPhelper 소개
 ----
-OIAPhelper는 IAP SDK 내 결제 관련 메서드를 호출하고, 응답 결과를 엔진쪽에 보내는 역할을 하는 **샘플 가이드 코드**이다. 응답 결과는 OIAPhelper내에 정의된 native 메서드를 통해 엔진으로 전달되기 때문에, **OIAPhelper 내에 정의된 native 메서드들은 엔진 단에서 필수로 구현을 해야 한다.**
+OIAPhelper는 IAP SDK 내 결제 관련 메서드를 호출하고, 응답 결과를 native 레벨로 보내는 역할을 하는 **샘플 가이드 코드**이다. OIAPhelper내에 정의된 native 메서드를 통해 응답 결과가 전달되기 때문에, **OIAPhelper 내에 정의된 native 메서드들은 엔진(혹은 그 외 native 레벨)단에 반드시 구현 해야 한다.**
 <br>
 
 |Folder|File Name|Description|
 |----|----|----|
-|UE4/src|OnestoreIapHelper.java|IAP SDK 결제 API와 연동하기 위한 샘플 가이드 코드 <br><br>호출 결과는 native 메서드를 통해 엔진으로 전달<br><br>|
+|UE4/src|OnestoreIapHelper.java|IAP SDK 결제 API와 연동하기 위한 샘플 가이드 코드 <br><br>호출 결과는 native 메서드를 통해 전달<br><br>|
 
 
 <br>
@@ -401,7 +401,7 @@ public native void nativeOnCommandError(String reqId, String errCode, String err
 <br>
 ####전자영수증검증 처리
 ---
-결제 결과 영수증에 대한 검증 기능을 한다. 별도의 개발서버가 없을 경우에만 사용하길 권장한다. 가급적 개발서버에서 Server API를 통해 호출하는 것을 추천한다. 
+결제 결과 영수증에 대한 검증 기능을 한다. 별도의 개발서버가 없을 경우에만 사용하길 권장한다. 가급적 개발서버에서 Server API를 통해 호출하는 것을 권장한다. 
 (https://github.com/ONE-store/inapp-sdk/wiki/IAP-Reference-Server-API)
 ```{java}
 public void AndroidThunkJava_OnestoreIapReceiptVerify(final String appId, final String txId, final String receiptSignData)

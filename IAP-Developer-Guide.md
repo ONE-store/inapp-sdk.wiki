@@ -6,7 +6,7 @@ ONE 스토어에서 제공하는 `라이브러리 / 소스코드 / 테스트 APK
 
 > * [다운로드 페이지](./IAP-Download)
 
-가이드문서는 웹에서 확인 가능하며, 별도의 파일 배포는 하지 않는다.
+가이드 문서는 웹에서 확인 가능하며, 별도의 파일 배포는 하지 않는다.
 
 샘플코드는 GitHub에 공유 되며, 별도의 배포는 하지 않는다.
 > * [샘플코드 페이지](https://github.com/ONE-store/inapp-sdk)
@@ -15,7 +15,7 @@ ONE 스토어에서 제공하는 `라이브러리 / 소스코드 / 테스트 APK
 프로젝트의 구분은 branch로 하며, 아래와 같이 구분한다.
 > * [master](https://github.com/ONE-store/inapp-sdk/tree/master) : 기본 설명
 > * [iap_sample_dev](https://github.com/ONE-store/inapp-sdk/tree/iap_sample_dev) : IAP를 적용하여 구현한 어플리케이션 프로젝트
-> * [unity_adaptor](https://github.com/ONE-store/inapp-sdk/tree/unity_adaptor) : Unity에 IAP를 적용하기 위한 라이브러리의 프로젝트
+> * [unity_adaptor](https://github.com/ONE-store/inapp-sdk/tree/unity_adaptor) : Unity 환경에서 IAP 적용을 위한 샘플 라이브러리의 프로젝트
 > * [unity_sample](https://github.com/ONE-store/inapp-sdk/tree/unity_sample) : unity_adaptor를 적용하여 구현한 Unity 어플리케이션 프로젝트
 
 IAP 라이브러리는 서비스 정책의 변경, 기능의 추가 또는 버그 패치를 목적으로 비 정기적으로 업데이트될 수 있다. IAP 라이브러리가 업데이트되면 ONE 스토어 개발자센터에 공지사항으로 안내 되고, ONE 스토어 개발자센터에 등록한 개발자들에게 e-mail 을 통해 공지한다.
@@ -147,7 +147,7 @@ ONE 스토어에서는 App Server에서 사용 권한 확인을 위해 실시간
 
 # 인앱결제 구현 (IAP SDK 적용)
 
-IAP SDK는 애플리케이션에서 ONE 스토어 IAP를 사용할 수 있도록 지원하는 개발 도구로서 라이브러리와 샘플앱으로 제공된다.
+IAP SDK는 애플리케이션에서 ONE 스토어 결제 기능을 지원하기 위한 개발 도구이다.
 
 라이브러리는 아래 두 가지 형태로 제공된다. (현재 aar형태의 제공은 고려 중)
 
@@ -167,7 +167,7 @@ iap_plugin 폴더
 <br>
 
 ## <span id="lib_setting">라이브러리(Library) 설정</span>
-IAP SDK에 포함되어 있는 라이브러리를 App 적절히 위치시킨다.
+IAP SDK에 포함되어 있는 라이브러리를 아래와 같이 적절히 위치시킨다.
 
 > ex: [Project폴더]/app/libs/
 
@@ -222,15 +222,13 @@ App은 반드시 나열된 meta-data를 모두 설정 해야 한다.
 
 ### orientation 변경 고려하기
 
-결제 또는 쿼리(UI 노출 되는 경우)에, portrait인 Activity가 노출된다.
+결제 또는 쿼리(UI 노출 되는 경우) 요청 시점에는 portrait 속성을 지닌 결제 Activity가 보여진다.
 
-이로인해, 요청을 실행하는 Activity의 시스템환경 변화가 발생한고, 특별한 설정이 없다면 생명주기함수(ex: onDestroy)가 호출될 수 있다.
+결제를 요청하는 Activity가 landscape 속성이였다면, 시스템 환경 변화 이벤트가 발생하게 될 것이고 특별한 설정이 없다면 생명주기함수(ex: onDestroy)가 호출될 수 있다.
 
-이로인해, IapPlugin과 콜백인스턴스가 재생성되어, 응답(콜백)이 정상적으로 수신되지 않는 문제가 발생 할 수 있다.
+만약, Activity 에서 IapPlugin 인스턴스와 콜백 인스턴스가 재생성되어, 응답(콜백)이 정상적으로 수신되지 않는 문제가 발생할 수 있다.
 
-> 간단 하게는 IapPlugin을 사용하는 Activity에, 
-> 
-> 아래와 같이 `configChanges`값을 설정하여 문제를 해결 할 수 있다.
+> 간단하게는 IapPlugin을 사용하는 Activity에 아래와 같이 `configChanges`값을 설정하여 문제를 해결 할 수 있다.
 
 ```{xml}
 <activity 
@@ -260,9 +258,9 @@ com.skplanet.dodo 패키지만을 이용하여, 모든 구현이 가능하다.
 
 ## 클래스 설명
 
-IAP SDK는 IapPlugin 객체에 요청을 하고, 리스너를 통해서 결과를 전달 받는 비동기 방식을 사용하고 있다.
+IAP SDK는 IapPlugin 인스턴스에 요청을 하고, 리스너를 통해서 결과를 전달 받는 비동기 방식을 사용하고 있다.
 
-IapPlugin 객체를 얻은 후, 인앱 상품 구매 요청 호출/응답 결과에 따라 적합한 처리는 개발자가 App 내부에 정의하여 구현해야 한다. 
+인앱 상품 구매 요청 호출/응답 결과에 따른 적합한 처리는 개발자가 정의하여 구현해야 한다. 
 
 <br>
 
@@ -293,7 +291,7 @@ mPlugin = IapPlugin.getPlugin(activity, IapPlugin.RELEASE_MODE);
 ```{java}
 
 /**
- * 결제 요청 (추천)
+ * 결제 요청 (권장)
  */
 String sendPaymentRequest(IapPlugin.RequestCallback requestCallback, PaymentParams params)
 
@@ -358,7 +356,7 @@ void exit()
 
 <br>
 
-### IapPlugin.RequestCallback 인터페이스 설명
+### IapPlugin.RequestCallback 인터페이스
 
 ```{java}
 
@@ -373,15 +371,16 @@ public interface RequestCallback {
 
 <br>
 
-### IapPlugin.AbsRequestCallback 추상클래스 설명
+### IapPlugin.AbsRequestCallback 추상클래스
 
-`IapPlugin.RequestCallback` 인터페이스를 구현하고 있으며, 요청 결과를 받기 위한 추상 클래스이다.
+`IapPlugin.RequestCallback` 인터페이스를 구현하고 있으며, 요청에 대한 결과를 받기 위한 추상 클래스이다.
 
 인터페이스를 직접 구현하는 경우에, json결과를 String 전문으로 획득하게 되고 개별적으로 파싱을 구현해야 한다.
 
-하지만, `IapPlugin.AbsRequestCallback 추상클래스`를 아래와 같이 구현하고, 객체를 생성하여 요청(쿼리, 결제) 시에 매개변수로 넘기면 파싱된 결과를 데이터클래스 형태로 받을 수 있다. 
+하지만, `IapPlugin.AbsRequestCallback 추상클래스`를 아래와 같이 구현하여 요청(쿼리, 결제) 시 매개변수로 전달하게 되면, 요청에 대한 결과를 데이터 클래스 형태로 받을 수 있다. 
 
-> 리스너는 WeakReference로 관리 되므로 메서드 내에서, 익명 클래스로 생성하여 넘기면 안된다.
+> 리스너는 WeakReference로 관리 되므로 메서드 내에서, 익명 클래스로 생성하여 넘기면 안된다. 
+> (SDK v16.03.00 부터는 StrongReference로 변경되었기 때문에 해당 사항 없음)
 
 ```{java}
 
@@ -409,7 +408,7 @@ RequestCallback 인터페이스의 `onError()` 메서드로 에러 코드와 에
 
 <br>
 
-### Response 클래스 설명
+### Response 클래스
 
 응답 클래스 (결과를 객체 형태로 가지고 있음)이다. `IapPlugin.AbsRequestCallback`의 onResponse 호출(콜백) 시에 매개변수로 전달 된다.
 
@@ -490,7 +489,7 @@ public enum ProcessType {
 예를 들어,
 
 - 퍼미션 요구 화면
-- ONE store service(OSS) 설치 요구 화면
+- ONE Store Service(OSS) 설치 요구 화면
 
 위와 같은 상황들이 존재한다. 이런 상황에 대해서 요청을 중지 시키고 에러를 받고 싶다면,  `BACKGROUND_ONLY`로 요청을 하면 된다.
 
@@ -737,12 +736,12 @@ public void onResponse(final VerifyReceipt verifyReceipt) {
 
 # 인앱결제 테스트
 
-App에 In-App SDK 적용이 완료되었으면 검증을 요청하기 전에 반드시 Self Test 과정을 거쳐야한다.
-정상적인 테스트 결과로 생성된 과금 로그와 구매 내역이 있어야 개발자센터에서의 검수 절차를 거쳐 상품 판매를 개시할 수 있다.
+앱에 IAP SDK 적용이 완료 되었으면 검증을 요청하기 전에 반드시 Self Test 과정을 거쳐야한다.
+정상적인 테스트 결과로 생성된 과금 로그와 구매 내역이 있어야만, (개발자센터) 검수 절차를 거쳐 상품 판매를 개시할 수 있다.
 
->상용에서버에 대한 추가적인 테스트는 여러가지 제약 사항이 존재한다.
+>상용 서버에 대한 추가적인 테스트는 여러가지 제약 사항이 존재한다.
 >
->따라서, 검수요청은 테스트(Self Test)를 완료 한 후, 상용서버세팅으로 전환만 하여 진행하여도 된다.
+>따라서, 검수요청은 테스트(Self Test)를 완료 한 후, 상용서버세팅으로 전환만 하여 진행해도 된다.
 
 
 ## Test 단말 등록
@@ -759,7 +758,7 @@ App에 In-App SDK 적용이 완료되었으면 검증을 요청하기 전에 반
 (https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest_device_2.png "Setup information for In-app self-test.png")
 
 
-> **selfTest 강제 설정** 
+> **Self Test 강제 설정** 
 > 
 selfTest 를 하기 어려운 해외개발사 또는 ONE 스토어 미지원 단말기를 사용하는 분들은 "IAP Setting App" 을 사용하시면 정상적으로 테스트를 할 수 있습니다. 위의 APP을 다운받고 아래 설명에 따라서 설정을 하기시 바랍니다. 
 >
@@ -787,7 +786,7 @@ Self Test Pop-Up 창의 [상품별 설정] 탭에서는 테스트하고자 하�
 
 ## 테스트 진행
 
-개발 완료한 App을 실행한 뒤 결과설정을 완료한 In-App상품을 구매하여 테스트한다.  결제가 성공하면 해당 In-App상품의 테스트 결과가 아래와 같이 Y로 변경된다.
+개발 완료한 앱을 실행한 뒤 결과 설정을 완료한 인앱 상품을 구매하여 테스트한다.  결제가 성공하면 해당 인앱 상품의 테스트 결과가 아래와 같이 Y로 변경된다.
 
 ![enter image description here]
 (https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest.png "In-app self-test result.png")
@@ -812,15 +811,15 @@ Self Test Pop-up 창의 [과금 로그 조회] 탭에서는 이전 단계에서 
 
 * __등록중__ : 테스트 불가, 인앱SDK와 연동 과정에서, -1001에러가 발생 (참고 : [레퍼런스(Result-Code)](./IAP-Reference-Result-Code))
 * __검증중__
-	* 신규검증의 경우 : 테스트 불가 (판매중인 상품이 없는 상태)
-	* 업데이트의 검증의 경우 : _판매중인 상품_ 에 대해서만 테스트 가능
+	* 신규 검증의 경우 : 테스트 불가 (판매중인 상품이 없는 상태)
+	* 앱 업데이트 검증의 경우 : _판매중인 상품_ 에 대해서만 테스트 가능
 * __판매중__ : 테스트 가능
 
 <br>
 
 # 검증 요청 
 
-IAP 상품은 ONE 스토어 개발자센터의 App 검증을 통해서 상용 결제 테스트를 완료해야만 배포 및 판매가 가능하다. Self Test가 완료되면, 개발자는 App에 적용된 **개발용 서버 세팅을 상용 서버 세팅으로 변경**하여 빌드한 다음 검증을 요청한다. 
+IAP 상품은 ONE 스토어 개발자센터의 App 검증을 통해서 상용 결제 테스트를 완료해야만 배포 및 판매가 가능하다. Self Test가 완료되면, 개발자는 앱에 적용된 **개발용 서버 세팅을 상용 서버 세팅으로 변경**하여 빌드한 다음 검증을 요청한다. 
 
 > 인앱 상품의 테스트 결과가 `Y`가 아닌 상품이  하나라도 있으면 검증 요청 버튼이 활성화 되지 않는다. 
 > > 보다 상세한 내용은 [상품 등록 가이드]() 를 참고
