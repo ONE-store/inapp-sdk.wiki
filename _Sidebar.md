@@ -29,5 +29,5 @@
 * 고객 관리하기
   * [개발자 가이드](./CS-Developer-Guide)
   * [레퍼런스](./CS-Reference)
-* 약관&q법률 및 지적재산권센터
+* 약관&법률 및 지적재산권센터
   * [개발자 가이드](./Legal-Developer-Guide)
