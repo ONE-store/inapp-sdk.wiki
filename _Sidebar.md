@@ -31,3 +31,4 @@
   * [레퍼런스](./CS-Reference)
 * 약관&법률 및 지적재산권센터
   * [개발자 가이드](./Legal-Developer-Guide)
+  * [개발자센터 이용약과](./Legal-Developer-Reference)
