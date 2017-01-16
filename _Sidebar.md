@@ -31,7 +31,7 @@
   * [레퍼런스](./CS-Reference)
 * 약관&법률 및 지적재산권센터
   * [개발자 가이드](./Legal-Developer-Guide)
-  * [소프트웨어 판매약관](./Legal-Developer-Reference)
+  * [소프트웨어 판매약관](./Terms-of-Service-for-the-Sale-of-Software)
   * [개발자센터 이용약관](./Legal-Developer-Reference)
   * [개인정보 처리방침](./Legal-Developer-Reference)
   * [개인정보 수집 및 이용안내](./Legal-Developer-Reference)
