@@ -1,18 +1,9 @@
-{{html clean="false"}}
-<!-- h1~h5 자동넘버링 방지 -->
-<style type="text/css">
-div.reference h1:before, div.reference h2:before, div.reference h3:before, div.reference h4:before, div.reference h5:before { content: "" }
-</style>
-{{/html}}
+# __개인정보 수집/이용 목적 및 수집항목__
 
-㈜원스토어, ㈜케이티, ㈜엘지유플러스 주식회사 귀중
-
-= 개인정보 수집/이용 목적 및 수집항목 =
-
-1) 개인회원
-
-|=구분 |=목적 |=항목
-|(% rowspan="5" %)필수|-회원가입, 이용자 식별 및 본인여부 확인￼￼|성명, ID, PASSWORD, 생년월일, 보안질문답변, 전화번호, 이동전화번호, 국가, 주소, 본인인증 정보*
+## 개인회원
+|구분 |목적 |항목 |
+|:-----:|-----|-----|
+|필수|회원가입, 이용자 식별 및 본인여부 확인￼￼|성명, ID, PASSWORD, 생년월일, 보안질문답변, 전화번호, 이동전화번호, 국가, 주소, 본인인증 정보*
 |-계약 이행을 위한 연락
 -민원 등 고객 고충 처리| E-mail, 전화번호, 이동전화번호
 |-통신사실확인 등 운영업무| IP address, 방문 일시
