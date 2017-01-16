@@ -2,7 +2,7 @@
 * 통신판매중개업자인 ONE 스토어와, ONE 스토어를 통해 사용자들에게 상품을 판매하는 판매자로서의 개발자회원 사이의 의무와 권리에 관한 약관입니다.
 * 전문은 소프트웨어 판매약관에서 보실 수 있습니다.
 
-# ONE 스토어 개발자센터 이용약관 (전문보기)
+# ONE 스토어 개발자센터 이용약관 [(전문보기)](https://github.com/ONE-store/inapp-sdk/wiki/Term-of-Services-for-ONE-store-Developer-Center)
 * 사이트로서의 ONE 스토어 개발자센터와 (http://dev.onestore.co.kr) 그 사이트에 가입하는 회원 사이의 의무와 권리에 관한 약관입니다.
 * 전문은 ONE 스토어 개발자센터 이용약관에서 보실 수 있습니다.
 
