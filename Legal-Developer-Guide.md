@@ -1,4 +1,4 @@
-# 소프트웨어 판매약관 [(전문보기)](https://github.com/ONE-store/inapp-sdk/wiki/Legal-Developer-Reference)
+# 소프트웨어 판매약관 [(전문보기)](https://github.com/ONE-store/inapp-sdk/wiki/Terms-of-Service-for-the-Sale-of-Software)
 * 통신판매중개업자인 ONE 스토어와, ONE 스토어를 통해 사용자들에게 상품을 판매하는 판매자로서의 개발자회원 사이의 의무와 권리에 관한 약관입니다.
 * 전문은 소프트웨어 판매약관에서 보실 수 있습니다.
 
