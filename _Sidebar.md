@@ -34,5 +34,5 @@
   * [소프트웨어 판매약관](./Terms-of-Service-for-the-Sale-of-Software)
   * [개발자센터 이용약관](./Term-of-Services-for-ONE-store-Developer-Center)
   * [개인정보 처리방침](./Privacy-Policy)
-  * [개인정보 수집 및 이용안내](./Legal-Developer-Reference)
+  * [개인정보 수집 및 이용안내](./Personal-Information-Collection-and-Usage-Agreement)
   * [지적재산권보호센터](./Legal-Developer-Reference)
