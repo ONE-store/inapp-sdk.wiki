@@ -35,7 +35,7 @@
   * [개발자센터 이용약관](./Term-of-Services-for-ONE-store-Developer-Center)
   * [개인정보 처리방침](./Privacy-Policy)
   * [개인정보 수집 및 이용안내](./Personal-Information-Collection-and-Usage-Agreement)
-  * [지적재산권보호센터](./Legal-Developer-Reference)
+  * [지적재산권보호센터](./Intellectual-Property-Rights-Protection-Center)
 * 약관&법률(작가)
  * [OOOOO 약관](./Legal-Developer-Reference)
  * [OOOOO 이용약관](./Legal-Developer-Reference)
