@@ -38,4 +38,4 @@
   * [지적재산권보호센터](./Intellectual-Property-Rights-Protection-Center)
 * 약관&법률(작가)
  * [ONE books 작가서비스 이용약관](./Term-of-Services-for-ONE-books-Writer-Service)
- * [ONE books 유료판매 이용약관](./Legal-Developer-Reference)
+ * [ONE books 콘텐츠 판매약관](./Terms-of-Service-for-the-Sale-of-ONE-books-Contents)
