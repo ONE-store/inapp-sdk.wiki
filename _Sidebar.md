@@ -37,5 +37,5 @@
   * [개인정보 수집 및 이용안내](./Personal-Information-Collection-and-Usage-Agreement)
   * [지적재산권보호센터](./Legal-Developer-Reference)
 * 약관&법률(작가)
- * [소프트웨어 판매약관](./Legal-Developer-Reference)
- * [개발자센터 이용약관](./Legal-Developer-Reference)
+ * [OOOOO 약관](./Legal-Developer-Reference)
+ * [OOOOO 이용약관](./Legal-Developer-Reference)
