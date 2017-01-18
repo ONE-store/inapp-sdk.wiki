@@ -37,5 +37,5 @@
   * [개인정보 수집 및 이용안내](./Personal-Information-Collection-and-Usage-Agreement)
   * [지적재산권보호센터](./Intellectual-Property-Rights-Protection-Center)
 * 약관&법률(작가)
- * [OOOOO 약관](./Legal-Developer-Reference)
- * [OOOOO 이용약관](./Legal-Developer-Reference)
+ * [ONE books 작가서비스 이용약관](./Legal-Developer-Reference)
+ * [ONE books 유료판매 이용약관](./Legal-Developer-Reference)
