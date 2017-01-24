@@ -148,6 +148,7 @@ IAP SDK(.jar)에서 제공하는 API를 사용하기 위해 OIAPhelper를 엔진
        if (mOnestoreIapHelper == null) {
            Log.debug("[JAVA] - OneStoreIapHelper is invalid");
            return;
+       }
   }       
   ```
 
