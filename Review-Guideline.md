@@ -5,9 +5,9 @@
 
 # System 검증 
 
-## Application은 Private Key로 Signing 되었는가? 
+### Application은 Private Key로 Signing 되었는가? 
 
-## Application 변경 등록(검증요청)시 VersionCode(manifest file)값이 상위 값으로 업데이트 되었는가? 
+### Application 변경 등록(검증요청)시 VersionCode(manifest file)값이 상위 값으로 업데이트 되었는가? 
 
 * VersionCode는 binary 별로 Checking
 * 이전 검증결과가 승인(합격)인 경우, VersionCode 값이 이전 값 보다 상위 값으로 지정되어야 함
