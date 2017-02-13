@@ -92,7 +92,7 @@ ONE 스토어 개발자센터에 로그인 한 후 Apps 메뉴에 들어가서 �
 (https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_product_id.png "How to find the AID and PID.png")
 
 
-## ONE스토어 및 서비스 앱 다운로드
+## ONE 스토어 및 서비스 앱 다운로드
 
 ONE 스토어 IAP 4버전은 사용자의 단말기에 최신 버전의 ONE 스토어 앱과 서비스모듈 (ONE store service)이 설치되어 있어야 정상적으로 동작한다. 
 
