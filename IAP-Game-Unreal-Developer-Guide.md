@@ -18,13 +18,13 @@ OIAPhelper는 IAP SDK 내 결제 관련 메서드를 호출하고, 응답 결과
 
 IAP SDK(.jar)에서 제공하는 API를 사용하기 위해 OIAPhelper를 엔진과 연동시켜야 한다. 
 
-1. 최신 IAP SDK(.jar)를 작업 프로젝트 libs 폴더에 복사
+1) 최신 IAP SDK(.jar)를 작업 프로젝트 libs 폴더에 복사
 
-2. OnestoreIapHelper.java 파일을 아래 엔진 폴더에 복사 (GameActivity.java가 존재하는 폴더)
+2) OnestoreIapHelper.java 파일을 아래 엔진 폴더에 복사 (GameActivity.java가 존재하는 폴더)
 
    > \Engine\Build\Android\Java\src\com\epicgames\ue4\
 
-3. GameActivity.java 수정
+3) GameActivity.java 수정
   
   import 선언
   ```{java}
@@ -154,7 +154,7 @@ IAP SDK(.jar)에서 제공하는 API를 사용하기 위해 OIAPhelper를 엔진
 
 
 
-4. AndroidJNI.h 및  Android.cpp 수정
+4) AndroidJNI.h 및  Android.cpp 수정
    Native 영역에서 Java 영역(GameActivity.java 클래스)에 정의된 메서드에 접근하기 위해 AndroidJNI.h 파일 및 AndroidJNI.cpp 파일을 수정해야 한다. 해당 파일은 아래 경로에 위치한다. (UE4 4.12 기준)
 
    > \Engine\Source\Runtime\Launch\Private\Android\AndroidJNI.cpp
@@ -233,9 +233,9 @@ void FJavaWrapper::FindClassesAndMethods(JNIEnv* Env)
     AndroidThunkJava_OnestoreIapCmdChangeProduct_descentPoints_bg = FindMethod(Env, GameActivityClassID, "AndroidThunkJava_OnestoreIapCmdChangeProduct_descentPoints_bg", "(Ljava/lang/String;Ljava/lang/String;)V",bIsOptional);
 ```
 상기 작업을 통해 Native 영역에서는 JavaWrapper 클래스의 멤버함수인 FindClassesAndMethods 함수를 통해 GameActivity에 작성해놓은 메서드에 접근할 수 있으므로 결제가 필요한 시점에 호출하여 사용하면 된다.<br><br>
-5. native 메서드 구현
+5) native 메서드 구현
    결제 응답에 대한 콜백은 OnestoreIapHelper.java내에 정의된 native 메서드로 전달되기 때문에 native 영역에 해당 메서드들을 구현해야 한다. 보통 결제 응답에 따른 전자영수증 정보의 검증(서버 to 서버)과 이에 따른 아이템 지급등의 로직을 구현하게 된다.<br><br>
-6. 안드로이드 세팅
+6) 안드로이드 세팅
 IAP SDK와 정상적으로 연동하기 위해서는 반드시 안드로이드 Manifest 설정을 해주어야 한다. 언리얼 엔진의 프로젝트 설정 메뉴에서 아래와 같이 설정할 수 있다.
 
 ![enter image description here](https://raw.githubusercontent.com/wiki/ONE-store/inapp-sdk/images/unreal01_setup.png)
