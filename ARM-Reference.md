@@ -1,7 +1,7 @@
 ## 용어정리
 
 |필수 용어|설명|비고|
-|-----|-----|-----|
+|:-----:|-----|-----|
 |P-APK|ARM이 적용되지 않은 일반 APK 파일|Plain APK|
 |S-APK|ARM 암호화를 적용한 APK|Secure-APK|
 |SS-APK|S-APK를 배포가 가능하도록 private key signing 한 APK |Signed Secure-APK|
