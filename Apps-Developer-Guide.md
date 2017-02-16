@@ -94,7 +94,7 @@ ONE 스토어 개발자센터에서는 그 중에서 애플리케이션 상품�
 ### ARM 정보
 
 * ARM (Application DRM) 적용 여부를 선택합니다.
-* 보다 자세한 내용은 [ARM 개발자 가이드](./Tools-Developer-Guide)을 확인해주세요.
+* 보다 자세한 내용은 [ARM 개발자 가이드](./ARM-Developer-Guide)을 확인해주세요.
 
 ### 바이너리 등록
 
