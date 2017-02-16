@@ -46,8 +46,8 @@
 
 은행별로 해외 송금에 필요한 정보를 추가합니다. 
 
-|구분|내용|비고|
-|-----|-----|-----|
+|구분|내용|
+|-----|-----|
 |Swift Code| [ISO 9362 (also known as SWIFT-BIC, BIC code, SWIFT ID or SWIFT code](http://en.wikipedia.org/wiki/ISO_9362)|
 |Sort Code| [SortCode](http://en.wikipedia.org/wiki/Sort_Code)|
 |ABA(Routing) No|[Routing transit number](http://en.wikipedia.org/wiki/Routing_transit_number)|
