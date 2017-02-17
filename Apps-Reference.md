@@ -240,7 +240,7 @@ APK를 업로드 자동으로 Androidmenifest.xml에 등록되는 정보가 노�
 |Private Key 사용 여부   |Signing에 필요한 Private Key를 설정해 주시기 바랍니다.|
 |유효기간 미설정 시(혹은 기준 이하일 경우)    |유효기간을 25년 이상(권장)으로 설정해 주시기 바랍니다.|
 |T money Permission 이 존재하는 경우    |"Androidmanifest.xml에서 “com.tmoney.vending.INBILLING” 퍼미션을 삭제하시기 바랍니다.|
-|인앱 version이 3 이 아닌 경우|Androidmanifest.xml에서 “iap:api_version”의 값을 3이상 으로 설정해주시기 바랍니다.<br />`<meta-data android:name=”iap:api_version” android:value=”3” />`|
+|인앱 version이 4 이 아닌 경우|Androidmanifest.xml에서 “iap:api_version”의 값을 4 이상으로 설정해주시기 바랍니다.<br />`<meta-data android:name=”iap:api_version” android:value=”4” />`|
 |APK 파일명 길이가 100자를 초과하는 경우|파일명이 너무 깁니다. 확장자를 포함하여 100자 이하로 파일명을 변경하신 후 다시 등록해주세요.|
 |기존 APK 파일의 Signing Key가 다른 경우|기존 APK 파일과 Singing Key 가 일치하지 않습니다.|
 |Plug-in 방식 ARM 적용시|‘Plug-in’ 방식의 ARM 지원이 종료되어 apk 파일 등록이 불가능 합니다 ‘시스템 자동 적용’ 방식으로 ARM 적용 후 다시 등록해주시기 바랍니다.|
@@ -248,7 +248,7 @@ APK를 업로드 자동으로 Androidmenifest.xml에 등록되는 정보가 노�
 |구분|내용|비고|
 |-----|-----|-----|
 |T머니 커스텀 퍼미션 사용|인앱 구버전에 적용된 커스텀 퍼미션 삭제 필요 |`<uses-permission android:name=“com.tmoney.vending.INBILLING”/>`<br />`<permission android:name=“com.tmoney.vending.INBILLING”/>`|
-|iap:api_version이 2 이상 사용|구버전 인앱 SDK 업로드 차단 |허용 3 이상|
+|iap:api_version이 2 이상 사용|구버전 인앱 SDK 업로드 차단 |허용 4 이상|
 
 > iap:api_version이 4 이상 사용하면 Wifi 전용 단말 등에서 결제가 가능하며, 3이하 버전을 사용할 경우에는 자동으로 wifi 단말에는 맵핑되지 않습니다.
 
