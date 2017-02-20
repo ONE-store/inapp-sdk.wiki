@@ -162,7 +162,7 @@ iap_plugin 폴더
     L iap_plugin_[version].jar
 ```
 
-> 자세한 설명은 [레퍼런스](./IAP-Reference-SDK)와 [샘플코드](https://github.com/ONE-store/inapp-sdk/tree/iap_sample)를 참조한다.
+> 자세한 설명은 [레퍼런스](./IAP-SDK-Reference))와 [샘플코드](./IAP-Reference-Result-Code)를 참조한다.
 
 <br>
 
