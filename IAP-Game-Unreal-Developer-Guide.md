@@ -13,7 +13,7 @@ OIAPhelper는 IAP SDK 내 결제 관련 메서드를 호출하고, 응답 결과
 
 <br>
 
-###2. OIAPhelper 적용
+### 2. OIAPhelper 적용
 ---
 
 IAP SDK(.jar)에서 제공하는 API를 사용하기 위해 OIAPhelper를 엔진과 연동시켜야 한다. 
@@ -301,8 +301,8 @@ IAP SDK와 정상적으로 연동하기 위해서는 반드시 안드로이드 M
 </manifest>
 ```
 
-###3. 인앱결제 구현
-####초기화
+### 3. 인앱결제 구현
+#### 초기화
 -----
 ```{java}
 // Onestore manager objects
@@ -318,7 +318,7 @@ public void AndroidThunkJava_OnestoreIapSetupService(boolean isDebugMode) {
 }
 ```
 <br>
-####결제(Payment) 처리
+#### 결제(Payment) 처리
 ---
 ```{java}
 public void AndroidThunkJava_OnestoreIapRequestPurchase(final String appId, final String pId, final String pName, final String tId, final String bpInfo)	{
@@ -336,7 +336,7 @@ public native void nativeOnPaymentError(String reqId, String errCode, String err
 ```
 
 <br>
-####쿼리(Query) 처리
+#### 쿼리(Query) 처리
 ---
 ```{java}
 public void AndroidThunkJava_OnestoreIapCmdPurchaseHistory(final String appId, final String pId)
@@ -400,7 +400,7 @@ public native void nativeOnCommandError(String reqId, String errCode, String err
 ```
 
 <br>
-####전자영수증검증 처리
+#### 전자영수증검증 처리
 ---
 결제 결과 영수증에 대한 검증 기능을 한다. 별도의 개발서버가 없을 경우에만 사용하길 권장한다. 가급적 개발서버에서 Server API를 통해 호출하는 것을 권장한다. 
 (https://github.com/ONE-store/inapp-sdk/wiki/IAP-Reference-Server-API)
