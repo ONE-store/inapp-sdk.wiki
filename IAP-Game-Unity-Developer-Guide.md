@@ -9,9 +9,9 @@ Unity 관련 모든 라이브러리와 테스트앱은 소스와 프로젝트도
 
 <br>
 
-#Unity 3D에서 인앱 결제 모델
+# Unity 3D에서 인앱 결제 모델
 
-##IAP SDK와의 관계
+## IAP SDK와의 관계
 인앱결제를 위해 제공하는 라이브러리(iap_plugin)를 그대로 사용한다. 
 이를 Unity3D 레이어에서 사용할 수 있도록, 추가라이브러리(unity_adaptor)를 만들었으며, 이는 스크립트파일(IapSample.cs)에서 직접 사용한다.
 
@@ -19,7 +19,7 @@ Unity 관련 모든 라이브러리와 테스트앱은 소스와 프로젝트도
 
 <br>
 
-##라이브러리 설명
+## 라이브러리 설명
 |제공파일|설명|비고|
 |-----|-----|-----|
 |libs/iap_plugin_[버전]_[빌드날짜].jar|IAP 라이브러리||
@@ -32,19 +32,19 @@ Unity 관련 모든 라이브러리와 테스트앱은 소스와 프로젝트도
 
 <br>
 
-#인앱결제 구현
+# 인앱결제 구현
 
 아래의 설명은 _unity_sample_프로젝트와  _IapSample.cs_를 바탕으로 한다.
 
 
-##Unity3D프로젝트에 라이브러리 추가
+## Unity3D프로젝트에 라이브러리 추가
 
 >AndroidManifest.xml과 라이브러리를 /Assets/Plugins/Android 에 위치시킨다
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/unity02.png)
 
 
-##초기화 
+## 초기화 
 
 ```{c#}
 	//-----------------
@@ -66,7 +66,7 @@ Unity 관련 모든 라이브러리와 테스트앱은 소스와 프로젝트도
 	}
 ```
 
-##쿼리(Command)처리
+## 쿼리(Command)처리
 
 >_iapRequestAdapter_를 이용하여 요청을 하며, 콜백은 공통으로 받는다.
 
@@ -178,7 +178,7 @@ Unity 관련 모든 라이브러리와 테스트앱은 소스와 프로젝트도
 ```
 
 
-##결제(Payment)처리
+## 결제(Payment)처리
 
 ```{c#}
 	//------------------------------------------------
@@ -225,7 +225,7 @@ Unity 관련 모든 라이브러리와 테스트앱은 소스와 프로젝트도
 	}
 ```
 
-##전자영수증검증 처리
+## 전자영수증검증 처리
 
 ```{c#}
 	//------------------------------------------------
@@ -269,14 +269,14 @@ Unity 관련 모든 라이브러리와 테스트앱은 소스와 프로젝트도
 ```
 
 
-##종료처리
+## 종료처리
 
 ```{c#}
 iapRequestAdapter.Call ("exit");
 ```
 
 
-##전달되는 결과의 파싱
+## 전달되는 결과의 파싱
 
 Unity레이어로 전달되는 모든 결과는 json 형태의 string으로 전달 된다.
 
@@ -290,7 +290,7 @@ Unity레이어로 전달되는 모든 결과는 json 형태의 string으로 전�
 >
 >이하 버전의 경우, 기존에 사용하던 Json Parser 를 이용하여 파싱 할 수 있도록 한다.
 
-###Response 예시 (결제)
+### Response 예시 (결제)
 
 성공 결과의 경우, 인앱SDK로부터 전달되는 결과와 동일하며, [요청 및 응답 예시](./IAP-Sample-Specification)을 통해 확인 가능하다.
 
@@ -310,7 +310,7 @@ Unity레이어로 전달되는 모든 결과는 json 형태의 string으로 전�
 }
 ```
 
-###Error 예시 (결제)
+### Error 예시 (결제)
 
 에러의 경우, 아래의 값을 키로 사용하며, 선택적으로 전달한다.
 
@@ -332,14 +332,14 @@ Unity레이어로 전달되는 모든 결과는 json 형태의 string으로 전�
 
 <br>
 
-#수정이 필요한 경우
+# 수정이 필요한 경우
 
 >개발사의 환경에 따라, _unity_adaptor_ 라이브러리를 수정해야 할 필요가 있다.
 >
 >이 경우, [프로젝트](https://github.com/ONE-store/inapp-sdk/tree/unity_adaptor)를 수정하여, _unity_adaptor_ 라이브러리를 만들 수 있다.
 >
 
-##프로젝트 구성
+## 프로젝트 구성
 
 ```{java}
 ├── build.gradle
@@ -375,13 +375,13 @@ Unity레이어로 전달되는 모든 결과는 json 형태의 string으로 전�
 ```
 
 
-##주요파일 설명
+## 주요파일 설명
 |파일|설명|비고|
 |-----|-----|-----|
 |RequestCallbackAdapter.java|Unity레이어로 부터 요청을 받고, 콜백 메서드 정의한다.||
 
 
-##라이브러리 빌드 방법
+## 라이브러리 빌드 방법
 >프로젝트에서 아래 명령어를 통해, gradle 빌드를 수행한다.
 >
 >./gradlew buildUnityAdaptorJar
