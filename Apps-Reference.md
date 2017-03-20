@@ -322,24 +322,24 @@ APK를 업로드 자동으로 Androidmenifest.xml에 등록되는 정보가 노�
 |1depth|2depth|M/O|type|File Format|비고|타 스토어 상품정보 Import 시|
 |:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|-----|
 |기본정보|제목|M|Input Box | - |최대 50자|각 필드별 최대 허용 문자까지만 가져옴|
-||한줄 설명|M|Input Box| - |최대 100자|각 필드별 최대 허용 문자까지만 가져옴|
-||상품설명|M|Text Box| - |최대 1,300자|각 필드별 최대 허용 문자까지만 가져옴|
-||상품설명 이미지|M|File upload|JPG, PNG|해상도 : 1024 x 500 px<br />* 타 마켓의 그래픽 이미지와 동일한 사이즈/포맷|해당사항 없음|
-||Youtube|O|Input Box| URL|||해당사항 없음|
+| |한줄 설명|M|Input Box| - |최대 100자|각 필드별 최대 허용 문자까지만 가져옴|
+| |상품설명|M|Text Box| - |최대 1,300자|각 필드별 최대 허용 문자까지만 가져옴|
+| |상품설명 이미지|M|File upload|JPG, PNG|해상도 : 1024 x 500 px<br />* 타 마켓의 그래픽 이미지와 동일한 사이즈/포맷|해당사항 없음|
+| |Youtube|O|Input Box| URL|||해당사항 없음|
 |상품 이미지|대표 아이콘|M|File upload|JPG, PNG, GIF|해상도 : 512 x 512 px|최대 해상도 초과 시 이미지 자동리사이징|
-||스크린 샷|M|File upload|JPG, PNG, GIF|최소 2개 이상, 최대 8개 등록 필수<br />해상도 : 1300 x 1300 px 이하 용량 1MB 이하|최대 해상도 초과 시 이미지 자동리사이징<br />기타 포맷일 경우 JPG로 포맷변환|
+| |스크린 샷|M|File upload|JPG, PNG, GIF|최소 2개 이상, 최대 8개 등록 필수<br />해상도 : 1300 x 1300 px 이하 용량 1MB 이하|최대 해상도 초과 시 이미지 자동리사이징<br />기타 포맷일 경우 JPG로 포맷변환|
 |카테고리|Step01. 상품유형|M|Select Box| - | - |해당사항 없음|
-||Step02. 이용등급|M|Select Box| - | - |해당사항 없음|
+| |Step02. 이용등급|M|Select Box| - | - |해당사항 없음|
 |검색 및 연결정보||검색용 상품제목|M|Input Box| - | - |해당사항 없음|
-||Tag (개발자)|O|Input Box| tag text|최대 10개|해당사항 없음|
-||패키지네임|O|Input Box|text|Google Play 패키지 네임|구글에서 불러올 경우 자동으로 채움|
+| |Tag (개발자)|O|Input Box| tag text|최대 10개|해당사항 없음|
+| |패키지네임|O|Input Box|text|Google Play 패키지 네임|구글에서 불러올 경우 자동으로 채움|
 |수집정보 및 지적재산권|위치정보|M|Radio Button|- | - |해당사항 없음|
-||개인정보|M|Radio Button <br />Input Box| - | - |해당사항 없음|
-||지적재산권|M|Radio Button| - | - |해당사항 없음|
+| |개인정보|M|Radio Button <br />Input Box| - | - |해당사항 없음|
+| |지적재산권|M|Radio Button| - | - |해당사항 없음|
 |판매자 정보|판매자명|M|Input Box|text|자유롭게 작성가능 (개발자 회원정보에 해당 내용이 있을 경우 호출하여 노출됨)|해당사항 없음|
-||E-mail|M|Input Box|text| - | 해당사항 없음|
-||전화번호|O|Input Box|text| - | 해당사항 없음|
-||웹사이트|O|Input Box|url| - | 해당사항 없음|       
+| |E-mail|M|Input Box|text| - | 해당사항 없음|
+| |전화번호|O|Input Box|text| - | 해당사항 없음|
+| |웹사이트|O|Input Box|url| - | 해당사항 없음|       
 
 
 ## 회원 탈퇴시 상품 상태 변경 
