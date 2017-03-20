@@ -32,6 +32,7 @@ IAP SDK(.jar)에서 제공하는 API를 사용하기 위해 OIAPhelper를 엔진
   ```
   <br>
   OIAPhelper 관련 메서드 추가
+
   ```{java}
     // Onestore manager objects
    private OnestoreIapHelper mOnestoreIapHelper = null;
@@ -150,7 +151,7 @@ IAP SDK(.jar)에서 제공하는 API를 사용하기 위해 OIAPhelper를 엔진
            return;
        }
   }       
-  ```
+ ```
 
 
 
