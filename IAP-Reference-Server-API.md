@@ -16,7 +16,7 @@ ONE 스토어는 사용자가 정당하게 해당 Item을 구매했는지에 대
 
 구매요청(sendPaymentRequest)시 개발사가 생성해서 넘겨주는 TID 를 key로 구매내역을 조회한다. 
 
-###API 연동 흐름
+### API 연동 흐름
 
 ![alt text](https://github.com/ONE-store/inapp-sdk/wiki/images/img_tid_api_flow.png)
 
@@ -113,7 +113,7 @@ http://iap.tstore.co.kr:8090/billIntf/billinglog/billloginquiry.action?DATE=2016
 인앱 상품에 대한 구매 완료 후 발급되는 전자 영수증(`receipt`)의 검증을 수행할 수 있는 API로 SDK를 통해서 App2Server로 요청/응답을 받을 수 있다.
 전자 영수증 검증은 **구매 완료 후 10분 이내의 내역만 조회 가능**하며 현재는 **단일 조회만 가능**하다.
 
-###API 연동 흐름
+### API 연동 흐름
 
 **Built-in Model**
 
