@@ -79,7 +79,7 @@ __주요 함수는 다음과 같은 항목으로 설명한다.__
 
 ## IapPlugin 클래스
 
-###기본
+### 기본
 
 |Methods |Return |Note|
 |-------|-------|-------|
@@ -145,7 +145,7 @@ void exit()
 
 <br>
 
-###Explicit 요청 방식
+### Explicit 요청 방식
 
 >함수 호출 시에, 값들을 파라미터로 넘겨서 요청을 한다. 
 >직접 요청전문을 String으로 만들지 않도록 해준다.
@@ -398,7 +398,7 @@ _callback_
 
 <br>
 
-###Implicit 요청 방식
+### Implicit 요청 방식
 
 >직접 요청전문을 String으로 만들어서 요청을 한다.
 
@@ -558,7 +558,7 @@ _requestCallback_
  - req.resmsg : 요청에 대한 결과 메시지
 
 
-#####param에 대한 추가 설명 (json)
+##### param에 대한 추가 설명 (json)
 
 |Parameter|Type|Mandatory|Limit |sample|Description|	
 |-----|-----|-----|-----|-----|-----|
@@ -594,7 +594,7 @@ _requestCallback_
 |item_use |소멸성 상품 포인트 차감 요청 |appid, product_id|
 
 
-#####Example(param)
+##### Example(param)
 ```json
 {
 	"method" : "(method name)", 
