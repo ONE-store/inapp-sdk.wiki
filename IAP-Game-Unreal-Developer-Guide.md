@@ -266,6 +266,7 @@ IAP SDK와 정상적으로 연동하기 위해서는 반드시 안드로이드 M
 
 <br>
 안드로이드 인앱결제 서비스의 manifest 파일의 예
+
 ```{java}
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
