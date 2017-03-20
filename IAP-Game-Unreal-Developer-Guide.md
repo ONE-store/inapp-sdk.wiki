@@ -162,6 +162,7 @@ IAP SDK(.jar)에서 제공하는 API를 사용하기 위해 OIAPhelper를 엔진
    > \Engine\Source\Runtime\Launch\Public\Android\AndroidJNI.h
 
  < AndroidJNI.h >
+
  ```{java}
    class FJavaWrapper{
     public:
@@ -210,7 +211,7 @@ jmethodID FJavaWrapper::AndroidThunkJava_OnestoreIapCmdCheckPurchasability_bg;
 jmethodID FJavaWrapper::AndroidThunkJava_OnestoreIapCmdChangeProduct_withDrawSubscription_bg;
 jmethodID FJavaWrapper::AndroidThunkJava_OnestoreIapCmdChangeProduct_descentPoints_bg;
 ```
-<br>
+
 ```{java}
 void FJavaWrapper::FindClassesAndMethods(JNIEnv* Env)
 {
@@ -233,8 +234,8 @@ void FJavaWrapper::FindClassesAndMethods(JNIEnv* Env)
     AndroidThunkJava_OnestoreIapCmdCheckPurchasability_bg = FindMethod(Env, GameActivityClassID, "AndroidThunkJava_OnestoreIapCmdCheckPurchasability_bg", "(Ljava/lang/String;Ljava/lang/String;)V",bIsOptional);
     AndroidThunkJava_OnestoreIapCmdChangeProduct_withDrawSubscription_bg = FindMethod(Env, GameActivityClassID, "AndroidThunkJava_OnestoreIapCmdChangeProduct_withDrawSubscription_bg", "(Ljava/lang/String;Ljava/lang/String;)V",bIsOptional);
     AndroidThunkJava_OnestoreIapCmdChangeProduct_descentPoints_bg = FindMethod(Env, GameActivityClassID, "AndroidThunkJava_OnestoreIapCmdChangeProduct_descentPoints_bg", "(Ljava/lang/String;Ljava/lang/String;)V",bIsOptional);
-
 ```
+
 
 상기 작업을 통해 Native 영역에서는 JavaWrapper 클래스의 멤버함수인 FindClassesAndMethods 함수를 통해 GameActivity에 작성해놓은 메서드에 접근할 수 있으므로 결제가 필요한 시점에 호출하여 사용하면 된다.<br><br>
 5) native 메서드 구현
