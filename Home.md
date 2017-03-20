@@ -21,7 +21,7 @@ IAP 모듈은 IAP SDK(In-App Purchase Software Development Kit)라는 java 개�
 * [Android studio 2.0 이상 버전](https://developer.android.com/studio/index.html)
 
 >* Eclipse 에서는 아래 개발환경을 권장합니다.
-	* [Eclipse IDE for Java Developers](http://www.eclipse.org/downloads)
-	* [ADT Plug-in for Eclipse 15 버전 이상](http://developer.android.com/sdk/eclipse-adt.html)
+	<br> - [Eclipse IDE for Java Developers](http://www.eclipse.org/downloads)
+	<br> - [ADT Plug-in for Eclipse 15 버전 이상](http://developer.android.com/sdk/eclipse-adt.html)
 
 
