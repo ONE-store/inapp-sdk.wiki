@@ -187,7 +187,8 @@ IAP SDK(.jar)에서 제공하는 API를 사용하기 위해 OIAPhelper를 엔진
  
 <br>
  < Android.cpp >
-```{java}
+
+ ```{java}
 //Declare all the static members of the class defs 
 
 ...
@@ -232,7 +233,9 @@ void FJavaWrapper::FindClassesAndMethods(JNIEnv* Env)
     AndroidThunkJava_OnestoreIapCmdCheckPurchasability_bg = FindMethod(Env, GameActivityClassID, "AndroidThunkJava_OnestoreIapCmdCheckPurchasability_bg", "(Ljava/lang/String;Ljava/lang/String;)V",bIsOptional);
     AndroidThunkJava_OnestoreIapCmdChangeProduct_withDrawSubscription_bg = FindMethod(Env, GameActivityClassID, "AndroidThunkJava_OnestoreIapCmdChangeProduct_withDrawSubscription_bg", "(Ljava/lang/String;Ljava/lang/String;)V",bIsOptional);
     AndroidThunkJava_OnestoreIapCmdChangeProduct_descentPoints_bg = FindMethod(Env, GameActivityClassID, "AndroidThunkJava_OnestoreIapCmdChangeProduct_descentPoints_bg", "(Ljava/lang/String;Ljava/lang/String;)V",bIsOptional);
+
 ```
+
 상기 작업을 통해 Native 영역에서는 JavaWrapper 클래스의 멤버함수인 FindClassesAndMethods 함수를 통해 GameActivity에 작성해놓은 메서드에 접근할 수 있으므로 결제가 필요한 시점에 호출하여 사용하면 된다.<br><br>
 5) native 메서드 구현
    결제 응답에 대한 콜백은 OnestoreIapHelper.java내에 정의된 native 메서드로 전달되기 때문에 native 영역에 해당 메서드들을 구현해야 한다. 보통 결제 응답에 따른 전자영수증 정보의 검증(서버 to 서버)과 이에 따른 아이템 지급등의 로직을 구현하게 된다.<br><br>
