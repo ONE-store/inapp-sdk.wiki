@@ -323,8 +323,10 @@ public void AndroidThunkJava_OnestoreIapSetupService(boolean isDebugMode) {
 }
 ```
 <br>
+
 #### 결제(Payment) 처리
 ---
+
 ```{java}
 public void AndroidThunkJava_OnestoreIapRequestPurchase(final String appId, final String pId, final String pName, final String tId, final String bpInfo)	{
 		if (mOnestoreIapHelper == null) {
@@ -341,8 +343,10 @@ public native void nativeOnPaymentError(String reqId, String errCode, String err
 ```
 
 <br>
+
 #### 쿼리(Query) 처리
 ---
+
 ```{java}
 public void AndroidThunkJava_OnestoreIapCmdPurchaseHistory(final String appId, final String pId)
 {
@@ -405,6 +409,7 @@ public native void nativeOnCommandError(String reqId, String errCode, String err
 ```
 
 <br>
+
 #### 전자영수증검증 처리
 ---
 결제 결과 영수증에 대한 검증 기능을 한다. 별도의 개발서버가 없을 경우에만 사용하길 권장한다. 가급적 개발서버에서 Server API를 통해 호출하는 것을 권장한다. 
