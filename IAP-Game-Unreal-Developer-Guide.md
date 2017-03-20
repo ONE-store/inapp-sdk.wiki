@@ -1,7 +1,7 @@
 해당 내용은 Unreal을 사용하는 안드로이드 앱에서 IAP SDK 적용을 돕기 위한 설명서이다. 이를 위해 OnestoreIapHelper 클래스(이하 OIAPhelper)를 제공한다.
 <br>
 
-###1. OIAPhelper 소개
+### 1. OIAPhelper 소개
 ----
 OIAPhelper는 IAP SDK 내 결제 관련 메서드를 호출하고, 응답 결과를 native 레벨로 보내는 역할을 하는 **샘플 가이드 코드**이다. OIAPhelper내에 정의된 native 메서드를 통해 응답 결과가 전달되기 때문에, **OIAPhelper 내에 정의된 native 메서드들은 엔진(혹은 그 외 native 레벨)단에 반드시 구현 해야 한다.**
 <br>
