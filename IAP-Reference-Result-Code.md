@@ -351,7 +351,7 @@ SDK에서 화면을 점유 하고 있는 경우, 일부 결과코드와 메시�
 ## 조회 응답의 Status 결과 코드 및 메시지
 
 
-**request_purchase_history 메소드 **
+**request_purchase_history 메소드**
 
 
 |결과 코드|결과 메시지|비고|
