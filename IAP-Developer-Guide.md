@@ -54,8 +54,7 @@ ONE 스토어 결제는 구글 IAB와 달리 인앱상품 Type 을 미리 구분
 > 1. 완성된 양식 파일(xls)를 ONE 스토어 개발자센터에 업로드 **(그림 내 ②)**
 > 1. 등록된 인앱상품을 확인하여 `AID`와 `product_id`를 확인한다.
 
-![enter image description here]
-(https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_regist_inapp_products_csv.png "Registering In-app products by uploading csv file.png")
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_regist_inapp_products_csv.png "Registering In-app products by uploading csv file.png")
 
 
 
@@ -63,16 +62,14 @@ ONE 스토어 결제는 구글 IAB와 달리 인앱상품 Type 을 미리 구분
 
 ONE 스토어 개발자센터에 로그인 한 후 Apps 메뉴에 들어가서 상품등록 버튼을 누른 후 상품을 등록한다.
 
-![enter image description here]
-(https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_regist_app.png "Registering Application.png")
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_regist_app.png "Registering Application.png")
 
 - - - 
 
 **In-App정보** 에서 인앱상품을 등록한다. 
 > 인앱상품 등록 전에 통장 등 정산정보를 먼저 등록해야 한다.
 
-![enter image description here]
-(https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_regist_inapp_product.png "Registering In-app product.png")
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_regist_inapp_product.png "Registering In-app product.png")
 - - - 
 
 상품등록을 클릭하여 어플리케이션에서 판매할 상품 정보를 등록한다.
@@ -82,14 +79,12 @@ ONE 스토어 개발자센터에 로그인 한 후 Apps 메뉴에 들어가서 �
 * 상품가격은 부가세 포함 금액을 입력한다.
 * 모든 입력이 완료되었으면 저장 버튼을 클릭한다.
 
-![enter image description here]
-(https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_regist_inapp_information.png "Detailed information for In-app product.png")
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_regist_inapp_information.png "Detailed information for In-app product.png")
 
 - - - 
 등록된 인앱상품을 확인하여 `AID`와 `product_id`를 확인한다.
 
-![enter image description here]
-(https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_product_id.png "How to find the AID and PID.png")
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_product_id.png "How to find the AID and PID.png")
 
 
 ## ONE 스토어 및 서비스 앱 다운로드
@@ -748,14 +743,12 @@ public void onResponse(final VerifyReceipt verifyReceipt) {
 
 [상품현황]페이지에서 [In-App]탭을 선택하여 [테스트]버튼을 클릭한다.
 
-![enter image description here]
-(https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest_device_1.png "Self-test for In-app product.png")
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest_device_1.png "Self-test for In-app product.png")
 
 
 [테스트]버튼을 클릭하면, 아래와 같은 Self Test Pop-up 창이 나타난다. [테스트단말]탭에서 테스트에 사용할 단말들의 MDN과 시험용 T stroe Cash 등을 등록한다. 테스트 단말에 등록된 테스트번호를 사용해야 테스트가 가능하다.
 
-![enter image description here]
-(https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest_device_2.png "Setup information for In-app self-test.png")
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest_device_2.png "Setup information for In-app self-test.png")
 
 
 > **Self Test 강제 설정** 
@@ -774,36 +767,31 @@ selfTest 를 하기 어려운 해외개발사 또는 ONE 스토어 미지원 단
 
 Self Test Pop-Up 창의 [상품별 설정] 탭에서는 테스트하고자 하는 App의 인앱 상품 리스트가 표로 나타난다. 리스트에서 시험하고자 하는 임의의 인앱 상품를 선택하여 개별 인앱 상품 시험 환경 설정 페이지로 이동한다. 이동 방법은 인앱 상품의 제목을 선택하여 클릭하면 된다.
 
-![enter image description here]
-(https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_setup_selftest_1.png "List of In-apps registered.png")
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_setup_selftest_1.png "List of In-apps registered.png")
 
 인앱 상품 시험 환경 설정 페이지에서는 다양한 결제 상황을 선택하면서 시험해 볼 수 있다. [결과설정]에 제시된 값들 중 하나를 선택하여 [저장] 버튼을 누르면 앞서의 인앱 상품 목록 화면으로 이동한다.
 
 [결과설정]에서 "정상"을 선택했을 때만 과금이 이루어지고, 나머지 값을 선택하면 과금이 이루어 지지 않아야 한다.
 
-![enter image description here]
-(https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_setup_selftest_2.png "Setup In-app self-test environment.png")
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_setup_selftest_2.png "Setup In-app self-test environment.png")
 
 ## 테스트 진행
 
 개발 완료한 앱을 실행한 뒤 결과 설정을 완료한 인앱 상품을 구매하여 테스트한다.  결제가 성공하면 해당 인앱 상품의 테스트 결과가 아래와 같이 Y로 변경된다.
 
-![enter image description here]
-(https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest.png "In-app self-test result.png")
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest.png "In-app self-test result.png")
 
 ## 과금 조회
 
 Self Test Pop-up 창의 [과금 로그 조회] 탭에서는 이전 단계에서 설정한 시험 환경에 맞추어 시험한 결과를 확인한다.
 [결과설정 과금결과]열에는 이전 단계에서 설정한 "결과설정" 값과 과금의 정상 여부가 "성공" 또는 "실패"로 표시된다. 
 
-![enter image description here]
-(https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest_billing_1.png "Test result of In-app self-test_success.png")
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest_billing_1.png "Test result of In-app self-test_success.png")
 
 
 과금 결과가 "실패"인 과금 로그를 선택하면 아래와 같이 과금 로그 상세 페이지로 바뀌면서, 실패 원인에 대한 설명을 볼 수 있다.
 
-![enter image description here]
-(https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest_billing_2.png "Test result of In-app self-test_failed.png")
+![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_selftest_billing_2.png "Test result of In-app self-test_failed.png")
 
 ## 상용 테스트
 
