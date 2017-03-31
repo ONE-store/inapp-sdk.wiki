@@ -34,7 +34,7 @@ ONE 스토어 개발자센터에서는 그 중에서 애플리케이션 상품�
 
 * 판매정보 화면 내 상품정보 영역은 상품제목, 상품설명, 상품설명 이미지, Youtube URL의 입력 및 수정이 가능합니다. 
 
-> 상품설명이미지는 상품 상세화면에 Youtube 비디오 배경이미지 및 프로모션 배너 제작시 활용 예정되며 현재는 등록하셔도 반영되지 않습니다.
+> 상품설명이미지는 상품 상세화면에 Youtube 비디오 배경이미지 및 프로모션 배너 제작시 활용 됩니다.
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/apps003.png)
 
