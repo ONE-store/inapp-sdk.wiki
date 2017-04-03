@@ -7,7 +7,7 @@
   * [레퍼런스](./Apps-Reference)
 * 인앱 개발하기
   * [다운로드](./IAP-Download)
-  * [다운로드](./IAP-quick-Guide)
+  * [요약 가이드](./IAP-quick-Guide)
   * [개발자 가이드](./IAP-Developer-Guide)
   * [게임엔진(Unity) 개발가이드](./IAP-Game-Unity-Developer-Guide)
   * [게임엔진(UE4) 개발가이드](./IAP-Game-Unreal-Developer-Guide)
