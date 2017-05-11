@@ -757,7 +757,7 @@ selfTest 를 하기 어려운 해외개발사 또는 ONE 스토어 미지원 단
 >
 <a class="c_btn" id="MDMsetting" style="color:#ffebee;"> [IAP설정 앱 다운로드](http://dev.onestore.co.kr/devpoc/reference/attach/iap_mdn_setting.apk/TstoreDevCenter/Tools_IAP)</a>
 >
->>1. "Enable Setting" 을 체크하세요.
+1. "Enable Setting" 을 체크하세요.
 2. "통신사(Carrier)"를 설정하고 "핸드폰번호(MDN)"를 입력하세요.
 3. "Save" 버튼을 눌러서 설정을 저장하세요. 
 4. "Setup State"에 "Foreign dev mode" 를 "true"로 설정하세요. 
