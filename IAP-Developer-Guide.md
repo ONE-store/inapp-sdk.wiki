@@ -4,19 +4,19 @@
 
 ONE 스토어에서 제공하는 `라이브러리 / 소스코드 / 테스트 APK` 를 다운로드한다.
 
-> * [다운로드 페이지](./IAP-Download)
+ * [다운로드 페이지](./IAP-Download)
 
 가이드 문서는 웹에서 확인 가능하며, 별도의 파일 배포는 하지 않는다.
 
 샘플코드는 GitHub에 공유 되며, 별도의 배포는 하지 않는다.
-> * [샘플코드 페이지](https://github.com/ONE-store/inapp-sdk)
-> * Clone URL : https://github.com/ONE-store/inapp-sdk.git
+ * [샘플코드 페이지](https://github.com/ONE-store/inapp-sdk)
+ * Clone URL : https://github.com/ONE-store/inapp-sdk.git
 
 프로젝트의 구분은 branch로 하며, 아래와 같이 구분한다.
-> * [master](https://github.com/ONE-store/inapp-sdk/tree/master) : 기본 설명
-> * [iap_sample_dev](https://github.com/ONE-store/inapp-sdk/tree/iap_sample_dev) : IAP를 적용하여 구현한 어플리케이션 프로젝트
-> * [unity_adaptor](https://github.com/ONE-store/inapp-sdk/tree/unity_adaptor) : Unity 환경에서 IAP 적용을 위한 샘플 라이브러리의 프로젝트
-> * [unity_sample](https://github.com/ONE-store/inapp-sdk/tree/unity_sample) : unity_adaptor를 적용하여 구현한 Unity 어플리케이션 프로젝트
+ * [master](https://github.com/ONE-store/inapp-sdk/tree/master) : 기본 설명
+ * [iap_sample_dev](https://github.com/ONE-store/inapp-sdk/tree/iap_sample_dev) : IAP를 적용하여 구현한 어플리케이션 프로젝트
+ * [unity_adaptor](https://github.com/ONE-store/inapp-sdk/tree/unity_adaptor) : Unity 환경에서 IAP 적용을 위한 샘플 라이브러리의 프로젝트
+ * [unity_sample](https://github.com/ONE-store/inapp-sdk/tree/unity_sample) : unity_adaptor를 적용하여 구현한 Unity 어플리케이션 프로젝트
 
 IAP 라이브러리는 서비스 정책의 변경, 기능의 추가 또는 버그 패치를 목적으로 비 정기적으로 업데이트될 수 있다. IAP 라이브러리가 업데이트되면 ONE 스토어 개발자센터에 공지사항으로 안내 되고, ONE 스토어 개발자센터에 등록한 개발자들에게 e-mail 을 통해 공지한다.
 
