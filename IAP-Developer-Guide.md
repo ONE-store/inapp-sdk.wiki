@@ -48,11 +48,11 @@ ONE 스토어 결제는 구글 IAB와 달리 인앱상품 Type 을 미리 구분
  
  구글 플레이 개발자 콘솔, 네이버 앱스토어 개발자센터 등에서 다운로드 받은 인앱상품 목록(CSV)를 간단한 편집 후 한번에 등록할 수 있다.  
 
-> 1. 타사 개발자콘솔에서 인앱 상품 목록을 csv 로 다운로드 
-> 1. ONE 스토어 개발자센터 업로드 양식 다운로드 또는 [링크 클릭](http://dev.onestore.co.kr/devpoc/reference/attach/inapp-excel-sample-kr.xlsx/TstoreDevCenter/FAQ_googlePlay2ONEstore) **(그림 내 ①)**
-> 1. 타사에서 받은 CSV파일을 양식에 복사/붙여넣기
-> 1. 완성된 양식 파일(xls)를 ONE 스토어 개발자센터에 업로드 **(그림 내 ②)**
-> 1. 등록된 인앱상품을 확인하여 `AID`와 `product_id`를 확인한다.
+ 1. 타사 개발자콘솔에서 인앱 상품 목록을 csv 로 다운로드 
+ 1. ONE 스토어 개발자센터 업로드 양식 다운로드 또는 [링크 클릭](http://dev.onestore.co.kr/devpoc/reference/attach/inapp-excel-sample-kr.xlsx/TstoreDevCenter/FAQ_googlePlay2ONEstore) **(그림 내 ①)**
+ 1. 타사에서 받은 CSV파일을 양식에 복사/붙여넣기
+ 1. 완성된 양식 파일(xls)를 ONE 스토어 개발자센터에 업로드 **(그림 내 ②)**
+ 1. 등록된 인앱상품을 확인하여 `AID`와 `product_id`를 확인한다.
 
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/inapp_dev_guide_regist_inapp_products_csv.png "Registering In-app products by uploading csv file.png")
 
@@ -113,11 +113,11 @@ App 내에 인앱 상품이 내장되어 있고, 결제가 완료되면 App내�
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/img_builtin_model.png "Built-in Model.png")
 
 **Flow**
-> 1.  App은 IAP API를 호출하여 결제 요청한다.
-1.  IAP Plug-in은 IAP Server에 결제 요청을 송신하고 IAP Server는 결제 요청 처리 후 결제 결과를 전달한다.
+1. App은 IAP API를 호출하여 결제 요청한다.
+1. IAP Plug-in은 IAP Server에 결제 요청을 송신하고 IAP Server는 결제 요청 처리 후 결제 결과를 전달한다.
 1. IAP Plug-in 은 결제 결과를 App에게 전달한다.
-1.  구매한 인앱 상품의 사용을 승인한다.
->> [강력 권고 흐름(Flow)]
+1. 구매한 인앱 상품의 사용을 승인한다.
+>[강력 권고 흐름(Flow)]
 >3-1, 3-2 애플리케이션은 결제 결과 수신 후, **TxID 전자영수증 검증** 후 인앱 상품의 사용을 승인한다.
 
 ## Server Model
@@ -129,14 +129,14 @@ ONE 스토어에서는 App Server에서 사용 권한 확인을 위해 실시간
 ![enter image description here](https://github.com/ONE-store/inapp-sdk/wiki/images/img_server_model.png  "Server Model.png")
 
 **Flow**
-> 1.  App은 IAP API를 호출하여 결제 요청한다.
-> 1.  IAP Plug-in은 IAP Server에 결제 요청을 송신하고 IAP Server는 결제 요청 처리 후 결제 결과를 전달한다.
-> 1.  IAP Plug-in 은 결제 결과를 App에게 전달한다.
-> 1.  App은 App Server에 구매한 인앱 상품의 권한 확인을 요청한다.
-> 1. App Server에서 사용 권한을 확인한다.
-> 1. App Server의 권한 확인 결과에 따라 인앱 상품의 사용을 승인한다.
-> > [강력 권고 흐름(Flow)]
-> >  5-1 App Server는 IAP 서버에 구매 재확인 요청 후 인앱 상품의 사용을 승인한다.
+ 1.  App은 IAP API를 호출하여 결제 요청한다.
+ 1.  IAP Plug-in은 IAP Server에 결제 요청을 송신하고 IAP Server는 결제 요청 처리 후 결제 결과를 전달한다.
+ 1.  IAP Plug-in 은 결제 결과를 App에게 전달한다.
+ 1.  App은 App Server에 구매한 인앱 상품의 권한 확인을 요청한다.
+ 1. App Server에서 사용 권한을 확인한다.
+ 1. App Server의 권한 확인 결과에 따라 인앱 상품의 사용을 승인한다.
+ > [강력 권고 흐름(Flow)]
+ >  5-1 App Server는 IAP 서버에 구매 재확인 요청 후 인앱 상품의 사용을 승인한다.
 
 <br>
 
