@@ -219,4 +219,5 @@
 
 # 개정이력
 
+[(2009.09.01)](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20090901)
 2009.09.01>>Legal_Privacy_20090901 2009.10.16>>Legal_Privacy_20091016 2010.01.27>>Legal_Privacy_20100127 2010.02.10>>Legal_Privacy_20100210 2010.08.31>>Legal_Privacy_20100831 2010.10.14>>Legal_Privacy_20101014 2010.12.01>>Legal_Privacy_20101201 2010.12.21>>Legal_Privacy_20101221 2011.01.14>>Legal_Privacy_20110114 2011.05.31>>Legal_Privacy_20110531 2011.10.01>>Legal_Privacy_20111001 2012.02.22>>Legal_Privacy_20120222 2012.04.27>>Legal_Privacy_20120427 2012.10.10>>Legal_Privacy_20121010 2012.12.18>>Legal_Privacy_20121218 2013.02.18>>Legal_Privacy_20130218 2013.04.24>>Legal_Privacy_20130424 2013.07.03>>Legal_Privacy_20130703 2013.09.05>>Legal_Privacy_20130905 2014.02.10>>Legal_Privacy_20140210 2014.03.07>>Legal_Privacy_20140307 2014.06.23>>Legal_Privacy_20140623 2014.08.07>>Legal_Privacy_20140807 2015.04.01>>Legal_Privacy_20150401 2015.07.17>>Legal_Privacy_20150717 2016.03.01>>Legal_Privacy_20160301 2016.05.20>>Legal_Privacy_20160520 2016.08.12>>Legal_Privacy_20160812
