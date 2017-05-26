@@ -15,7 +15,7 @@
 
 ## 처리 흐름도
 
-[[image:ipr01.gif]]
+[[image:http://tstore.rbipt.com/kgc/ipr01.gif]]
 
 ## 유의사항 
 
