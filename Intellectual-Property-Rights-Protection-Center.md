@@ -10,7 +10,7 @@
 * 개발자센터 미접속 상태에서 신고서 접수하기(클릭) 시 로그인 화면이 호출 되며, 로그인후 신고서 작성 가능합니다. 
 * 개발자센터 Support > Help > 이용지원 > 질문유형 > 지적재산권보호 > 신고서 접수, 소명서 접수, 권리보호 요청 메뉴에서도 확인
 
-[(신고서 접수하러가기)](https://dev.onestore.co.kr/devpoc/support/help/guideForm.omp?qnaClsCd=FAQ111#none)
+* [(신고서 접수하러 가기)](https://dev.onestore.co.kr/devpoc/support/help/guideForm.omp?qnaClsCd=FAQ111#none)
 
 
 ## 처리 흐름도
