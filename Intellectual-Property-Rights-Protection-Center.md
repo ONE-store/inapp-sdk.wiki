@@ -15,7 +15,7 @@
 
 ## 처리 흐름도
 
-![지적재산권보호센터_처리흐름도](http://tstore.rbipt.com/kgc/ipr01.gif)
+![지적재산권보호센터_처리흐름도](http://postfiles2.naver.net/MjAxNzA1MjlfMTc0/MDAxNDk2MDE3MDk3MDE1.wCIOlXz1PA8L66Dp2pnbCHk0MDFJu2ilb8PNGcSjI_gg.XUz3braLcJ-4nAHXf8Y2hbkhE-e3Gkoe_MU67WVYwKUg.GIF.nice4004/687474703a2f2f7473746f72652e72626970742e636f6d2f6b67632f69707230312e676966.gif?type=w2)
 
 ## 유의사항 
 
