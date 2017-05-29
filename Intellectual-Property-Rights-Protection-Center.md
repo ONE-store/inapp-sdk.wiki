@@ -27,7 +27,7 @@
 
 ## 관련근거 및 기관 안내 
 
-* ONE 스토어 지적재산권 관련 약관 : [자세히보기](http://dev.onestore.co.kr/devpoc/reference/view/Legal_Sale)
+* ONE 스토어 지적재산권 관련 약관 : [자세히보기](./Terms-of-Service-for-the-Sale-of-Software)
 * 대검찰철 첨단범죄수사과(인터넷범죄 수사) : [자세히보기](http://www.spo.go.kr)
 * 사이버 경찰청(인터넷범죄 수사) : [자세히보기](http://www.police.go.kr)
 * 저작권 심의조정위원회(저작권 상담, 등록, 조정) : [자세히보기](http://www.copyright.or.kr)
