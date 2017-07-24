@@ -7,7 +7,7 @@
 
 # Application DRM 
 
-ONE 스토어 2세대 ARM 은 원스토어를 통해 유통되는 Application 들에 대해서, 불법 복제 및 변조를 방지하는 원스토어 개발자센터의 전용 Application DRM 솔루션이다.
+원스토어 2세대 ARM 은 원스토어를 통해 유통되는 Application 들에 대해서, 불법 복제 및 변조를 방지하는 원스토어 개발자센터의 전용 Application DRM 솔루션이다.
 
 사용자가 원스토어 개발자센터를 통해 2세대 ARM 이 적용된 Application 을 구매한 후 해당 Application 을 실행할 경우, 해당 사용자가 실행하려는 Application을 구매했는지, 적절한 사용 권한을 가지고 있는지를 확인한 다음 암호화된 코드를 해제하여 실행한다. 
 
