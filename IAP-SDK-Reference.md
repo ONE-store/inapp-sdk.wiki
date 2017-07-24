@@ -2,7 +2,7 @@
 
 |필수 용어|설명|
 |-----|-----|
-|AID|Application ID의 줄임말로, ONE 스토어 개발자센터에 Application을 등록하면 그 Application에 발급되는 고유한 ID 값이다.|
+|AID|Application ID의 줄임말로, 원스토어 개발자센터에 Application을 등록하면 그 Application에 발급되는 고유한 ID 값이다.|
 |PID|Product ID의 줄임말로, 등록한 Application에서 판매할 In-App상품을 추가하면 발급되는 고유한 In-App상품 ID 값이다.|
 |MDN|Mobile Device Number의 줄임말로, 휴대전화 번호를 의미한다.|
 |TID|TID 는 IAP API 를 이용해 생성하지 않고 App 내에서 자체적으로 생성 해야 하며 TID 조회 API 를 사용할 경우, Uniqueness 를 보장해야 한다.|
@@ -13,7 +13,7 @@
 
 # <span id="InAppProductTypes"> In-App Product (인앱 상품)의 종류 </span>
 
-ONE 스토어 개발자센터 IAP 내에서 판매할 수 있는 In-App Product(인앱 상품)의 유형은 건당 상품, 기간 상품, 정식판 전환 상품 등이 있으며, Application 기획 단계에서 Application이 제공하고자 하는 서비스의 특성을 고려하여 적합한 In-App Product의 유형을 선택해야 한다.
+원스토어 개발자센터 IAP 내에서 판매할 수 있는 In-App Product(인앱 상품)의 유형은 건당 상품, 기간 상품, 정식판 전환 상품 등이 있으며, Application 기획 단계에서 Application이 제공하고자 하는 서비스의 특성을 고려하여 적합한 In-App Product의 유형을 선택해야 한다.
 
 ## 건당 상품 
 구매 후 사용할 수 있는 상품을 건당 상품이라고 하며, 구매한 상품의 영구 유지 여부에 따라 영구성 상품과 소멸성 상품으로 나뉜다. 
@@ -21,7 +21,7 @@ ONE 스토어 개발자센터 IAP 내에서 판매할 수 있는 In-App Product(
 |구분 |설명|
 |------|------|
 |영구성 상품(non-consumable)|사용자가 한 번 구매하면 영구적으로 사용할 수 있는 상품 <br />단말 번호(MDN)를 기준으로 중복 구매가 불가능|
-|소멸성 상품(consumable) |사용자가 사용할 수 있는 회수(혹은 개수)정보를 가지고 있는 상품<br /><br />예시적으로, 별100개, 물약 1000개 등으로 애플리케이션 내에서 해당 Item의 수량을 차감하면서 사용하는 상품 유형<br />중복 구매가 가능하며, 차감의 방법과 관리는 Application 혹은 Application Server에서자체적으로 처리해야 하며 ONE 스토어 개발자센터 IAP에서는 관련 기능을 미 제공|
+|소멸성 상품(consumable) |사용자가 사용할 수 있는 회수(혹은 개수)정보를 가지고 있는 상품<br /><br />예시적으로, 별100개, 물약 1000개 등으로 애플리케이션 내에서 해당 Item의 수량을 차감하면서 사용하는 상품 유형<br />중복 구매가 가능하며, 차감의 방법과 관리는 Application 혹은 Application Server에서자체적으로 처리해야 하며 원스토어 개발자센터 IAP에서는 관련 기능을 미 제공|
 
 
 
