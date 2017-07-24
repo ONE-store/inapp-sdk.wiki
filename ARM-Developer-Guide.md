@@ -1,15 +1,15 @@
 
 # 개요 
 
-본 문서는 ONE 스토어에서 제공하는 Application에 대한 불법 복제 방지 솔루션인 Application DRM(이하 ARM)을 설명을 한다. 
+본 문서는 원스토어에서 제공하는 Application에 대한 불법 복제 방지 솔루션인 Application DRM(이하 ARM)을 설명을 한다. 
 
 <br>
 
 # Application DRM 
 
-ONE 스토어 2세대 ARM 은 ONE 스토어를 통해 유통되는 Application 들에 대해서, 불법 복제 및 변조를 방지하는 ONE 스토어 개발자센터의 전용 Application DRM 솔루션이다.
+ONE 스토어 2세대 ARM 은 원스토어를 통해 유통되는 Application 들에 대해서, 불법 복제 및 변조를 방지하는 원스토어 개발자센터의 전용 Application DRM 솔루션이다.
 
-사용자가 ONE 스토어 개발자센터를 통해 2세대 ARM 이 적용된 Application 을 구매한 후 해당 Application 을 실행할 경우, 해당 사용자가 실행하려는 Application을 구매했는지, 적절한 사용 권한을 가지고 있는지를 확인한 다음 암호화된 코드를 해제하여 실행한다. 
+사용자가 원스토어 개발자센터를 통해 2세대 ARM 이 적용된 Application 을 구매한 후 해당 Application 을 실행할 경우, 해당 사용자가 실행하려는 Application을 구매했는지, 적절한 사용 권한을 가지고 있는지를 확인한 다음 암호화된 코드를 해제하여 실행한다. 
 
 불법 유통된 Application 이나 권한을 부여 받지 못한 사용자는 해당 Application 을 실행할 수 없고, 코드가 암호화된 상태로 존재하기 때문에 이에 대한 불법 변조가 불가능하다.
 
@@ -17,19 +17,19 @@ ONE 스토어 2세대 ARM 은 ONE 스토어를 통해 유통되는 Application �
  
 ## ARM 동작방식
 
-아래 그림은 ONE 스토어 개발자센터 2세대 ARM 이 Application 개발자가 상품 등록 시 어떻게 적용되며, 사용자가 Application 을 구매/실행하는 과정에서 어떻게 동작하는지를 간략하게 설명한다.
+아래 그림은 원스토어 개발자센터 2세대 ARM 이 Application 개발자가 상품 등록 시 어떻게 적용되며, 사용자가 Application 을 구매/실행하는 과정에서 어떻게 동작하는지를 간략하게 설명한다.
 
 
-![ONE 스토어 2세대 ARM 동작 방식 ](https://github.com/ONE-store/inapp-sdk/wiki/images/ARM01.png)
+![원스토어 2세대 ARM 동작 방식 ](https://github.com/ONE-store/inapp-sdk/wiki/images/ARM01.png)
 
 
-1. 우선 Application 개발자는 판매하고자 하는 상품을 ONE 스토어 개발자센터의 보안 센터에서 제공되는 ARM 적용 버튼을 통해 ARM을 적용할 수 있다. 이 때 개발자는 Signing 여부를 선택할 수 있는데 선택하지 않은 경우는 S-APK(Secure-APK), 선택한 경우는 SS-APK(Signed Secure- APK)가 생성되어 다운 받을 수 있다. 
+1. 우선 Application 개발자는 판매하고자 하는 상품을 원스토어 개발자센터의 보안 센터에서 제공되는 ARM 적용 버튼을 통해 ARM을 적용할 수 있다. 이 때 개발자는 Signing 여부를 선택할 수 있는데 선택하지 않은 경우는 S-APK(Secure-APK), 선택한 경우는 SS-APK(Signed Secure- APK)가 생성되어 다운 받을 수 있다. 
 
 2. ARM 적용 버튼을 선택하는 시점에 Application 내 코드 암호화가 이루어지며, 코드 복호화 및 실행을 위한 ARM Client Loader 가 탑재된다. 
 
-3. 이 후 상품 판매를 위해 개발자가 최종 Signing 된 SS-APK 를 ONE 스토어 개발자센터 상품 등록 과정에 따라 최종 Binary 로 등록 한다. 
+3. 이 후 상품 판매를 위해 개발자가 최종 Signing 된 SS-APK 를 원스토어 개발자센터 상품 등록 과정에 따라 최종 Binary 로 등록 한다. 
 
-4. ONE 스토어 고객이 2세대 ARM 이 적용된 상품을 구매하여 설치/실행 시 해당 상품에 적용된 ARM Client Loader 가 ARM Service 와 연동하여 코드를 복호화하고 권한에 따른 실행을 제어한다.
+4. 원스토어 고객이 2세대 ARM 이 적용된 상품을 구매하여 설치/실행 시 해당 상품에 적용된 ARM Client Loader 가 ARM Service 와 연동하여 코드를 복호화하고 권한에 따른 실행을 제어한다.
 
 5. 2세대 ARM 이 적용된 상품을 실행할 때 정상 구매 여부를 확인하기 위하여 최초 1회 네트워크 연결이 필요하며, 정상적인 구매 이력이 확인된 경우 단말 내 라이선스를 저장한다. 이 후 단말 내 라이선스가 없는 경우에만 네트워크 연결을 통해 정상 구매 여부를 확인한다.
 
