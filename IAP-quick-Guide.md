@@ -38,7 +38,7 @@
 # 권장 개발 흐름
 * SDK를 실제 단말App에 연동하여 결제 기능 개발
 * SDK에서 제공하는 각종 Command API 를 호출하여 정상 응답 확인
-* ONEstore에서 제공하는 Server to Server API를 호출하여 정상 응답 확인
+* 원스토어에서 제공하는 Server to Server API를 호출하여 정상 응답 확인
 
 
 # IAP SDK : 결제 기능 연동 (Android 파트)
@@ -279,16 +279,4 @@
 
 * 결제 진행상 오류로 결제를 한 사용자가 아이템을 지급 받지 못한 경우에 대한 대응으로 위의 TID 구매이력 조회뿐만 아니라 SDK에서 제공하는 구매이력 조회 API (IapPlugin.request_purchase_history)를 활용하여 아이템 미지급건의 복원 로직도 고려해 볼 수 있음
 >* 상세 내용은 [SDK : 주문 조회 등 API 연동] 파트 참고
-
-
-
-
-
-
-
-
-
-
-
-
 
