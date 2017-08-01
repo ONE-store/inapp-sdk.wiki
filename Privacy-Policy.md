@@ -84,7 +84,7 @@
 
 |수탁자|수탁범위 |
 |-----|-----|
-|인크로스㈜, 이노아이(주), (주)마티아솔루션, 씨온드림㈜|서비스 운영, 고객 및 개발사 상담업무 위탁운영 
+|인프라커뮤니케이션즈(주)|서비스 운영, 고객 및 개발사 상담업무 위탁운영 
 |㈜다날|휴대전화 소액 결제 
 |이니시스㈜|신용카드 결제
 |㈜한국문화진흥|컬쳐랜드 문화상품권 결제 관련 서비스 운영
@@ -247,5 +247,5 @@
 [2016.03.01](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20160301)<br>
 [2016.05.20](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20160520)<br>
 [2016.08.12](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20160812)<br>
-
+[2016.12.26](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20161226)<br>
 
