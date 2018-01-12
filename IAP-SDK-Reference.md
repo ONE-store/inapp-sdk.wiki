@@ -194,8 +194,8 @@ _params_
 |productName|String|O|50|product_name=`커스텀 인앱 상품명`|인앱 상품명|
 |tid|String|O|100|tid=`20150301_purchase_1110112`|개발사 생성하는 ID값|
 |bpInfo|String|O|1024|`utm_source=onestore_utm_medium=iap|캠페인 통계 등을 위해서 개발사가 자유롭게 사용하는 태그|
-|gameUserId|String|O|1000|gameUserId=`223123124sadas`|16.04 라이브러리에서 추가<br /> 원스토어 프로모션 중복 참여 방지를 위한 값으로 어플리케이션 사용자의 고유 식별 정보를 전달(정보 노출을 피하기 위해 Hash화 하여 전달 권장)|
-|promotionApplicable|Boolean|O||promotionApplicable=`true`|16.04 라이브러리에서 추가<br /> gameUserId 사용자가 원스토어 프로모션에 참가 가능한지 여부를 설정|
+|gameUserId|String|O|1000|gameUserId=`223123124sadas`| - 16.04 라이브러리에서 추가<br /> - 원스토어 프로모션 중복 참여 방지를 위한 값으로 어플리케이션 사용자의 고유 식별 정보를 전달(정보 노출을 피하기 위해 Hash화 하여 전달 권장)|
+|promotionApplicable|Boolean|O||promotionApplicable=`true`| - 16.04 라이브러리에서 추가<br /> - gameUserId 사용자가 원스토어 프로모션에 참가 가능한지 여부를 설정|
 
 **Return**
 정상적으로 요청 시에, 요청식별자(RequestId)를 반환
