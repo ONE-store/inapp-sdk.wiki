@@ -186,6 +186,7 @@ _params_
 
 - PaymentParams.Builder로 생성된 결제 요청 내용
 - PaymentParams.Builder Parameter 설명
+
 |Parameter|Type|Mandatory|Limit |sample|Description|	
 |-----|-----|-----|-----|-----|-----|
 |appid|String|M|10|appid=`OA12345678`|Application 아이디 (AID), 영문자 OA와 숫자를 포함한 10글자| 
