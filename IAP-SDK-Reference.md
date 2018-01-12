@@ -426,8 +426,11 @@ _callback_
 **Syntax**
 
 ```java
+// 16.03
 Bundle sendPaymentRequest(String appId, String pId, String productName, String tId, String bpInfo, RequestCallback requestCallback)
 
+// 16.04 (gameUserId, promotionApplicable parameters 추가
+Bundle sendPaymentRequest(String appId, String pId, String productName, String tId, String bpInfo, String gameUserId, boolean promotionApplicable, RequestCallback requestCallback)
 ```
 
 **Parameters**
