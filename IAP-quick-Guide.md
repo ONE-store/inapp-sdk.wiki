@@ -64,6 +64,8 @@
 |pId |string|O|- 개발자센터에서 생성&발행되는 app 내부 상품(product)의 id값<br />- 10자리 고정값<br />ex) 0900001234(‘09’ 혹은 ‘00’으로 시작)|
 |productName |string|X|- 개발사에서 선택적으로 결제 화면에 설정할 수 있는 상품명 <br />- pId는 동일하나 이벤트 등으로 상품명을 일시적으로 <br />바꿔야 하는 경우 활용가능<br />ex) ‘금화100’ → ‘금화120 (보너스20)’<br />- 상품이 매우 다양하나 금액이 동일한 경우, <br />하나의 pId 설정후 상품명을 다양화하여 활용 가능|
 |tid |string|X|- 결제시 개발사에서 발행하는 결제에 대한 고유 ID값<br /> (원스토어에서 발행하는 txid값과는 별개로 개발사에서 <br />발행 관리 할 수 있는 결제 transaction의 고유값)<br />****- tid 사용시 Server에서 제공하는 ‘tid구매이력 조회’ <br />API를 통하여 결제 진행 여부와 상관없이 구매이력의 조회가 가능함<br />(Server API Section 참조)****|
+|gameUserId|string|X|- 결제시 개발사에서 발행하는 어플리케이션 사용자에 대한 고유 ID값<br />사용자의 원스토어 프로모션 참여를 제어 하도록 제공한 값 <br /> 16.04 부터 제공|
+|promotionApplicable|boolean|X|- gameUserId로 입력된 사용자의 프로모션 참여 여부 결정<br /> gameUserID가 입력되지 않을 경우 사용되지 않음<br /> 16.04 부터 제공|
 
 
 * 결제에 대한 응답은 (SDK에서 제공하는) requestCallback 오브젝트를 전달 받음
