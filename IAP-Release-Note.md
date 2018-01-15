@@ -5,7 +5,7 @@
   API Version : V4
 
 ### 2016/12/06
-- Query 버그 수정, 데이터 전달 방식 수정
+- OSS 업데이트 팝업 back-key 입력 막음
 
   Version : 16.03.00 <br />
   API Version : V4
