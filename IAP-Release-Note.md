@@ -4,5 +4,7 @@
 - 원스토어 IAP v16 공개
 
   Version : 16.02.00
-  API Version : v4
+
+  API Version : V4
+
   지원 가능 원스토어 서비스 최소 버전 : v5.110(57)
