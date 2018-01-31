@@ -202,7 +202,7 @@ Unity 관련 모든 라이브러리와 테스트앱은 소스와 프로젝트도
                 // (7) promotionApplicable 프로모션 중복 참여 방지 기능 (16.04 추가)사용시 주석 처리된 부분 사용
 		// ----------------------------------
 		iapRequestAdapter.Call ("requestPayment", "OA00679020", "0910024112", "UNITY결제", "TID_0123", "BPINFO_0123");
-          //프로모션 중복 참여 방지 기능,  iapRequestAdapter.Call ("requestPayment", "OA00679020", "0910024112", "UNITY결제", "TID_0123"     //,"BPINFO_0123", "", false);
+          //iapRequestAdapter.Call ("requestPayment", "OA00679020", "0910024112", "UNITY결제", "TID_0123"     //,"BPINFO_0123", "", false);
 	}
 
 
