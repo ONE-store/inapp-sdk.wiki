@@ -198,8 +198,10 @@ Unity 관련 모든 라이브러리와 테스트앱은 소스와 프로젝트도
 		// (3) proudtName
 		// (4) tId
 		// (5) bpInfo
+                // (6) gameuserId
+                // (7) promotionApplicable
 		// ----------------------------------
-		iapRequestAdapter.Call ("requestPayment", "OA00679020", "0910024112", "UNITY결제", "TID_0123", "BPINFO_0123");
+		iapRequestAdapter.Call ("requestPayment", "OA00679020", "0910024112", "UNITY결제", "TID_0123", "BPINFO_0123", "", false);
 	}
 
 
