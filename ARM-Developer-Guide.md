@@ -69,9 +69,9 @@ ARM 적용이 완료되면 암호화 및 서명이 적용된 SS-APK 를 다운�
 
 ![보안 센터 – ARM 적용된 SS-APK 다운로드](https://github.com/ONE-store/inapp-sdk/wiki/images/ARM06.png)
 
-
-**ARM 검증툴 다운로드 및 테스트 단말 등록**
 <!--
+**ARM 검증툴 다운로드 및 테스트 단말 등록**
+
 > ARM 검증툴을 다운받는다. 
 > <span name="download">**[검증툴 다운로드 "여기 클릭"](http://dev.tstore.co.kr/devpoc/reference/attach/ARM_Developer_release_apk.zip/TstoreDevCenter/Tools_ARM)**</span>
 
