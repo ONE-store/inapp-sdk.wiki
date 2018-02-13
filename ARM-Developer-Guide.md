@@ -74,8 +74,11 @@ ARM 적용이 완료되면 암호화 및 서명이 적용된 SS-APK 를 다운�
 <!--
 > ARM 검증툴을 다운받는다. 
 > <span name="download">**[검증툴 다운로드 "여기 클릭"](http://dev.tstore.co.kr/devpoc/reference/attach/ARM_Developer_release_apk.zip/TstoreDevCenter/Tools_ARM)**</span>
--->
-[보안센터> Test 단말 관리]()에서 ARM을 테스트 할 핸드폰번호 또는 MAC address 를 등록할 수 있다.
+
+
+> ARM 검증툴 : 고객센터로 문의
+
+[보안센터> Test 단말 관리]()에서 ARM을 테스트 할 핸드폰번호를 등록할 수 있다. (MAC address방식 사용 불가능)
 
 ![Self 검증 – App 보안센터 > Test 단말 관리](https://github.com/ONE-store/inapp-sdk/wiki/images/ARM07.png)
 
@@ -96,3 +99,4 @@ ARM 적용이 완료되면 암호화 및 서명이 적용된 SS-APK 를 다운�
 >   - 보다 자세한 사항은 다음 URL을 참조하도록 한다.
 >       * [http://developer.android.com/tools/publishing/app-signing.html](http://developer.android.com/tools/publishing/app-signing.html)
 >       * [http://developer.android.com/intl/ko/tools/help/zipalign.html](http://developer.android.com/intl/ko/tools/help/zipalign.html)
+-->
