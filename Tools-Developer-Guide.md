@@ -146,7 +146,7 @@ http://onesto.re/0000652407?referrer=com.square_enix.android.finalfantasy_sp
 <receiver android:name="com.tune.TuneTracker" android:exported="true">
     <intent-filter>
         <action android:name="com.android.vending.INSTALL_REFERRER" />
-        **<action android:name="com.onestore.android.shopclient.INSTALL_REFERER" />**
+        <font color="green"><action android:name="com.onestore.android.shopclient.INSTALL_REFERER" /></font>
     </intent-filter>
 </receiver>
 
