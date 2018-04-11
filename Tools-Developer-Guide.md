@@ -132,19 +132,6 @@ http://onesto.re/0000652407?referrer=com.square_enix.android.finalfantasy_sp
 
 ```
 
-
-이벤트 웹페이지에서 파이널판타지6(0000652407)다운로드 페이지를 연결하는 경우, 
-
-```{http}
-onestore://common/product/0000652407?refType=2&referrer=http://goo.gl/tQu1mP&callerType=8
-```
-
-헝그리앱(0000309884)과 제휴를 통해서 파이널판타지6(0000652407)다운로드 페이지를 연결하는 경우,
-
-```{http}
-onestore://common/product/0000652407?refType=3&referrer=헝그리앱+0000309884&callerType=15
-```
-
 <br>
 
 ## 모바일 웹페이지에서 URL scheme 호출
