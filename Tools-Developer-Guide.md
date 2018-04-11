@@ -85,7 +85,7 @@ ProductID를 활용해서 간단하게 앱 상세페이지 연동 주소를 생�
 
 **규격**
 ```{http}
-http://onesto.re/{productID}
+http://onesto.re/{상품PID}
 
 ```
 
@@ -107,16 +107,17 @@ http://onesto.re/0000252337
 
 <br>
 
-### referrer 통계 조회하기
+### 레퍼러(referrer) 지원
 
-intent의 통계값이 필요한 경우, 아래 기준에 맞추어 명령어 뒤에 아래 항목을 공통으로 입력합니다.
+intent를 통해 광고 성과를 포함한 각종 통계 수집이 필요한 경우, URL scheme에 referrer 파라미터를 추가하고 해당 intent를 받고자 하는 앱/게임의 AndroidManifest.xml 안에 아래 붉은색처럼 receiver 안에 intent 필터를 추가하면 됩니다. 
 
 > 상세 내용은 [레퍼런스](./Tools-Reference)를 참고한다. 
 
 
 **규격**
 ```{http}
-onestore://common/{개별 연동 명령어}?refType=(Int)&referrer=(STRING)&callerType=(INT) 
+onestore://common/product/{상품PID}?referrer=(STRING) 또는
+http://onesto.re/{상품PID}?referrer=(STRING) 
 
 ```
 
@@ -125,7 +126,7 @@ onestore://common/{개별 연동 명령어}?refType=(Int)&referrer=(STRING)&call
 파이널판타지1(com.square_enix.android.finalfantasy_sp)에서 파이널판타지6(0000652407)다운로드 페이지를 연결하는 경우,
 
 ```{http}
-onestore://common/product/0000652407?refType=1&referrer=com.square_enix.android.finalfantasy_sp&callerType=7
+onestore://common/product/0000652407?referrer=com.square_enix.android.finalfantasy_sp
 
 ```
 
