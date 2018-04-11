@@ -142,7 +142,6 @@ http://onesto.re/0000652407?referrer=com.square_enix.android.finalfantasy_sp
 
 **AndroidManifest.xml에 intent 필터 추가**
 
-```
 <receiver android:name="com.tune.TuneTracker" android:exported="true">
     <intent-filter>
         <action android:name="com.android.vending.INSTALL_REFERRER" />
@@ -150,7 +149,7 @@ http://onesto.re/0000652407?referrer=com.square_enix.android.finalfantasy_sp
     </intent-filter>
 </receiver>
 
-```
+
 
 
 <br>
