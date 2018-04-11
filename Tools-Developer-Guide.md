@@ -142,14 +142,15 @@ http://onesto.re/0000652407?referrer=com.square_enix.android.finalfantasy_sp
 
 **AndroidManifest.xml에 intent 필터 추가**
 
-
-<receiver android:name="com.tune.TuneTracker" android:exported="true">
+```
+receiver android:name="com.tune.TuneTracker" android:exported="true">
     <intent-filter>
         <action android:name="com.android.vending.INSTALL_REFERRER" />
         <font color="red><action android:name="com.onestore.android.shopclient.INSTALL_REFERER" /></font>
     </intent-filter>
-</receiver>
+</receiver
 
+```
 
 
 <br>
