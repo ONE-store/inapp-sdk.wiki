@@ -109,7 +109,7 @@ http://onesto.re/0000252337
 
 ### 레퍼러(referrer) 지원
 
-intent를 통해 광고 성과를 포함한 각종 통계 수집이 필요한 경우, URL scheme에 referrer 파라미터를 추가하고 해당 intent를 받고자 하는 앱/게임의 AndroidManifest.xml 안에 아래 붉은색처럼 receiver 안에 intent 필터를 추가하면 됩니다. 
+intent를 통해 광고 성과를 포함한 각종 통계 수집이 필요한 경우, URL scheme에 referrer 파라미터를 추가하고 해당 intent를 받고자 하는 앱/게임의 AndroidManifest.xml 내 receiver 안에 intent 필터를 추가하면 됩니다. 
 
 > 상세 내용은 [레퍼런스](./Tools-Reference)를 참고한다. 
 
@@ -117,7 +117,9 @@ intent를 통해 광고 성과를 포함한 각종 통계 수집이 필요한 �
 **규격**
 ```{http}
 onestore://common/product/{상품PID}?referrer=(STRING) 
+
 또는
+
 http://onesto.re/{상품PID}?referrer=(STRING) 
 
 ```
@@ -126,11 +128,21 @@ http://onesto.re/{상품PID}?referrer=(STRING)
 
 ```{http}
 onestore://common/product/0000652407?referrer=com.square_enix.android.finalfantasy_sp 
+
 또는 
+
 http://onesto.re/0000652407?referrer=com.square_enix.android.finalfantasy_sp
 
 
 ```
+
+AndroidManifest.xml에 intent 필터 추가
+<receiver android:name="com.tune.TuneTracker" android:exported="true">
+    <intent-filter>
+        <action android:name="com.android.vending.INSTALL_REFERRER" />
+        <action android:name="com.onestore.android.shopclient.INSTALL_REFERER" />
+    </intent-filter>
+</receiver>
 
 <br>
 
