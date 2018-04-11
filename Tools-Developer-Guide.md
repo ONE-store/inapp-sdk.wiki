@@ -151,7 +151,7 @@ http://onesto.re/0000652407?referrer=com.square_enix.android.finalfantasy_sp
 </receiver>
 
 ```
-> 웹 페이지에서 URL scheme을 이용해 원스토어 앱을 실행하는 경우, 앱이 미설치된 경우에 대한 예외 처리 구현이 필요할 수 있습니다.
+> 2018년 4월 이전 출시 게임에 대해서는 <action android:name="com.onestore.android.shopclient.INSTALL_REFERER" />도 같이 추가를 권장합니다. 
 
 <br>
 
