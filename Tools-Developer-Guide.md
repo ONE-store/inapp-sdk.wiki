@@ -31,13 +31,13 @@
 
 **규격**
 ```{http}
-onestore://common/product/{상품PID}?view_type={값}
+onestore://common/product/{상품PID}
 
 ```
 
 **샘플**
 ```{http}
-onestore://common/product/0000252337?view_type=1
+onestore://common/product/0000252337
 
 ```
 
