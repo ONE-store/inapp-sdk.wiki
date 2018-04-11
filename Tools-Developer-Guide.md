@@ -151,7 +151,7 @@ http://onesto.re/0000652407?referrer=com.square_enix.android.finalfantasy_sp
 </receiver>
 
 ```
-> 2018년 4월 이전 출시 게임에 대해서는 <action android:name="com.onestore.android.shopclient.INSTALL_REFERER" />도 같이 추가를 권장합니다. 
+> 2018년 4월 이전 출시 게임에 대해서는 "com.onestore.android.shopclient.INSTALL_REFERER"도 intent 필터로 같이 추가하는 것을 권장합니다. 
 
 <br>
 
