@@ -136,6 +136,7 @@ http://onesto.re/0000652407?referrer=com.square_enix.android.finalfantasy_sp
 
 ```
 
+<br>
 
 해당 intent를 받고자 하는 앱/게임의 AndroidManifest.xml 안에 아래 붉은색처럼 receiver 안에 intent 필터를 추가합니다.
 
