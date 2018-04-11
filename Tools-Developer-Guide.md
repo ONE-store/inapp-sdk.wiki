@@ -138,16 +138,17 @@ http://onesto.re/0000652407?referrer=com.square_enix.android.finalfantasy_sp
 
 <br>
 
-해당 intent를 받고자 하는 앱/게임의 AndroidManifest.xml 안에 아래 붉은색처럼 receiver 안에 intent 필터를 추가합니다.
+해당 intent를 받고자 하는 앱/게임의 AndroidManifest.xml 안에 아래 붉은색처럼 receiver 안에 com.onestore.android.shopclient.INSTALL_REFERER를 intent 필터를 추가합니다.
 
 **AndroidManifest.xml에 intent 필터 추가**
 
-\<receiver android:name="com.tune.TuneTracker" android:exported="true">
-\    <intent-filter>
-\        <action android:name="com.android.vending.INSTALL_REFERRER" />
-\        <font color="red><action android:name="com.onestore.android.shopclient.INSTALL_REFERER" /></font>
-\    </intent-filter>
-\</receiver>
+```{http}
+<receiver android:name="com.tune.TuneTracker" android:exported="true">
+    <intent-filter>
+        <action android:name="com.android.vending.INSTALL_REFERRER" />
+        <action android:name="com.onestore.android.shopclient.INSTALL_REFERER" />
+    </intent-filter>
+</receiver>
 
 
 
