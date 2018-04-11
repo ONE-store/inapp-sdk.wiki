@@ -151,9 +151,13 @@ http://onesto.re/0000652407?referrer=com.square_enix.android.finalfantasy_sp
 </receiver>
 
 ```
+
 <br>
+
 광고 성과 측정을 위해 attribution tool에서 measurement URL을 발급하려는 경우에도 원스토어 URL scheme (onestore:// 또는 http://onesto.re 규격) 사용이 가능합니다. 진행하려는 광고 성격에 따라 앱/게임 내부 광고인 경우 onestore:// 규격 사용을 권장하며, 외부 매체(광고 네트웍 등)을 통한 광고 집행인 경우 http://onesto.re 규격 사용을 권장합니다. 
+
 <br>
+
 광고를 클릭하고 원스토어 상품 페이지로 진입하여 앱/게임을 설치한 경우, measurement URL안에 들어있는 referrer를 원스토어가 다시 브로드캐스트 하므로, AndroidManifest.xml에 위의 intent 필터가 있다면 해당 앱/게임이 실행된 후에 다시 받을 수 있습니다. (타사 마켓과 동일한 방식)
 
 <br>
