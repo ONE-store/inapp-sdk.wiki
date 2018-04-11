@@ -123,10 +123,10 @@ http://onesto.re/{상품PID}?referrer=(STRING)
 
 **샘플**
 
-파이널판타지1(com.square_enix.android.finalfantasy_sp)에서 파이널판타지6(0000652407)다운로드 페이지를 연결하는 경우,
-
 ```{http}
-onestore://common/product/0000652407?referrer=com.square_enix.android.finalfantasy_sp
+onestore://common/product/0000652407?referrer=com.square_enix.android.finalfantasy_sp 또는 
+http://onesto.re/0000652407?referrer=com.square_enix.android.finalfantasy_sp
+
 
 ```
 
