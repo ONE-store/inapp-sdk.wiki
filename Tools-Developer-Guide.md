@@ -116,7 +116,8 @@ intent를 통해 광고 성과를 포함한 각종 통계 수집이 필요한 �
 
 **규격**
 ```{http}
-onestore://common/product/{상품PID}?referrer=(STRING) 또는
+onestore://common/product/{상품PID}?referrer=(STRING) 
+또는
 http://onesto.re/{상품PID}?referrer=(STRING) 
 
 ```
@@ -124,7 +125,8 @@ http://onesto.re/{상품PID}?referrer=(STRING)
 **샘플**
 
 ```{http}
-onestore://common/product/0000652407?referrer=com.square_enix.android.finalfantasy_sp 또는 
+onestore://common/product/0000652407?referrer=com.square_enix.android.finalfantasy_sp 
+또는 
 http://onesto.re/0000652407?referrer=com.square_enix.android.finalfantasy_sp
 
 
