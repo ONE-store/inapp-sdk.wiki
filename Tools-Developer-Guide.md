@@ -182,7 +182,7 @@ function onClickApp(url) {
                                                
     AppCheckTimer = setTimeout(function() { 
     if (+new Date - clickedAt < 2000){ 
-        if (window.confirm("원스토어 앱 최신 버전이 설치되어 있지 않습니다. \n모바일웹 페이지로 이동합니다.")) 
+        if (window.confirm("원스토어 최신 버전이 설치되어 있지 않습니다. \n모바일웹 페이지로 이동합니다.")) 
         { location.href = ONEstoreUrl; } 
             }
     }, 1500);
