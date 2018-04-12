@@ -18,7 +18,7 @@
 
 <br>
 
-## URL 스킴 구성
+## URL scheme (랜딩 URL) 구성
 
 > 각 호출 규격 상세 내용은 [레퍼런스](./Tools-Reference)를 참고한다. 
 
