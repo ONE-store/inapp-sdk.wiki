@@ -24,36 +24,10 @@
 
 <br>
 
-### Shorten URL로 연동하기
-
-ProductID(상품PID)를 활용해서 간단하게 앱 상세페이지 연동 주소를 생성할 수 있습니다. 상품PID는 원스토어 웹페이지에서 해당 상품을 검색하면 간단하게 확인 가능합니다. 예를 들어, '드래곤삼국지'라는 게임을 검색하여 해당 게임의 상세페이지로 이동한 후 PC 브라우저 상단의 URL을 확인하시면 http://onestore.co.kr/userpoc/game/view?pid=0000722708와 같은 형태로 보이는데, 여기서 0000722708이 이 게임의 상품PID입니다. 
-
-**규격**
-```{http}
-http://onesto.re/{상품PID}
-
-```
-
-**샘플**
-```{http}
-http://onesto.re/0000252337
-
-```
-> **기존 규격의 Redirects 처리**
-> 
-> 기존에 각 Store에서 개별적으로 사용하던 연동 규격은 자동으로 리다이렉트 처리됩니다. 
-> 따라서 기존에 판매중인 상품의 경우, 별도로 추가 개발을 할 필요가 없습니다. 
-> 
-> |기존규격|리 다이랙트|신규규격|
-> |-----|-----|-----|
-> |![기존연동규격](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore004.png)|![리다이렉트](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore006.png)|![신규 규격](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore005.png)|
-> 
-
-<br>
-
 ### 앱/게임 상세호출   
 
 상품뷰는 각 이통사스토어 Client가 해당 product ID의 대한 상세보기 화면으로 이동합니다. (단일 상품의 상세 보기 화면)
+상품PID는 원스토어 웹페이지에서 해당 상품을 검색하면 간단하게 확인 가능합니다. 예를 들어, '드래곤삼국지'라는 게임을 검색하여 해당 게임의 상세페이지로 이동한 후 PC 브라우저 상단의 URL을 확인하시면 http://onestore.co.kr/userpoc/game/view?pid=0000722708와 같은 형태로 보이는데, 여기서 0000722708이 이 게임의 상품PID입니다. 
 
 
 
@@ -104,6 +78,33 @@ onestore://common/product/bg_update/{상품PID}
 onestore://common/product/bg_update/0000252337
 
 ```
+
+<br>
+
+### Shorten URL로 연동하기
+
+ProductID(상품PID)를 활용해서 간단하게 앱 상세페이지 연동 주소를 생성할 수 있습니다. 
+
+**규격**
+```{http}
+http://onesto.re/{상품PID}
+
+```
+
+**샘플**
+```{http}
+http://onesto.re/0000252337
+
+```
+> **기존 규격의 Redirects 처리**
+> 
+> 기존에 각 Store에서 개별적으로 사용하던 연동 규격은 자동으로 리다이렉트 처리됩니다. 
+> 따라서 기존에 판매중인 상품의 경우, 별도로 추가 개발을 할 필요가 없습니다. 
+> 
+> |기존규격|리 다이랙트|신규규격|
+> |-----|-----|-----|
+> |![기존연동규격](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore004.png)|![리다이렉트](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore006.png)|![신규 규격](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore005.png)|
+> 
 
 <br>
 
