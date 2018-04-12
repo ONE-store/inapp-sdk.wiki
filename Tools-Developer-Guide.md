@@ -22,6 +22,23 @@
 
 > 각 호출 규격 상세 내용은 [레퍼런스](./Tools-Reference)를 참고한다. 
 
+### Shorten URL로 연동하기
+
+ProductID를 활용해서 간단하게 앱 상세페이지 연동 주소를 생성할 수 있습니다. HTTP 스킴을 활용하며 원스토어 설치 여부에 무관하게 사용 가능합니다.
+
+**규격**
+```{http}
+http://onesto.re/{상품PID}
+
+```
+
+**샘플**
+```{http}
+http://onesto.re/0000252337
+
+```
+
+<br>
 
 ### 앱/게임 상세호출   
 
@@ -78,22 +95,6 @@ onestore://common/product/bg_update/0000252337
 ```
 
 <br>
-
-### Shorten URL로 연동하기
-
-ProductID를 활용해서 간단하게 앱 상세페이지 연동 주소를 생성할 수 있습니다. HTTP 스킴을 활용하며 원스토어 설치 여부에 무관하게 사용 가능합니다.
-
-**규격**
-```{http}
-http://onesto.re/{상품PID}
-
-```
-
-**샘플**
-```{http}
-http://onesto.re/0000252337
-
-```
 
 > **기존 규격의 Redirects 처리**
 > 
