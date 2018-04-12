@@ -22,6 +22,8 @@
 
 > 각 호출 규격 상세 내용은 [레퍼런스](./Tools-Reference)를 참고한다. 
 
+<br>
+
 ### Shorten URL로 연동하기
 
 ProductID를 활용해서 간단하게 앱 상세페이지 연동 주소를 생성할 수 있습니다. HTTP 스킴을 활용하며 원스토어 설치 여부에 무관하게 사용 가능합니다.
@@ -37,6 +39,15 @@ http://onesto.re/{상품PID}
 http://onesto.re/0000252337
 
 ```
+> **기존 규격의 Redirects 처리**
+> 
+> 기존에 각 Store에서 개별적으로 사용하던 연동 규격은 자동으로 리다이렉트 처리됩니다. 
+> 따라서 기존에 판매중인 상품의 경우, 별도로 추가 개발을 할 필요가 없습니다. 
+> 
+> |기존규격|리 다이랙트|신규규격|
+> |-----|-----|-----|
+> |![기존연동규격](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore004.png)|![리다이렉트](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore006.png)|![신규 규격](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore005.png)|
+> 
 
 <br>
 
@@ -93,18 +104,6 @@ onestore://common/product/bg_update/{상품PID}
 onestore://common/product/bg_update/0000252337
 
 ```
-
-<br>
-
-> **기존 규격의 Redirects 처리**
-> 
-> 기존에 각 Store에서 개별적으로 사용하던 연동 규격은 자동으로 리다이렉트 처리됩니다. 
-> 따라서 기존에 판매중인 상품의 경우, 별도로 추가 개발을 할 필요가 없습니다. 
-> 
-> |기존규격|리 다이랙트|신규규격|
-> |-----|-----|-----|
-> |![기존연동규격](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore004.png)|![리다이렉트](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore006.png)|![신규 규격](https://github.com/ONE-store/inapp-sdk/wiki/images/OneStore005.png)|
-> 
 
 <br>
 
