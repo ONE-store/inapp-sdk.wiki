@@ -22,9 +22,6 @@
 * 연동규격 개발하기
   * [개발자 가이드](./Tools-Developer-Guide)
   * [레퍼런스](./Tools-Reference)
-* 검증하기
-  * [개발자 가이드](./Review-Developer-Guide)
-  * [검증 가이드라인](./Review-Guideline)
 * 통계 및 정산하기
   * [개발자 가이드](./Payout-Developer-Guide)
   * [레퍼런스](./Payout-Reference)
