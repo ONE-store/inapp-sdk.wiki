@@ -109,7 +109,7 @@ http://onesto.re/0000252337
 
 ### 레퍼러(referrer) 지원
 
-intent를 통해 광고 성과를 포함한 각종 통계 수집이 필요한 경우, URL scheme에 referrer 파라미터를 추가하면 됩니다. 
+intent를 통해 광고 성과를 포함한 각종 통계 수집이 필요한 경우 URL scheme에 referrer 파라미터가 추가되면 됩니다. AdBrix, TUNE, Adjust, AppsFlyer를 포함한 모든 트래킹툴에서 발행되는 measurement URL을 지원하므로 편리하게 마케팅 성과 측정이 가능합니다.
 
 **규격**
 ```{http}
@@ -135,27 +135,11 @@ http://onesto.re/0000652407?referrer=com.square_enix.android.finalfantasy_sp%26c
 
 <br>
 
-해당 intent를 받고자 하는 앱/게임의 AndroidManifest.xml 내 receiver 안에 com.onestore.android.shopclient.INSTALL_REFERRER를 intent 필터로 추가합니다.
-
-**AndroidManifest.xml에 intent 필터 추가**
-
-```{http}
-<receiver android:name="com.tune.TuneTracker" android:exported="true">
-    <intent-filter>
-        <action android:name="com.android.vending.INSTALL_REFERRER" />
-        <action android:name="com.onestore.android.shopclient.INSTALL_REFERRER" />
-    </intent-filter>
-</receiver>
-
-```
+광고 성과 측정을 위해 트래킹 툴에서 measurement URL을 발급하려는 경우에도 원스토어 URL scheme (onestore:// 또는 http://onesto.re 규격) 사용이 가능합니다. 진행하려는 광고 성격에 따라 앱/게임 내부 광고인 경우 onestore:// 랜딩 URL 사용을 권장하며, 외부 매체(광고 네트웍, DSP 등)을 통한 광고 집행인 경우 http://onesto.re 랜딩 URL 사용을 권장합니다. 
 
 <br>
 
-광고 성과 측정을 위해 attribution tool에서 measurement URL을 발급하려는 경우에도 원스토어 URL scheme (onestore:// 또는 http://onesto.re 규격) 사용이 가능합니다. 진행하려는 광고 성격에 따라 앱/게임 내부 광고인 경우 onestore:// 규격 사용을 권장하며, 외부 매체(광고 네트웍 등)을 통한 광고 집행인 경우 http://onesto.re 규격 사용을 권장합니다. 
-
-<br>
-
-광고를 클릭하고 원스토어 상품 페이지로 진입하여 앱/게임을 설치한 경우, measurement URL안에 들어있는 referrer를 원스토어가 다시 브로드캐스트 하므로, AndroidManifest.xml에 위의 intent 필터가 있다면 해당 앱/게임이 실행된 후에 다시 받을 수 있습니다. (타사 마켓과 동일한 방식)
+광고를 클릭하고 원스토어 상품 페이지로 진입하여 앱/게임을 설치한 경우, 트래킹 툴에서 발급한 measurement URL안에 들어있는 referrer를 원스토어가 다시 브로드캐스트합니다. 최대 60일까지의 look-back window가 지원되므로 진행하려는 마케팅 목적에 맞게 트래킹 툴에서 적절히 look-back window를 설정하고 진행하면 됩니다. 
 
 <br>
 
