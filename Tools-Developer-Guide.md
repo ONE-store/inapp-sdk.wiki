@@ -135,7 +135,7 @@ http://onesto.re/0000652407?referrer=com.square_enix.android.finalfantasy_sp%26c
 
 <br>
 
-광고 성과 측정을 위해 트래킹 툴에서 measurement URL을 발급하려는 경우에도 원스토어 URL scheme (onestore:// 또는 http://onesto.re 규격) 사용이 가능합니다. 진행하려는 광고 성격에 따라 앱/게임 내부 광고인 경우 onestore:// 랜딩 URL 사용을 권장하며, 외부 매체(광고 네트웍, DSP 등)을 통한 광고 집행인 경우 http://onesto.re 랜딩 URL 사용을 권장합니다. 
+광고 성과 측정을 위해 트래킹 툴에서 measurement URL을 발급하려는 경우에도 원스토어 랜딩 URL (onestore:// 또는 http://onesto.re 규격) 사용이 가능합니다. 진행하려는 광고 성격에 따라 앱/게임 내부 광고인 경우 onestore:// 랜딩 URL 사용을 권장하며, 외부 매체(광고 네트웍, DSP 등)을 통한 광고 집행인 경우 http://onesto.re 랜딩 URL 사용을 권장합니다. 
 
 <br>
 
