@@ -107,7 +107,7 @@ http://onesto.re/0000252337
 
 <br>
 
-### 레퍼러(referrer) 지원
+### 레퍼러(referrer) 지원 (트래킹툴 지원)
 
 intent를 통해 광고 성과를 포함한 각종 통계 수집이 필요한 경우 URL scheme에 referrer 파라미터가 추가되면 됩니다. AdBrix, TUNE, Adjust, AppsFlyer를 포함한 모든 트래킹툴에서 발행되는 measurement URL을 지원하므로 편리하게 마케팅 성과 측정이 가능합니다.
 
