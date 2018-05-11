@@ -1,3 +1,13 @@
+**< 참고 >**
+
+본 문서는 원스토어 인앱 SDK v16(API v4)에 대한 가이드 문서입니다.
+최신 원스토어 인앱 SDK v17(API v5)에 대한 가이드 문서는 원스토어 개발자센터에서 제공되고 있습니다.
+
+최신 인앱 SDK v17 가이드 문서 링크 : [https://dev.onestore.co.kr/devpoc/reference/view/IAP_v17](https://dev.onestore.co.kr/devpoc/reference/view/IAP_v17)
+
+***
+
+
 # Server API 
 원스토어는 사용자가 정당하게 해당 Item을 구매했는지에 대한 여부를 조회할 수 있는 서버 API를 2가지 형태로 제공한다.
 
