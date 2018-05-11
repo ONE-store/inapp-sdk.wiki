@@ -1,3 +1,13 @@
+**< 참고 >**
+
+본 문서는 원스토어 인앱 SDK v16(API v4)에 대한 가이드 문서입니다.
+최신 원스토어 인앱 SDK v17(API v5)에 대한 가이드 문서는 원스토어 개발자센터에서 제공되고 있습니다.
+
+최신 인앱 SDK v17 가이드 문서 링크 : [https://dev.onestore.co.kr/devpoc/reference/view/IAP_v17](https://dev.onestore.co.kr/devpoc/reference/view/IAP_v17)
+
+***
+
+
 해당 내용은 Unreal을 사용하는 안드로이드 앱에서 IAP SDK 적용을 돕기 위한 설명서이다. 이를 위해 OnestoreIapHelper 클래스(이하 OIAPhelper)를 제공한다.
 <br>
 
