@@ -100,3 +100,6 @@ ARM 적용이 완료되면 암호화 및 서명이 적용된 SS-APK 를 다운�
 >       * [http://developer.android.com/tools/publishing/app-signing.html](http://developer.android.com/tools/publishing/app-signing.html)
 >       * [http://developer.android.com/intl/ko/tools/help/zipalign.html](http://developer.android.com/intl/ko/tools/help/zipalign.html)
 -->
+
+앱 서명은 아래의 가이드를 참고하시기 바랍니다.
+[https://developer.android.com/studio/publish/app-signing](https://developer.android.com/studio/publish/app-signing)
