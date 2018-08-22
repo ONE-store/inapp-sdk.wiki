@@ -1,7 +1,10 @@
 
 # 개요 
 
-본 문서는 원스토어에서 제공하는 Application에 대한 불법 복제 방지 솔루션인 Application DRM(이하 ARM)을 설명을 한다. 
+본 문서는 원스토어에서 제공하는 Application에 대한 불법 복제 방지 솔루션인 Application DRM(이하 ARM)에 대한 가이드 문서입니다.
+
+# 주의 사항
+원스토어 ARM은 멀티 DEX 구조의 apk는 지원하지 않습니다.
 
 <br>
 
