@@ -86,13 +86,13 @@ ProductID(상품PID)를 활용해서 간단하게 앱 상세페이지 연동 주
 
 **규격**
 ```{http}
-http://onesto.re/{상품PID}
+https://onesto.re/{상품PID}
 
 ```
 
 **샘플**
 ```{http}
-http://onesto.re/0000252337
+https://onesto.re/0000252337
 
 ```
 > **기존 규격의 Redirects 처리**
@@ -117,7 +117,7 @@ onestore://common/product/{상품PID}?referrer=(STRING)
 
 또는
 
-http://onesto.re/{상품PID}?referrer=(STRING) 
+https://onesto.re/{상품PID}?referrer=(STRING) 
 
 ```
 
@@ -128,14 +128,14 @@ onestore://common/product/0000652407?referrer=com.square_enix.android.finalfanta
 
 또는 
 
-http://onesto.re/0000652407?referrer=com.square_enix.android.finalfantasy_sp%26ck%3d5416300%26sn%3d17866395096%26cid%3d961204606_17866395096
+https://onesto.re/0000652407?referrer=com.square_enix.android.finalfantasy_sp%26ck%3d5416300%26sn%3d17866395096%26cid%3d961204606_17866395096
 
 
 ```
 
 <br>
 
-광고 성과 측정을 위해 트래킹 툴에서 measurement URL을 발급하려는 경우에도 원스토어 랜딩 URL (onestore:// 또는 http://onesto.re 규격) 사용이 가능합니다. 진행하려는 광고 성격에 따라 앱/게임 내부 광고인 경우 onestore:// 랜딩 URL 사용을 권장하며, 외부 매체(광고 네트웍, DSP 등)을 통한 광고 집행인 경우 http://onesto.re 랜딩 URL 사용을 권장합니다. 
+광고 성과 측정을 위해 트래킹 툴에서 measurement URL을 발급하려는 경우에도 원스토어 랜딩 URL (onestore:// 또는 https://onesto.re 규격) 사용이 가능합니다. 진행하려는 광고 성격에 따라 앱/게임 내부 광고인 경우 onestore:// 랜딩 URL 사용을 권장하며, 외부 매체(광고 네트웍, DSP 등)을 통한 광고 집행인 경우 https://onesto.re 랜딩 URL 사용을 권장합니다. 
 
 <br>
 
@@ -156,7 +156,7 @@ html hyperlink reference로 위에서 정의된 custom url을 입력합니다. �
 ```{javascript}
 
 var url = "onestore://common/product/0000252337?view_type=1"; 
-var ONEstoreUrl = "http://onesto.re/0000252337" 
+var ONEstoreUrl = "https://onesto.re/0000252337" 
 
 function onClickApp(url) { 
     var clickedAt = +new Date; 
