@@ -244,4 +244,4 @@
 [2016.05.20](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20160520)<br>
 [2016.08.12](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20160812)<br>
 [2016.12.26](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20161226)<br>
-
+[2019.06.12](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20190612)<br>
