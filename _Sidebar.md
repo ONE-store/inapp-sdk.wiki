@@ -35,6 +35,7 @@
   * [개인정보 처리방침](./Privacy-Policy)
   * [개인정보 수집 및 이용안내](./Personal-Information-Collection-and-Usage-Agreement)
   * [지적재산권보호센터](./Intellectual-Property-Rights-Protection-Center)
+  * [개인정보 처리방침_원스토어 북스 STUDIO](./Privacy-Policy-for-books-studio)
 * 약관&법률(작가)
   * [원스토어 북스 STUDIO 이용약관](./Term-of-Services-for-ONE-books-Writer-Service)
   * [원스토어 북스 STUDIO 유료작품 게시 약관](./Terms-of-Service-for-the-Sale-of-ONE-books-Contents)
