@@ -217,33 +217,5 @@
 
 # 개정이력
 
-[2009.09.01](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20090901)<br>
-[2009.10.16](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20091016)<br>
-[2010.01.27](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20100127)<br>
-[2010.02.10](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20100210)<br>
-[2010.08.31](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20100831)<br>
-[2010.10.14](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20101014)<br>
-[2010.12.01](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20101201)<br>
-[2010.12.21](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20101221)<br>
-[2011.01.14](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20110114)<br>
-[2011.05.31](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20110531)<br>
-[2011.10.01](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20111001)<br>
-[2012.02.22](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20120222)<br>
-[2012.04.27](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20120427)<br>
-[2012.10.10](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20121010)<br>
-[2012.12.18](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20121218)<br>
-[2013.02.18](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20130218)<br>
-[2013.04.24](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20130424)<br>
-[2013.07.03](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20130703)<br>
-[2013.09.05](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20130905)<br>
-[2014.02.10](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20140210)<br>
-[2014.03.07](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20140307)<br>
-[2014.06.23](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20140623)<br>
-[2014.08.07](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20140807)<br>
-[2015.04.01](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20150401)<br>
-[2015.07.17](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20150717)<br>
-[2016.03.01](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20160301)<br>
-[2016.05.20](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20160520)<br>
-[2016.08.12](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20160812)<br>
-[2016.12.26](https://github.com/ONE-store/Legal_Privacy/wiki/Legal_Privacy_20161226)<br>
+[2017.05.31](https://github.com/ONE-store/Legal_Privacy_books/wiki/Legal_Privacy_books_20170531)<br>
 [2019.05.20](https://github.com/ONE-store/Legal_Privacy_books/wiki/Legal_Privacy_books_20190520)<br>
