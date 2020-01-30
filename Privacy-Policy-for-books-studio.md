@@ -217,5 +217,5 @@
 
 # 개정이력
 
-[2017.05.31](https://github.com/ONE-store/Legal_Privacy_books/wiki/Legal_Privacy_books_20170531)<br>
-[2019.05.20](https://github.com/ONE-store/Legal_Privacy_books/wiki/Legal_Privacy_books_20190520)<br>
+[2017.05.31](https://github.com/ONE-store/inapp-sdk/wiki/Privacy-Policy-for-books-studio-20170531)<br>
+[2019.05.20](https://github.com/ONE-store/inapp-sdk/wiki/Privacy-Policy-for-books-studio-20190520)<br>
