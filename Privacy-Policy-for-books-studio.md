@@ -217,6 +217,6 @@
 
 # 개정이력
 
-[2017.05.31](https://github.com/ONE-store/inapp-sdk/wiki/Privacy-Policy-for-books-studio-20170531)<br>
-[2019.05.20](https://github.com/ONE-store/inapp-sdk/wiki/Privacy-Policy-for-books-studio-20190520)<br>
-[2020.01.17](https://github.com/ONE-store/inapp-sdk/wiki/Privacy-Policy-for-books-studio-20200117)<br>
+[2017.05.31](https://studio.onestorebooks.co.kr/wiki/Privacy-Policy-for-books-studio-20170531)<br>
+[2019.05.20](https://studio.onestorebooks.co.kr/wiki/Privacy-Policy-for-books-studio-20190520)<br>
+[2020.01.17](https://studio.onestorebooks.co.kr/wiki/Privacy-Policy-for-books-studio-20200117)<br>
