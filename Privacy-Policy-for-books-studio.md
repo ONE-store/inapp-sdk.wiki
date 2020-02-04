@@ -186,8 +186,8 @@
  * 개인정보침해신고센터 
     - 전화: 118 
     - URL: http://privacy.kisa.or.kr
- * 대검찰청 사이버수사과(www.spo.go.kr/국번없이 1301)
- * 경찰청 사이버안전지킴이(www.police.go.kr/www/security/cyber.jsp/국번없이 182)
+ * 대검찰청 사이버수사과(www.spo.go.kr / 국번없이 1301)
+ * 경찰청 사이버안전지킴이(www.police.go.kr/www/security/cyber.jsp / 국번없이 182)
 
 
 # 개인정보관리 책임자 및 담당자 
