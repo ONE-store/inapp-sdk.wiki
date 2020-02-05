@@ -215,4 +215,8 @@
 [부칙]
 본 개인정보처리방침은 2019년 3월 20일부터 시행합니다.
 
+# 개정이력
+
+[2017.05.31](https://studio.onestorebooks.co.kr/wiki/Privacy-Policy-for-books-studio-20170531)<br>
+
 
