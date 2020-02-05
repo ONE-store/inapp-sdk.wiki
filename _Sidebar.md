@@ -37,7 +37,7 @@
   * [지적재산권보호센터](./Intellectual-Property-Rights-Protection-Center)
   * [개인정보 처리방침_원스토어 북스 STUDIO](./Privacy-Policy-for-books-studio)
   * [개인정보 처리방침_원스토어 북스 STUDIO__20170531](./Privacy-Policy-for-books-studio-20170531)
-  * [개인정보 처리방침_원스토어 북스 STUDIO__20170531](./Privacy-Policy-for-books-studio-20190320)
+  * [개인정보 처리방침_원스토어 북스 STUDIO__20190320](./Privacy-Policy-for-books-studio-20190320)
   * [개인정보 처리방침_원스토어 북스 STUDIO__20190520](./Privacy-Policy-for-books-studio-20190520)
   * [개인정보 처리방침_원스토어 북스 STUDIO__20200117](./Privacy-Policy-for-books-studio-20200117)
 * 약관&법률(작가)
