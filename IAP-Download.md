@@ -14,7 +14,7 @@
 |다운로드|설명|
 |-----|-----|
 |[iap_plugin (jar)](https://github.com/ONE-store/inapp-sdk/raw/iap_sample_dev/iap_sample_dev/app/libs/iap_plugin_v16.05.00_20181012.jar)|인앱SDK 최신 라이브러리|
-[iap_sample(zip)](https://github.com//ONE-store/inapp-sdk/raw/iap_sample_dev/iap_sample_dev.zip)|최신 인앱SDK가 적용된 테스트앱(apk)|
+[iap_sample(zip)](https://github.com/ONE-store/inapp-sdk/raw/iap_sample_dev/iap_sample_dev.zip)|최신 인앱SDK가 적용된 테스트앱(apk)|
 
 <br>
 
@@ -25,4 +25,4 @@
 
 |다운로드|설명|
 |-------|-----|
-|[Unity3D (zip)](http://dev.onestore.co.kr/devpoc/reference/attach/Unity3D.zip/TstoreDevCenter/Tools_IAP)|Unity3D엔진 대응을 위한 `unity_adaptor라이브러리 / 각종파일(cs파일, AndroidManifest.xml) / 테스트앱(apk)` 제공 |
+|[Unity3D (zip)](https://github.com/ONE-store/inapp-sdk/raw/unity_sample/Unity3D.zip)|Unity3D엔진 대응을 위한 `unity_adaptor라이브러리 / 각종파일(cs파일, AndroidManifest.xml) / 테스트앱(apk)` 제공 |
