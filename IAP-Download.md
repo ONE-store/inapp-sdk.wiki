@@ -14,7 +14,7 @@
 |다운로드|설명|
 |-----|-----|
 |[iap_plugin (jar)](https://github.com/ONE-store/inapp-sdk/raw/iap_sample_dev/iap_sample_dev/app/libs/iap_plugin_v16.05.00_20181012.jar)|인앱SDK 최신 라이브러리|
-[iap_sample(zip)](https://github.com/ONE-store/inapp-sdk/archive/iap_sample_dev.zip)|최신 인앱SDK가 적용된 테스트앱(apk)|
+[iap_sample(zip)](https://github.com/ONE-store/inapp-sdk/blob/iap_sample_dev/iap_sample_dev.zip)|최신 인앱SDK가 적용된 테스트앱(apk)|
 
 <br>
 
