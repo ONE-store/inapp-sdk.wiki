@@ -221,3 +221,4 @@
 [2019.03.20](https://studio.onestorebooks.co.kr/wiki/Privacy-Policy-for-books-studio-20190320)<br>
 [2019.05.20](https://studio.onestorebooks.co.kr/wiki/Privacy-Policy-for-books-studio-20190520)<br>
 [2020.01.17](https://studio.onestorebooks.co.kr/wiki/Privacy-Policy-for-books-studio-20200117)<br>
+[2020.02.03](https://studio.onestorebooks.co.kr/wiki/Privacy-Policy-for-books-studio-20200203)<br>
