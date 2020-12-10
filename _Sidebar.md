@@ -41,6 +41,7 @@
   * [개인정보 처리방침_원스토어 북스 STUDIO__20190520](./Privacy-Policy-for-books-studio-20190520)
   * [개인정보 처리방침_원스토어 북스 STUDIO__20200117](./Privacy-Policy-for-books-studio-20200117)
   * [개인정보 처리방침_원스토어 북스 STUDIO__20200203](./Privacy-Policy-for-books-studio-20200203)
+  * [개인정보 처리방침_원스토어 북스 STUDIO__20200729](./Privacy-Policy-for-books-studio-20200729)
 * 약관&법률(작가)
   * [원스토어 북스 STUDIO 이용약관](./Term-of-Services-for-ONE-books-Writer-Service)
   * [원스토어 북스 STUDIO 유료작품 게시 약관](./Terms-of-Service-for-the-Sale-of-ONE-books-Contents)
