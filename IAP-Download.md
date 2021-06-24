@@ -3,7 +3,7 @@
 본 문서는 원스토어 인앱 SDK v16(API v4)에 대한 가이드 문서입니다.
 최신 원스토어 인앱 SDK v17(API v5)에 대한 가이드 문서는 원스토어 개발자센터에서 제공되고 있습니다.
 
-최신 인앱 SDK v17 가이드 문서 링크 : [https://dev.onestore.co.kr/devpoc/reference/view/IAP_v17](https://dev.onestore.co.kr/devpoc/reference/view/IAP_v17)
+최신 인앱 SDK v17 가이드 문서 링크 : [https://dev.onestore.co.kr/devpoc/reference/view/IAP_v17](https://dev.onestore.co.kr/wiki/ko/doc/%EA%B0%9C%EB%B0%9C%EB%8F%84%EA%B5%AC/api-v5-sdk-v17)
 
 ***
 
