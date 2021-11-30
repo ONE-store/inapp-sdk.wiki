@@ -47,3 +47,5 @@
 * 약관&법률(작가)
   * [원스토어 북스 STUDIO 이용약관](./Term-of-Services-for-ONE-books-Writer-Service)
   * [원스토어 북스 STUDIO 유료작품 게시 약관](./Terms-of-Service-for-the-Sale-of-ONE-books-Contents)
+  * [원스토어 북스 STUDIO 이용약관__20170601](./Term-of-Services-for-ONE-books-Writer-Service-20170601)
+  * [원스토어 북스 STUDIO 유료작품 게시 약관__20191101](./Terms-of-Service-for-the-Sale-of-ONE-books-Contents-20191101)
