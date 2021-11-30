@@ -212,7 +212,7 @@
 현 개인정보처리방침은 2017년 5월 31일에 제정되었으며 정부의 정책 또는 보안기술의 변경에 따라 내용의 추가, 삭제 및 수정이 있을 경우에는 개정 최소 7일 전부터 홈페이지의 '공지'란을 통해 고지할 것입니다.
 
 [부칙]
-본 개인정보처리방침은 2021년 10월 27일부터 시행합니다.
+본 개인정보처리방침은 2021년 12월 1일부터 시행합니다.
 
 # 개정이력
 
@@ -222,4 +222,5 @@
 [2020.01.17](https://studio.onestorebooks.co.kr/wiki/Privacy-Policy-for-books-studio-20200117)<br>
 [2020.02.03](https://studio.onestorebooks.co.kr/wiki/Privacy-Policy-for-books-studio-20200203)<br>
 [2020.07.29](https://studio.onestorebooks.co.kr/wiki/Privacy-Policy-for-books-studio-20200729)<br>
-[2020.12.22](https://studio.onestorebooks.co.kr/wiki/Privacy-Policy-for-books-studio-20201222)<br>
+[2021.12.22](https://studio.onestorebooks.co.kr/wiki/Privacy-Policy-for-books-studio-20211222)<br>
+[2021.10.27](https://studio.onestorebooks.co.kr/wiki/Privacy-Policy-for-books-studio-20201027)<br>
