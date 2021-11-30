@@ -122,4 +122,8 @@
 > 1. 서비스 이용에 관하여 발생한 분쟁에 대해 소송이 제기될 경우 민사소송법 등 관련 법령에 따른 관할법원을 1심 관할법원으로 합니다.
 
 [부칙]
-본 약관은 2019년 11월 1일부터 적용됩니다.
+본 약관은 2021년 12월 1일부터 적용됩니다.
+
+# 개정이력
+
+[2019.11.01](https://studio.onestorebooks.co.kr/wiki/Terms-of-Service-for-the-Sale-of-ONE-books-Contents-20191101)<br>
