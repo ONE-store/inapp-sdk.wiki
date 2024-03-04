@@ -790,7 +790,7 @@ public void onResponse(final VerifyReceipt verifyReceipt) {
 > 
 selfTest 를 하기 어려운 해외개발사 또는 원스토어 미지원 단말기를 사용하는 분들은 "IAP Setting App" 을 사용하시면 정상적으로 테스트를 할 수 있습니다. 위의 APP을 다운받고 아래 설명에 따라서 설정을 하기시 바랍니다. 
 >
-<a class="c_btn" id="MDMsetting" style="color:#ffebee;"> [IAP설정 앱 다운로드](https://dev.onestore.co.kr/wiki/ko/doc/files/1572892/8291630/1/1603439172000/IAP_mdn_settings.apk)</a>
+<a class="c_btn" id="MDMsetting" style="color:#ffebee;"> [IAP설정 앱 다운로드](https://github.com/ONE-store/inapp-sdk/raw/iap-mdn-setting/IAP_mdn_settings.apk)</a>
 >
 1. "Enable Setting" 을 체크하세요.
 2. "통신사(Carrier)"를 설정하고 "핸드폰번호(MDN)"를 입력하세요.
